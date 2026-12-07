@@ -7,6 +7,7 @@ import {
   countDepartingUnits,
   countOverdueArrivals,
   countOverdueDepartures,
+  countRealRooms,
   countRooms,
   countUnassignedArrivals,
   filterInHouse,
@@ -153,6 +154,38 @@ describe('dashboard helpers', () => {
       ]);
       // Blocks (002, 003, 004) and a stay leaving this morning (left cell only) aren't booked; the inventory's count is ignored.
       expect(occupancy.real).toMatchObject({ booked: 2, total: 7 });
+    });
+  });
+
+  describe('virtual room types', () => {
+    const blockedUnit = (code: string) => ({
+      calendar_cell: { left_cell: null, right_cell: { Is_Available: false, STAY_STATUS_CODE: code, My_Block_Info: { from_date: date, to_date: '2026-10-10' } } as any },
+    });
+
+    it('leaves virtual room types out of the available units, flagged by the calendar or by the property', () => {
+      const roomTypes = [
+        { id: 1, is_active: true, exposed_inventory: { rts: 3 } },
+        { id: 2, is_active: true, is_virtual: true, exposed_inventory: { rts: 4 } },
+        { id: 3, is_active: true, exposed_inventory: { rts: 5 } },
+      ];
+      expect(sumUnits(roomTypes, date, { virtualIds: new Set([3]) }).available).toBe(3);
+    });
+
+    it('leaves units of virtual room types out of the out-of-service and blocked counts', () => {
+      const roomTypes = [
+        { id: 1, is_active: true, exposed_inventory: { rts: 0 }, physicalrooms: [blockedUnit('004'), blockedUnit('002')] },
+        { id: 2, is_active: true, is_virtual: true, exposed_inventory: { rts: 0 }, physicalrooms: [blockedUnit('004'), blockedUnit('003')] },
+        { id: 3, is_active: true, exposed_inventory: { rts: 0 }, physicalrooms: [blockedUnit('004'), blockedUnit('002')] },
+      ];
+      expect(sumUnits(roomTypes, date, { virtualIds: new Set([3]) })).toMatchObject({ outOfService: 1, blocked: 1 });
+    });
+
+    it('counts only the rooms of real room types, flagged by the booking or by the property', () => {
+      const pending = [
+        booking([{ roomtype: { id: 1 } as any }, { roomtype: { id: 2, is_virtual: true } as any }]),
+        booking([{ roomtype: { id: 3 } as any }, { roomtype: { id: 1, is_virtual: false } as any }]),
+      ];
+      expect(countRealRooms(pending, { virtualIds: new Set([3]) })).toBe(2);
     });
   });
 

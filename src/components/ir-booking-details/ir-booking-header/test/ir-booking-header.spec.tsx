@@ -72,3 +72,63 @@ describe('ir-booking-header events log', () => {
     expect(drawer().open).toBe(false);
   });
 });
+
+/** Spec-test double for `wa-dropdown-item`: exposes `value` as a property, as the real Web Awesome element does. */
+@Component({ tag: 'wa-dropdown-item', shadow: false })
+class WaDropdownItemStub {
+  @Prop() value: string;
+  @Prop() variant: string;
+
+  render() {
+    return <slot></slot>;
+  }
+}
+
+const cityLedgerAgent = { id: 7, name: 'Acme Travel', reference: 'ACME', payment_mode: { code: '001', description: 'Net pay later (City ledger)' } };
+const agentBooking = { ...booking, agent: { id: 7, name: 'Acme Travel' } } as unknown as Booking;
+
+async function renderPrintHeader(agent: unknown) {
+  const page = await newSpecPage({
+    components: [IrBookingHeader, IrEventsLogDrawer, IrDrawerStub, WaDropdownItemStub],
+    template: () => <ir-booking-header booking={agent ? agentBooking : booking} agent={agent as any} hasPrint={true}></ir-booking-header>,
+  });
+  const printRequests: unknown[] = [];
+  page.root.addEventListener('openPrintScreen', (e: CustomEvent) => printRequests.push(e.detail));
+  const printOption = (label: string) => Array.from(page.root.querySelectorAll('wa-dropdown-item')).find(i => i.textContent.trim() === label);
+  const choose = async (label: string) => {
+    const item = printOption(label);
+    item.closest('wa-dropdown').dispatchEvent(new (page.win as any).CustomEvent('wa-select', { detail: { item } }));
+    await page.waitForChanges();
+  };
+  return { page, printRequests, printOption, choose };
+}
+
+describe('ir-booking-header print for agent-paid bookings', () => {
+  it('prints the booking with prices stripped when "Print without prices" is chosen', async () => {
+    const { printRequests, choose } = await renderPrintHeader(cityLedgerAgent);
+
+    await choose('Print without prices');
+
+    expect(printRequests).toEqual([{ mode: 'printing', payload: { strip_prices: true } }]);
+  });
+
+  it('prints the full booking when "Print full booking" is chosen', async () => {
+    const { printRequests, choose } = await renderPrintHeader(cityLedgerAgent);
+
+    await choose('Print full booking');
+
+    expect(printRequests).toEqual([{ mode: 'printing' }]);
+  });
+});
+
+describe('ir-booking-header print for guest-paid bookings', () => {
+  it.each([
+    ['a booking without an agent', null],
+    ['an agent booking paid by the guest', { ...cityLedgerAgent, payment_mode: { code: '002', description: 'From guest' } }],
+  ])('keeps the single print button for %s', async (_, agent) => {
+    const { page, printOption } = await renderPrintHeader(agent);
+
+    expect(page.root.querySelector('ir-custom-button#print')).not.toBeNull();
+    expect(printOption('Print without prices')).toBeUndefined();
+  });
+});

@@ -1,6 +1,7 @@
 import { Agent } from '@/services/agents/type';
 import { formatDate, formatTime } from '@/utils/date';
 import { isAlpha } from '@/utils/utils';
+import { PrintScreenOptions } from './types';
 
 /** Month name (3 letters), day, year — localized, and Hijri when that preference is active. */
 export const _formatDate = (date: string) => formatDate(date, 'MMM DD, YYYY');
@@ -34,6 +35,28 @@ export const getPrintingBaseUrl = (aname: string, bookingNumber: string) => {
  */
 export const getRegistrationCardUrl = ({ aname, bookingNumber, roomIdentifier, token }: { aname: string; bookingNumber: string; roomIdentifier: string; token: string | null }) => {
   let url = `https://${getPrintingHost()}/${aname}/printing/doc?mode=consent&id=${encodeURIComponent(bookingNumber)}&room_identifier=${encodeURIComponent(roomIdentifier)}`;
+  if (isAlpha()) {
+    url += '&environment=alpha';
+  }
+  if (token) {
+    url += `&token=${encodeURIComponent(token)}`;
+  }
+  return url;
+};
+
+/**
+ * Full URL of the booking printing screen: `baseUrl` (from `getPrintingBaseUrl`) plus the print mode, every
+ * payload entry as a query param (e.g. `strip_prices=true`), the alpha flag and the short-living token.
+ */
+export const getPrintingUrl = ({ baseUrl, options, token }: { baseUrl: string; options: PrintScreenOptions; token: string | null }) => {
+  let url = `${baseUrl}&mode=${encodeURIComponent(options.mode)}`;
+  if ('payload' in options && options.payload) {
+    url +=
+      '&' +
+      Object.entries(options.payload)
+        .map(([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(String(value))}`)
+        .join('&');
+  }
   if (isAlpha()) {
     url += '&environment=alpha';
   }

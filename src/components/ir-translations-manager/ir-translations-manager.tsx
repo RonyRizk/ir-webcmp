@@ -6,6 +6,7 @@ import { Component, Host, Prop, State, Watch, h } from '@stencil/core';
 import { Subject, Subscription, catchError, debounceTime, distinctUntilChanged, from, map, merge, of, switchMap, tap } from 'rxjs';
 import { type DuplicateSyncPlan, planDuplicateSync } from './duplicate-sync';
 import { exportSetupEntriesCsv } from './export-csv';
+import { importSetupEntriesCsv } from './import-csv';
 import { getSyncPrompt, narrowSyncPlan } from './sync-policy';
 import { buildEditSetupParams, exposedLanguagesToTranslationLanguages, setupEntryToTranslationEntry } from './setup-mapping';
 import { DuplicateInfo, EntrySavedDetail, TranslationEntry, TranslationLanguage, TranslationTable } from './types';
@@ -64,6 +65,8 @@ export class IrTranslationsManager {
   @State() isMutating: boolean = false;
   /** True while Setup is building a CSV export. */
   @State() isExporting: boolean = false;
+  /** True while Setup is ingesting an uploaded CSV. */
+  @State() isImporting: boolean = false;
   /** True once a drag reorder is applied locally but not yet persisted. */
   @State() orderDirty: boolean = false;
   /** Table the user picked while an order was still unsaved — held until they resolve the prompt. */
@@ -90,6 +93,9 @@ export class IrTranslationsManager {
   private deleteDialogRef: HTMLIrDialogElement;
   private unsavedOrderDialogRef: HTMLIrDialogElement;
   private syncDialogRef: HTMLIrTranslationsSyncDialogElement;
+  private importFileInputRef: HTMLInputElement;
+  /** Language picked from the Import menu, held while the native file picker is open. */
+  private importLanguageCode: string | null = null;
 
   private apiClientService = new ApiClient();
   private setupService = new SetupService();
@@ -889,6 +895,45 @@ export class IrTranslationsManager {
     }
   }
 
+  /** Import menu pick — remember the language, then let the user choose the file. */
+  private requestImportCsv(languageCode: string) {
+    this.importLanguageCode = languageCode;
+    this.importFileInputRef?.click();
+  }
+
+  /**
+   * Uploads the chosen CSV as base64, then refetches whatever is on screen — the import
+   * can touch any table, and duplicates may have shifted with it.
+   */
+  private async handleImportFileChosen(input: HTMLInputElement) {
+    const file = input.files?.[0];
+    const languageCode = this.importLanguageCode;
+    // Cleared so picking the same file again still fires `change`.
+    input.value = '';
+    this.importLanguageCode = null;
+    if (!file || !languageCode) {
+      return;
+    }
+    this.isImporting = true;
+    try {
+      await importSetupEntriesCsv(this.setupService, languageCode, file);
+      showToast({ type: 'success', title: 'CSV imported' });
+      if (this.isCrossTableMode) {
+        this.refresh$.next();
+      } else if (this.activeTableId) {
+        this.loadTableEntries(this.activeTableId);
+      }
+      this.loadDuplicatedSetupEntriesAcrossTables();
+    } catch (error) {
+      console.error(error);
+      if (!(error instanceof InterceptorError)) {
+        showToast({ type: 'error', title: 'Unable to import CSV' });
+      }
+    } finally {
+      this.isImporting = false;
+    }
+  }
+
   /** The settings dialog only ever reports its state on Save — apply the used-tables filter, pins, and notes visibility together. */
   private handleSaveSettings(payload: { usedTablesOnly: boolean; pinnedCodes: string[]; showNotes: boolean }) {
     this.usedTablesOnly = payload.usedTablesOnly;
@@ -1019,6 +1064,35 @@ export class IrTranslationsManager {
             </wa-dropdown-item>
           ))}
         </wa-dropdown>
+
+        {/* An import refetches rows, which would silently drop an unsaved reorder — same guard as the header search. */}
+        <wa-dropdown onwa-select={(e: CustomEvent<any>) => this.requestImportCsv(e.detail.item.value)}>
+          <ir-custom-button
+            slot="trigger"
+            size="s"
+            appearance="outlined"
+            variant="neutral"
+            withCaret
+            loading={this.isImporting}
+            disabled={this.languages.length === 0 || this.orderDirty}
+            title={this.orderDirty ? 'Save or discard the pending order first' : undefined}
+          >
+            <wa-icon name="file-import" slot="start"></wa-icon>
+            Import CSV
+          </ir-custom-button>
+          {this.orderedLanguages.map(language => (
+            <wa-dropdown-item key={language.code} value={language.code}>
+              {language.name}
+            </wa-dropdown-item>
+          ))}
+        </wa-dropdown>
+        <input
+          type="file"
+          accept=".csv,text/csv"
+          hidden
+          ref={el => (this.importFileInputRef = el)}
+          onChange={(e: Event) => this.handleImportFileChosen(e.target as HTMLInputElement)}
+        />
 
         <ir-custom-button class="tm__icon-btn" appearance="outlined" variant="neutral" onClickHandler={() => (this.settingsDialogOpen = true)}>
           <wa-icon name="gear" label="Table settings"></wa-icon>

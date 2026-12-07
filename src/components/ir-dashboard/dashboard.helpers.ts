@@ -106,6 +106,10 @@ export type PropertyFlags = { virtualIds?: ReadonlySet<number>; inactiveUnitIds?
 /** The room types the dashboard counts: only active ones (`is_active` true). */
 const activeRoomTypes = <T extends Pick<RoomType, 'is_active'>>(roomTypes: T[]): T[] => (roomTypes ?? []).filter(rt => rt.is_active);
 
+/** Whether a room type is virtual: flagged `is_virtual` by the calendar or, when the calendar leaves the flag out, listed in `flags.virtualIds`. */
+const isVirtual = (roomType: Partial<Pick<RoomType, 'id' | 'is_virtual'>> | null | undefined, { virtualIds }: PropertyFlags = {}): boolean =>
+  roomType?.is_virtual ?? (roomType?.id != null && !!virtualIds?.has(roomType.id));
+
 /** The units the dashboard counts: only active ones — not flagged `is_active` false by the calendar or the property. */
 const activeUnits = (roomType: CalendarDayRoomType, { inactiveUnitIds }: PropertyFlags = {}): CalendarDayUnit[] =>
   (roomType.physicalrooms ?? []).filter(unit => unit.is_active !== false && !(unit.id != null && inactiveUnitIds?.has(unit.id)));
@@ -126,13 +130,14 @@ function blockOn(cell: CalendarCellType | null | undefined, date: ISODate): Cell
 }
 
 /**
- * Counts the units blocked on `date` across every active unit of every active room type, each unit once: out of service
- * (status 004) and blocked (the other block statuses, 002 and 003).
+ * Counts the units blocked on `date` across every active unit of every active, real (not virtual) room type, each unit once:
+ * out of service (status 004) and blocked (the other block statuses, 002 and 003).
  */
 export function countBlockedUnits(roomTypes: CalendarDayRoomType[], date: ISODate, flags?: PropertyFlags): Pick<DashboardUnits, 'outOfService' | 'blocked'> {
   let outOfService = 0;
   let blocked = 0;
-  for (const unit of activeRoomTypes(roomTypes).flatMap(rt => activeUnits(rt, flags))) {
+  const realRoomTypes = activeRoomTypes(roomTypes).filter(rt => !isVirtual(rt, flags));
+  for (const unit of realRoomTypes.flatMap(rt => activeUnits(rt, flags))) {
     const block = blockOn(unit.calendar_cell, date);
     if (!block) {
       continue;
@@ -184,11 +189,10 @@ function occupancyOf(roomTypes: CalendarDayRoomType[], flags?: PropertyFlags): O
  */
 export function computeOccupancy(roomTypes: CalendarDayRoomType[], flags: PropertyFlags = {}): DashboardOccupancy {
   const active = activeRoomTypes(roomTypes);
-  const isVirtual = (rt: CalendarDayRoomType) => rt.is_virtual ?? (rt.id != null && !!flags.virtualIds?.has(rt.id));
-  const virtual = active.filter(isVirtual);
+  const virtual = active.filter(rt => isVirtual(rt, flags));
   return {
     real: occupancyOf(
-      active.filter(rt => !isVirtual(rt)),
+      active.filter(rt => !isVirtual(rt, flags)),
       flags,
     ),
     virtual: virtual.length ? occupancyOf(virtual, flags) : undefined,
@@ -202,7 +206,10 @@ export function computeOccupancy(roomTypes: CalendarDayRoomType[], flags: Proper
  */
 export function sumUnits(roomTypes: CalendarDayRoomType[], date: ISODate, flags?: PropertyFlags): DashboardUnits {
   const active = activeRoomTypes(roomTypes);
-  const inventories = active.map(rt => rt.exposed_inventory).filter(Boolean);
+  const inventories = active
+    .filter(rt => !isVirtual(rt, flags))
+    .map(rt => rt.exposed_inventory)
+    .filter(Boolean);
   const sum = (field: string) => (inventories.some(inv => typeof inv[field] === 'number') ? inventories.reduce((total, inv) => total + (inv[field] ?? 0), 0) : undefined);
   return {
     available: sum('rts') ?? 0,
@@ -210,6 +217,11 @@ export function sumUnits(roomTypes: CalendarDayRoomType[], date: ISODate, flags?
     total: sum('total'),
     occupancy: computeOccupancy(active, flags),
   };
+}
+
+/** Rooms across all bookings whose room type is real, not virtual — flagged `is_virtual` on the room's room type or listed in `flags.virtualIds`. */
+export function countRealRooms(bookings: Booking[], flags?: PropertyFlags): number {
+  return roomsOf(bookings).filter(room => !isVirtual(room.roomtype, flags)).length;
 }
 
 /** Revenue per available room = ADR × occupancy. */

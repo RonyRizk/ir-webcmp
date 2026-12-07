@@ -16,9 +16,9 @@ import { AgentsService } from '@/services/agents/agents.service';
 import { Agent } from '@/services/agents/type';
 import { CityLedgerService, type ClTx } from '@/services/city-ledger';
 import { mapClTxToFolioRow, FolioRow } from '@/components/ir-city-ledger/ir-city-ledger-folio/types';
-import { getPrintingBaseUrl, getRegistrationCardUrl, isAgentMode } from './functions';
+import { getPrintingBaseUrl, getPrintingUrl, getRegistrationCardUrl, isAgentMode } from './functions';
 import { realtimeService, type RealtimeMessage } from '@/services/realtime/realtime.service';
-import { extras, isAlpha } from '@/utils/utils';
+import { extras } from '@/utils/utils';
 import moment from 'moment';
 import { SvcCategory } from '@/types/enums';
 import { formatBookingNumber } from '@/utils/number';
@@ -572,38 +572,8 @@ export class IrBookingDetails {
       return window.open(`https://x.igloorooms.com/manage/AcBookingEdit.aspx?IRID=${encodeURIComponent(this.booking.system_id)}&&PM=B&TK=${encodeURIComponent(this.ticket)}`);
     }
 
-    // Start with base URL
-    let url = this.printingBaseUrl;
-
-    // Add mode safely
-    url += `&mode=${encodeURIComponent(mode)}`;
-
-    // Add ANY payload safely
-    if ('payload' in options && options.payload) {
-      const payload = options.payload;
-
-      const safeParams = Object.entries(payload)
-        .map(([key, value]) => {
-          const safeKey = encodeURIComponent(key);
-          const safeValue = encodeURIComponent(String(value));
-          return `${safeKey}=${safeValue}`;
-        })
-        .join('&');
-
-      url += `&${safeParams}`;
-    }
-
-    if (isAlpha()) {
-      url += '&environment=alpha';
-    }
-    // Add ApiClient safely
     const token = await this.fetchPrintingToken();
-    if (token) {
-      url += `&token=${encodeURIComponent(token)}`;
-    }
-
-    // Final: fully safe URL
-    window.open(url);
+    window.open(getPrintingUrl({ baseUrl: this.printingBaseUrl, options, token }));
   }
 
   private handleCloseBookingWindow() {

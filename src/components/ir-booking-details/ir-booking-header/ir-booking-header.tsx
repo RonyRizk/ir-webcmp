@@ -1,7 +1,7 @@
 import { Booking } from '@/models/booking.dto';
 import { isRequestPending } from '@/stores/ir-interceptor.store';
 import { Component, Event, EventEmitter, Fragment, h, Listen, Prop, State } from '@stencil/core';
-import { BookingDetailsDialogEvents, OpenDialogEvent, OpenSidebarEvent } from '../types';
+import { BookingDetailsDialogEvents, OpenDialogEvent, OpenSidebarEvent, PrintScreenOptions } from '../types';
 import { BookingService } from '@/services/booking-service/booking.service';
 import calendar_data from '@/stores/calendar-data';
 import { isAgentMode } from '../functions';
@@ -46,6 +46,7 @@ export class IrBookingHeader {
   @Event() closeSidebar: EventEmitter<null>;
   @Event() resetBookingEvt: EventEmitter<null>;
   @Event() openSidebar: EventEmitter<OpenSidebarEvent<any>>;
+  @Event() openPrintScreen: EventEmitter<PrintScreenOptions>;
 
   // private confirmationBG = {
   //   '001': 'bg-ir-orange',
@@ -324,7 +325,30 @@ export class IrBookingHeader {
                 </ir-custom-button>
               </Fragment>
             )}
-            {this.hasPrint && (
+            {this.hasPrint && isAgentMode(this.agent) && (
+              <wa-dropdown
+                onwa-hide={e => {
+                  e.stopImmediatePropagation();
+                  e.stopPropagation();
+                }}
+                onwa-select={e => {
+                  e.stopImmediatePropagation();
+                  e.stopPropagation();
+                  if ((e.detail as any).item.value === 'strip-prices') {
+                    this.openPrintScreen.emit({ mode: 'printing', payload: { strip_prices: true } });
+                    return;
+                  }
+                  this.openPrintScreen.emit({ mode: 'printing' });
+                }}
+              >
+                <wa-button slot="trigger" withCaret variant="brand" size="s" appearance="outlined">
+                  <wa-icon label={t('Lcz_Print', { fallback: 'Print' })} name="print" style={{ fontSize: '1.2rem' }}></wa-icon>
+                </wa-button>
+                <wa-dropdown-item value="full">{t('Lcz_PrintFullBooking', { fallback: 'Print full booking' })}</wa-dropdown-item>
+                <wa-dropdown-item value="strip-prices">{t('Lcz_PrintWithoutPrices', { fallback: 'Print without prices' })}</wa-dropdown-item>
+              </wa-dropdown>
+            )}
+            {this.hasPrint && !isAgentMode(this.agent) && (
               <Fragment>
                 <wa-tooltip for="print">{t('Lcz_PrintBookingTooltip', { fallback: 'Print booking' })}</wa-tooltip>
                 <ir-custom-button id="print" variant="brand" size="s" appearance="outlined">

@@ -9,7 +9,9 @@ import {
   SetupEntrySchema,
   ZExposedLanguagesSchema,
   ExportSetupEntriesToCSVParamsSchema,
+  ImportSetupEntriesFromCSVParamsSchema,
   type ExportSetupEntriesToCSVParams,
+  type ImportSetupEntriesFromCSVParams,
   type EditSetupParams,
   type EditSetupManyParams,
   type GetSetupEntryByCodeParams,
@@ -183,5 +185,9 @@ export class SetupService {
   public exportSetupEntriesToCSV(params: ExportSetupEntriesToCSVParams): Promise<string> {
     const payload = ExportSetupEntriesToCSVParamsSchema.parse(params);
     return this.request<string>('/Export_Setup_Entries_To_CSV', payload);
+  }
+  public importSetupEntriesFromCSV(params: ImportSetupEntriesFromCSVParams): Promise<string> {
+    const payload = ImportSetupEntriesFromCSVParamsSchema.parse(params);
+    return this.request<string>('/Import_Setup_Entries_From_CSV', payload);
   }
 }

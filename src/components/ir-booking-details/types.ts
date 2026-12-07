@@ -41,6 +41,12 @@ export type PrintScreenOptions =
       mode: 'printing' | 'invoice' | 'proforma' | 'creditnote';
     }
   | {
+      mode: 'printing';
+      payload: {
+        strip_prices: boolean;
+      };
+    }
+  | {
       mode: 'registration-card';
       payload: {
         room_identifier: string;

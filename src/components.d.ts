@@ -1345,22 +1345,52 @@ export namespace Components {
         "selected": boolean;
         "value": string;
     }
+    /**
+     * Table cell showing a booking's total and, when something is payable, a one-click button
+     * that asks the host page to open the payment folio pre-filled for that amount.
+     * See `readme.md` for the full decision table.
+     */
     interface IrBalanceCell {
+        /**
+          * Booking number echoed back in `payBookingBalance`.
+         */
         "bookingNumber": string;
+        /**
+          * Currency symbol used to format every amount.
+         */
         "currencySymbol": string;
         /**
+          * `block` stacks label, price and button; `inline` lays them out in one row.
           * @default 'block'
          */
         "display": 'inline' | 'block';
+        /**
+          * Booking financials: drive the price line and, for cancelled direct bookings, the penalty button.
+         */
         "financial": Booking['financial'];
+        /**
+          * Guest-side financials: `due_amount` drives the balance button for every other booking.
+         */
         "guestFinancial": Booking['guest_financial'];
+        /**
+          * Whether the booking was made direct (not through a channel). Only direct cancellations charge a penalty here.
+         */
         "isDirect": boolean;
+        /**
+          * Optional caption rendered before the value as `"{label}:"` (used by the mobile card).
+         */
         "label": string;
         /**
           * Date (`YYYY-MM-DD`) the payment is recorded on, e.g. the dashboard's selected day. Defaults to today.
          */
         "paymentDate": string;
+        /**
+          * Hide the gross total (arrivals/departures). The price line then shows `0` while `financial.due_amount` is zero, and is hidden otherwise.
+         */
         "removeBalance": boolean;
+        /**
+          * Booking status code; `003`/`004` mean cancelled.
+         */
         "statusCode": string;
     }
     interface IrBilling {
@@ -10071,6 +10101,11 @@ declare global {
     interface HTMLIrBalanceCellElementEventMap {
         "payBookingBalance": { booking_nbr: string; payment: Payment };
     }
+    /**
+     * Table cell showing a booking's total and, when something is payable, a one-click button
+     * that asks the host page to open the payment folio pre-filled for that amount.
+     * See `readme.md` for the full decision table.
+     */
     interface HTMLIrBalanceCellElement extends Components.IrBalanceCell, HTMLStencilElement {
         addEventListener<K extends keyof HTMLIrBalanceCellElementEventMap>(type: K, listener: (this: HTMLIrBalanceCellElement, ev: IrBalanceCellCustomEvent<HTMLIrBalanceCellElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -10388,6 +10423,7 @@ declare global {
         "closeSidebar": null;
         "resetBookingEvt": null;
         "openSidebar": OpenSidebarEvent<any>;
+        "openPrintScreen": PrintScreenOptions;
     }
     interface HTMLIrBookingHeaderElement extends Components.IrBookingHeader, HTMLStencilElement {
         addEventListener<K extends keyof HTMLIrBookingHeaderElementEventMap>(type: K, listener: (this: HTMLIrBookingHeaderElement, ev: IrBookingHeaderCustomEvent<HTMLIrBookingHeaderElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -16569,23 +16605,56 @@ declare namespace LocalJSX {
         "selected"?: boolean;
         "value"?: string;
     }
+    /**
+     * Table cell showing a booking's total and, when something is payable, a one-click button
+     * that asks the host page to open the payment folio pre-filled for that amount.
+     * See `readme.md` for the full decision table.
+     */
     interface IrBalanceCell {
+        /**
+          * Booking number echoed back in `payBookingBalance`.
+         */
         "bookingNumber": string;
+        /**
+          * Currency symbol used to format every amount.
+         */
         "currencySymbol": string;
         /**
+          * `block` stacks label, price and button; `inline` lays them out in one row.
           * @default 'block'
          */
         "display"?: 'inline' | 'block';
+        /**
+          * Booking financials: drive the price line and, for cancelled direct bookings, the penalty button.
+         */
         "financial": Booking['financial'];
+        /**
+          * Guest-side financials: `due_amount` drives the balance button for every other booking.
+         */
         "guestFinancial": Booking['guest_financial'];
+        /**
+          * Whether the booking was made direct (not through a channel). Only direct cancellations charge a penalty here.
+         */
         "isDirect": boolean;
+        /**
+          * Optional caption rendered before the value as `"{label}:"` (used by the mobile card).
+         */
         "label"?: string;
+        /**
+          * Emitted when the balance button is clicked. Bubbles and crosses shadow roots so the owning page (dashboard, arrivals, departures, booking listing) can open its payment folio. `payment.amount` is always positive; `payment.payment_type.code` is `001` (charge) or `010` (refund).
+         */
         "onPayBookingBalance"?: (event: IrBalanceCellCustomEvent<{ booking_nbr: string; payment: Payment }>) => void;
         /**
           * Date (`YYYY-MM-DD`) the payment is recorded on, e.g. the dashboard's selected day. Defaults to today.
          */
         "paymentDate"?: string;
+        /**
+          * Hide the gross total (arrivals/departures). The price line then shows `0` while `financial.due_amount` is zero, and is hidden otherwise.
+         */
         "removeBalance"?: boolean;
+        /**
+          * Booking status code; `003`/`004` mean cancelled.
+         */
         "statusCode": string;
     }
     interface IrBilling {
@@ -17046,6 +17115,7 @@ declare namespace LocalJSX {
         "hasPrint"?: boolean;
         "hasReceipt"?: boolean;
         "onCloseSidebar"?: (event: IrBookingHeaderCustomEvent<null>) => void;
+        "onOpenPrintScreen"?: (event: IrBookingHeaderCustomEvent<PrintScreenOptions>) => void;
         "onOpenSidebar"?: (event: IrBookingHeaderCustomEvent<OpenSidebarEvent<any>>) => void;
         "onResetBookingEvt"?: (event: IrBookingHeaderCustomEvent<null>) => void;
     }
@@ -26571,6 +26641,11 @@ declare module "@stencil/core" {
             "ir-auth": LocalJSX.IntrinsicElements["ir-auth"] & JSXBase.HTMLAttributes<HTMLIrAuthElement>;
             "ir-autocomplete": LocalJSX.IntrinsicElements["ir-autocomplete"] & JSXBase.HTMLAttributes<HTMLIrAutocompleteElement>;
             "ir-autocomplete-option": LocalJSX.IntrinsicElements["ir-autocomplete-option"] & JSXBase.HTMLAttributes<HTMLIrAutocompleteOptionElement>;
+            /**
+             * Table cell showing a booking's total and, when something is payable, a one-click button
+             * that asks the host page to open the payment folio pre-filled for that amount.
+             * See `readme.md` for the full decision table.
+             */
             "ir-balance-cell": LocalJSX.IntrinsicElements["ir-balance-cell"] & JSXBase.HTMLAttributes<HTMLIrBalanceCellElement>;
             "ir-billing": LocalJSX.IntrinsicElements["ir-billing"] & JSXBase.HTMLAttributes<HTMLIrBillingElement>;
             "ir-billing-drawer": LocalJSX.IntrinsicElements["ir-billing-drawer"] & JSXBase.HTMLAttributes<HTMLIrBillingDrawerElement>;

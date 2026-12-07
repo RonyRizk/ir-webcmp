@@ -201,3 +201,9 @@ export const ExportSetupEntriesToCSVParamsSchema = z.object({
   language: z.string(),
 });
 export type ExportSetupEntriesToCSVParams = z.infer<typeof ExportSetupEntriesToCSVParamsSchema>;
+
+export const ImportSetupEntriesFromCSVParamsSchema = z.object({
+  language: z.string(),
+  csv_base64: z.string(),
+});
+export type ImportSetupEntriesFromCSVParams = z.infer<typeof ImportSetupEntriesFromCSVParamsSchema>;

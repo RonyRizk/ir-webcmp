@@ -21,11 +21,12 @@
 
 ## Events
 
-| Event             | Description | Type                |
-| ----------------- | ----------- | ------------------- |
-| `closeSidebar`    |             | `CustomEvent<null>` |
-| `openSidebar`     |             | `CustomEvent<any>`  |
-| `resetBookingEvt` |             | `CustomEvent<null>` |
+| Event             | Description | Type                                                                                                                                                                                                                                                                                   |
+| ----------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `closeSidebar`    |             | `CustomEvent<null>`                                                                                                                                                                                                                                                                    |
+| `openPrintScreen` |             | `CustomEvent<{ mode: "invoice" \| "printing" \| "proforma" \| "creditnote"; } \| { mode: "printing"; payload: { strip_prices: boolean; }; } \| { mode: "receipt"; payload: { pid: string; rnb: string; }; } \| { mode: "registration-card"; payload: { room_identifier: string; }; }>` |
+| `openSidebar`     |             | `CustomEvent<any>`                                                                                                                                                                                                                                                                     |
+| `resetBookingEvt` |             | `CustomEvent<null>`                                                                                                                                                                                                                                                                    |
 
 
 ## Dependencies

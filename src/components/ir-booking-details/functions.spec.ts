@@ -1,4 +1,4 @@
-import { getPrintingBaseUrl, getRegistrationCardUrl } from './functions';
+import { getPrintingBaseUrl, getPrintingUrl, getRegistrationCardUrl } from './functions';
 
 type Env = Window & { environment?: string };
 
@@ -48,6 +48,22 @@ describe('getRegistrationCardUrl', () => {
   it('leaves the token out when none could be fetched', () => {
     expect(getRegistrationCardUrl({ aname: 'a35', bookingNumber: '12345', roomIdentifier: 'R-1', token: null })).toBe(
       'https://gateway.igloorooms.com/PrintBooking/a35/printing/doc?mode=consent&id=12345&room_identifier=R-1',
+    );
+  });
+});
+
+describe('getPrintingUrl', () => {
+  const baseUrl = 'https://gateway.igloorooms.com/PrintBooking/a35/printing/fd?id=12345';
+
+  it('asks the printing screen to strip prices when printing without prices', () => {
+    expect(getPrintingUrl({ baseUrl, options: { mode: 'printing', payload: { strip_prices: true } }, token: 'tok' })).toBe(
+      'https://gateway.igloorooms.com/PrintBooking/a35/printing/fd?id=12345&mode=printing&strip_prices=true&token=tok',
+    );
+  });
+
+  it('leaves strip_prices out when printing the full booking', () => {
+    expect(getPrintingUrl({ baseUrl, options: { mode: 'printing' }, token: 'tok' })).toBe(
+      'https://gateway.igloorooms.com/PrintBooking/a35/printing/fd?id=12345&mode=printing&token=tok',
     );
   });
 });
