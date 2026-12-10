@@ -1,5 +1,6 @@
 import { Component, Event, EventEmitter, Host, Prop, State, Watch, h } from '@stencil/core';
 import { v4 } from 'uuid';
+import { Subject, Subscription, buffer, concatMap, defer, share, switchMap, take, zip } from 'rxjs';
 import moment from 'moment';
 import { realtimeService, type RealtimeReason } from '@/services/realtime/realtime.service';
 import type { ServiceCategoryOption } from './ir-city-ledger-transaction-drawer/ir-city-ledger-transaction-form/ir-city-ledger-transaction-form.schema';
@@ -9,6 +10,12 @@ import { CityLedgerService, type ClTx } from '@/services/city-ledger';
 import calendar_data from '@/stores/calendar-data';
 import { Agent } from '@/services/agents/type';
 import { t } from '@/services/locale/t';
+
+type FolioMessage = { reason: RealtimeReason; payload: unknown };
+type LoadedFolio = {
+  result: Awaited<ReturnType<CityLedgerService['fetchCL']>> | undefined;
+  statement: Awaited<ReturnType<CityLedgerService['getCLStatement']>>;
+};
 
 @Component({
   tag: 'ir-city-ledger-folio',
@@ -39,21 +46,45 @@ export class IrCityLedgerFolio {
   @State() private isFetchingExcel: boolean = false;
 
   @Event() folioSummaryUpdate: EventEmitter<FolioSummary>;
+  /** An entry was saved or deleted here, so account-level totals shown outside the folio are stale. */
+  @Event() folioEntriesChanged: EventEmitter<void>;
 
   private cityLedgerService = new CityLedgerService();
   private unsubscribeRealtime: (() => void) | null = null;
   private clLockingPending = new Map<number, boolean>();
   private clLockingTimer: ReturnType<typeof setTimeout> | null = null;
 
-  componentDidLoad() {
-    this.unsubscribeRealtime = realtimeService.subscribe(this.propertyId, async msg => {
-      await this.handleFolioMessage(msg.reason, msg.payload);
-    });
+  /** Socket messages for this property. */
+  private realtime$ = new Subject<FolioMessage>();
+  /** Reload requests. A newer one cancels an older one still in flight, so a stale answer never lands. */
+  private folioRequests$ = new Subject<void>();
+  private subscriptions: Subscription | null = null;
+
+  connectedCallback() {
+    this.subscriptions = new Subscription();
+    this.subscriptions.add(this.realtime$.pipe(concatMap(msg => this.handleFolioMessage(msg))).subscribe());
+    this.subscriptions.add(
+      this.folioRequests$
+        .pipe(
+          switchMap(() => {
+            const loaded$ = defer(() => this.loadFolio()).pipe(share());
+            // A reload can be answered before a change it overlaps was saved, so the messages that arrive
+            // while it is in flight are replayed on top of its data. Every handler is safe to run twice.
+            const missed$ = this.realtime$.pipe(buffer(loaded$), take(1));
+            return zip(loaded$, missed$);
+          }),
+          concatMap(([folio, missed]) => this.applyFolio(folio, missed)),
+        )
+        .subscribe(),
+    );
+    this.unsubscribeRealtime = realtimeService.subscribe(this.propertyId, msg => this.realtime$.next({ reason: msg.reason, payload: msg.payload }));
   }
 
   disconnectedCallback() {
     this.unsubscribeRealtime?.();
     this.unsubscribeRealtime = null;
+    this.subscriptions?.unsubscribe();
+    this.subscriptions = null;
     if (this.clLockingTimer !== null) {
       clearTimeout(this.clLockingTimer);
       this.clLockingTimer = null;
@@ -128,6 +159,8 @@ export class IrCityLedgerFolio {
       CL_TX_CREATED: async payload => {
         const tx = payload as ClTx;
         if (tx.TRAVEL_AGENCY_ID !== this.agent?.id) return;
+        // The refetch after a save can already hold this tx by the time its socket message arrives.
+        if (this.data.some(r => r._raw.CL_TX_ID === tx.CL_TX_ID)) return;
         const row: FolioRow = { ...mapClTxToFolioRow(tx), _rowId: v4() };
         let running = this.startingBalance;
         this.data = [...this.data, row].map(r => {
@@ -139,10 +172,12 @@ export class IrCityLedgerFolio {
     };
   }
 
-  private async handleFolioMessage(reason: RealtimeReason, payload: unknown): Promise<void> {
-    const handler = this.getFolioSocketHandlers()[reason];
-    if (!handler) return;
-    await handler(payload);
+  private async handleFolioMessage({ reason, payload }: FolioMessage): Promise<void> {
+    try {
+      await this.getFolioSocketHandlers()[reason]?.(payload);
+    } catch (error) {
+      console.error(`Failed to apply realtime ${reason}`, error);
+    }
   }
 
   private applyClLockingUpdates(): void {
@@ -174,7 +209,8 @@ export class IrCityLedgerFolio {
         IS_DELETE: true,
       });
       this.deleteTarget = null;
-      await this.fetchFolioData();
+      this.folioEntriesChanged.emit();
+      this.fetchFolioData();
     } catch (error) {
       console.error('Failed to delete city ledger entry', error);
     } finally {
@@ -267,17 +303,18 @@ export class IrCityLedgerFolio {
     }
   }
 
-  private async fetchFolioData() {
+  private fetchFolioData() {
     if (!this.agent?.id || (!this.filters?.fromDate && !this.filters?.toDate)) return;
+    this.isLoading = true;
+    this.folioRequests$.next();
+  }
 
+  private async loadFolio(): Promise<LoadedFolio | null> {
     const effectiveFrom = this.filters.fromDate ? this.filters.fromDate : moment(this.filters.toDate).subtract(5, 'years').format('YYYY-MM-DD');
     const effectiveTo = this.filters.toDate ? this.filters.toDate : moment(this.filters.fromDate).add(5, 'years').format('YYYY-MM-DD');
 
     try {
-      this.isLoading = true;
-
       const currencyId = calendar_data?.property?.currency?.id;
-
       const [result, statement] = await Promise.all([
         this.fetchCl(),
         this.cityLedgerService.getCLStatement({
@@ -287,7 +324,20 @@ export class IrCityLedgerFolio {
           END_DATE: effectiveTo,
         }),
       ]);
+      return { result, statement };
+    } catch (error) {
+      console.error('Failed to fetch city ledger folio', error);
+      return null;
+    }
+  }
 
+  private async applyFolio(folio: LoadedFolio | null, missed: FolioMessage[]): Promise<void> {
+    try {
+      if (!folio) {
+        this.data = [];
+        return;
+      }
+      const { result, statement } = folio;
       const txList: ClTx[] = result?.My_Cl_tx ?? [];
       this.totalCount = result?.TOTAL_COUNT ?? 0;
 
@@ -316,9 +366,10 @@ export class IrCityLedgerFolio {
         currentBalance: this.closingBalance,
         unbilledCount,
       });
-    } catch (error) {
-      console.error('Failed to fetch city ledger folio', error);
-      this.data = [];
+
+      for (const msg of missed) {
+        await this.handleFolioMessage(msg);
+      }
     } finally {
       this.isLoading = false;
       this.hasFetched = true;
@@ -331,10 +382,10 @@ export class IrCityLedgerFolio {
         {/* Filters */}
         <ir-city-ledger-folio-filters
           onFiltersChange={e => (this.filters = e.detail)}
-          onApplyFilters={async e => {
+          onApplyFilters={e => {
             this.filters = e.detail;
             this.pageIndex = 0;
-            await this.fetchFolioData();
+            this.fetchFolioData();
           }}
           onAddEntry={() => {
             this.editingTransaction = null;
@@ -366,14 +417,14 @@ export class IrCityLedgerFolio {
           currencySymbol={calendar_data.property?.currency?.symbol}
           currencies={this.currencies}
           serviceCategoryOptions={this.serviceCategoryOptions}
-          onPageChange={async e => {
+          onPageChange={e => {
             this.pageIndex = e.detail.pageIndex;
             this.pageSize = e.detail.pageSize;
-            await this.fetchFolioData();
+            this.fetchFolioData();
           }}
-          onFetchRequested={async () => {
+          onFetchRequested={() => {
             this.pageIndex = 0;
-            await this.fetchFolioData();
+            this.fetchFolioData();
           }}
           onGenerateInvoice={e => console.log('Generate invoice for', e.detail)}
           onEditEntry={e => {
@@ -412,6 +463,7 @@ export class IrCityLedgerFolio {
           transaction={this.editingTransaction}
           drawerLabel={this.editingTransaction ? t('Lcz_EditEntryTitle', { fallback: 'Edit Entry' }) : t('Lcz_NewEntryTitle', { fallback: 'New Entry' })}
           onTransactionSaved={() => {
+            this.folioEntriesChanged.emit();
             this.fetchFolioData();
           }}
           onCloseDrawer={() => {

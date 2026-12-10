@@ -10799,6 +10799,7 @@ declare global {
     };
     interface HTMLIrCityLedgerFolioElementEventMap {
         "folioSummaryUpdate": FolioSummary;
+        "folioEntriesChanged": void;
     }
     interface HTMLIrCityLedgerFolioElement extends Components.IrCityLedgerFolio, HTMLStencilElement {
         addEventListener<K extends keyof HTMLIrCityLedgerFolioElementEventMap>(type: K, listener: (this: HTMLIrCityLedgerFolioElement, ev: IrCityLedgerFolioCustomEvent<HTMLIrCityLedgerFolioElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -17601,6 +17602,10 @@ declare namespace LocalJSX {
           * @default 'en'
          */
         "language"?: string;
+        /**
+          * An entry was saved or deleted here, so account-level totals shown outside the folio are stale.
+         */
+        "onFolioEntriesChanged"?: (event: IrCityLedgerFolioCustomEvent<void>) => void;
         "onFolioSummaryUpdate"?: (event: IrCityLedgerFolioCustomEvent<FolioSummary>) => void;
         "propertyId"?: number;
         /**

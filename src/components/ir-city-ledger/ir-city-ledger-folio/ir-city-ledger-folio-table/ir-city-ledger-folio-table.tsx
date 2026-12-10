@@ -247,8 +247,11 @@ export class IrCityLedgerFolioTable {
       size: 48,
       cell: info => {
         const row = info.row.original;
-        if (row._raw.IS_LOCKED || row._raw.CL_TX_TYPE_CODE === ClTxTypeCode.OpeningBalance) return <div class={'fiscal-table__action-trigger --placeholder'}></div>;
-        const canEditOrDelete = actionableClTypes.has(row._raw.CL_TX_TYPE_CODE as any) && !row._raw.CATEGORY;
+        if (row._raw.IS_LOCKED) return <div class={'fiscal-table__action-trigger --placeholder'}></div>;
+        // An opening balance can only be edited: it is never held or deleted.
+        const isOpeningBalance = row._raw.CL_TX_TYPE_CODE === ClTxTypeCode.OpeningBalance;
+        const canEdit = isOpeningBalance || (actionableClTypes.has(row._raw.CL_TX_TYPE_CODE as any) && !row._raw.CATEGORY);
+        const canDelete = !isOpeningBalance && canEdit;
         return (
           <wa-dropdown
             onwa-hide={e => {
@@ -262,11 +265,13 @@ export class IrCityLedgerFolioTable {
             <wa-button slot="trigger" size="s" variant="neutral" appearance="plain" class="fiscal-table__action-trigger">
               <wa-icon name="ellipsis-vertical" style={{ fontSize: '1rem' }}></wa-icon>
             </wa-button>
-            <wa-dropdown-item value="hold-transaction">
-              {row._raw.IS_HOLD ? t('Lcz_RevertToUnbilled', { fallback: 'Revert to Unbilled' }) : t('Lcz_HoldEntry', { fallback: 'Hold entry' })}
-            </wa-dropdown-item>
-            {canEditOrDelete && <wa-dropdown-item value="edit-transaction">{t('Lcz_Edit', { fallback: 'Edit' })}</wa-dropdown-item>}
-            {canEditOrDelete && (
+            {!isOpeningBalance && (
+              <wa-dropdown-item value="hold-transaction">
+                {row._raw.IS_HOLD ? t('Lcz_RevertToUnbilled', { fallback: 'Revert to Unbilled' }) : t('Lcz_HoldEntry', { fallback: 'Hold entry' })}
+              </wa-dropdown-item>
+            )}
+            {canEdit && <wa-dropdown-item value="edit-transaction">{t('Lcz_Edit', { fallback: 'Edit' })}</wa-dropdown-item>}
+            {canDelete && (
               <wa-dropdown-item value="delete-transaction" variant="danger">
                 {t('Lcz_Delete', { fallback: 'Delete' })}
               </wa-dropdown-item>

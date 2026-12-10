@@ -297,6 +297,8 @@ export function validateEmail(email: string) {
 // NB: relative, not `@/utils/number` — Stencil's transpiler rewrites tsconfig path
 // aliases on `import` statements but not on re-exports, so the alias fails under jest.
 export { formatAmount } from './number';
+
+const PRIVILEGE_USERS_SET = new Set(['1', '4']); // 4 = MPO, 1 = Super Admin
 /**
  * Determines whether the given user has privileged (global or elevated) access.
  *
@@ -319,8 +321,7 @@ export { formatAmount } from './number';
  */
 export const isPrivilegedUser = (userTypeCode: number): boolean => {
   // User type codes that have global or elevated access
-  const privilegedUserTypes = [1, 4]; // 4 = MPO, 1 = Super Admin
-  return privilegedUserTypes.includes(userTypeCode);
+  return PRIVILEGE_USERS_SET.has(userTypeCode?.toString());
 };
 
 export const extras = [

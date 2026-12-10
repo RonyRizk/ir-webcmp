@@ -1,4 +1,5 @@
 import { BookingNumberSchema, DateSchema, LanguageSchema, PropertyIdSchema } from '@/services/commonSchemas';
+import { isPrivilegedUser } from '@/utils/utils';
 import * as z from 'zod';
 
 // ---------------------------------------------------------------------------
@@ -61,7 +62,7 @@ export type IExposedBookingsCriteria = z.infer<typeof ExposedBookingsCriteriaSch
 // Exposed bookings (Get_Exposed_Bookings)
 // ---------------------------------------------------------------------------
 
-export const ExposedBookingsParamsSchema = LanguageSchema.extend({
+const ExposedBookingsParamsBaseSchema = LanguageSchema.extend({
   channel: z.string(),
 
   // These are null in your initialState, so allow nulls
@@ -90,8 +91,24 @@ export const ExposedBookingsParamsSchema = LanguageSchema.extend({
   total_count: z.number().int(),
 
   is_to_export: z.boolean(),
-
   property_ids: z.array(PropertyIdSchema).nullable().optional(),
+});
+
+/**
+ * Request params / user selection for `Get_Exposed_Bookings`.
+ * `property_id` is required unless the request spans properties: a privileged user in the combined view.
+ */
+export const ExposedBookingsParamsSchema = ExposedBookingsParamsBaseSchema.superRefine((params, ctx) => {
+  if (isPrivilegedUser(params.userTypeCode) && params.is_combined_view) {
+    return;
+  }
+  if (params.property_id === null || params.property_id === undefined) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ['property_id'],
+      message: 'property_id is required unless a privileged user is in the combined view',
+    });
+  }
 });
 /** Request params / user selection for `Get_Exposed_Bookings`. */
 export type ExposedBookingsParams = z.infer<typeof ExposedBookingsParamsSchema>;

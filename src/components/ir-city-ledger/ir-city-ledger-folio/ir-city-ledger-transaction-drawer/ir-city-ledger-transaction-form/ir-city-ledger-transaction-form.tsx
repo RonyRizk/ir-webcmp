@@ -276,7 +276,9 @@ export class IrCityLedgerTransactionForm {
               if (
                 ClTxTypeCode.DebitNote === type.CODE_NAME ||
                 ClTxTypeCode.AdjustmentCredit === type.CODE_NAME ||
-                (type.CODE_NAME === ClTxTypeCode.OpeningBalance && (this.agent.has_opening_balance || this.booking !== null))
+                (type.CODE_NAME === ClTxTypeCode.OpeningBalance &&
+                  this.transaction?.CL_TX_TYPE_CODE !== ClTxTypeCode.OpeningBalance &&
+                  (this.agent.has_opening_balance || this.booking !== null))
               ) {
                 return null;
               }

@@ -270,6 +270,7 @@ export class IrCityLedger {
                     serviceCategoryOptions={this.serviceCategoryOptions}
                     currencies={this.currencies}
                     onFolioSummaryUpdate={e => (this.folioSummary = e.detail)}
+                    onFolioEntriesChanged={() => this.toolbarRef?.refresh()}
                   ></ir-city-ledger-folio>
                   {/* )} */}
                 </wa-tab-panel>

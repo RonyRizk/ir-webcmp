@@ -110,6 +110,7 @@ export class IrAuth {
   }
 
   componentDidLoad() {
+    this.clearAllData();
     this.languageSync.connect();
     if (this.autoUsername && this.autoPassword) {
       this.username = this.autoUsername;
@@ -117,7 +118,31 @@ export class IrAuth {
       this.authenticate();
     }
   }
+  private clearAllData() {
+    try {
+      document.cookie.split(';').forEach(function (c) {
+        document.cookie = c.trim().split('=')[0] + '=;expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/';
+      });
+      console.log('Clear all cookies : Done');
 
+      // Clear session storage
+      sessionStorage.clear();
+      console.log('Clear session storage : Done');
+
+      // Clear local storage
+      const irLanguage = localStorage.getItem('ir_language');
+      localStorage.clear();
+      console.log('Clear local storage : Done');
+      // Restore ir_language if it existed
+      if (irLanguage !== null) {
+        localStorage.setItem('ir_language', irLanguage);
+        console.log('Restored ir_language : Done');
+      }
+    } catch (e) {
+      console.log('clearAllData: ' + e.message);
+    }
+    // Clear all cookies
+  }
   disconnectedCallback() {
     this.languageSync.disconnect();
     this.formEl?.removeEventListener('submit', this.handleSubmit, true);
@@ -226,6 +251,7 @@ export class IrAuth {
     this.writeStorage('USERNAME', this.rememberUsername ? this.username : '');
     this.isLoading = true;
     try {
+      localStorage.removeItem('_Selected_Ac');
       const userInfo = await this.authService.isAuthenticated({ username: this.username, password: this.password });
       this.writeStorage('UserInfo_b', JSON.stringify(userInfo));
 

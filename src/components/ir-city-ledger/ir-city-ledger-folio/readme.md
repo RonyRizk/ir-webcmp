@@ -19,9 +19,10 @@
 
 ## Events
 
-| Event                | Description | Type                        |
-| -------------------- | ----------- | --------------------------- |
-| `folioSummaryUpdate` |             | `CustomEvent<FolioSummary>` |
+| Event                 | Description                                                                                    | Type                        |
+| --------------------- | ---------------------------------------------------------------------------------------------- | --------------------------- |
+| `folioEntriesChanged` | An entry was saved or deleted here, so account-level totals shown outside the folio are stale. | `CustomEvent<void>`         |
+| `folioSummaryUpdate`  |                                                                                                | `CustomEvent<FolioSummary>` |
 
 
 ## Dependencies

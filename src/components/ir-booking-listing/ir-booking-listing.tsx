@@ -104,6 +104,11 @@ export class IrBookingListing {
     });
   }
 
+  private get isCombinedView() {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('VIEW_MODE') === 'CV';
+  }
+
   private async initializeApp() {
     try {
       this.isLoading = true;
@@ -111,9 +116,13 @@ export class IrBookingListing {
       // so the requests below are built with the right language on first mount.
       const localeReady = LocaleController.load({ language: this.language, tables: SCREEN_TABLES.bookingListing });
       this.havePrivilege = isPrivilegedUser(this.userType);
+      const isCombinedView = this.isCombinedView;
+      // Only a privileged user in the combined view spans properties; everyone else is scoped to one property.
+      const spansProperties = this.havePrivilege && isCombinedView;
+      const isPropertyScoped = !spansProperties;
 
-      let propertyId = this.propertyid;
-      if (!this.havePrivilege) {
+      let propertyId = isPropertyScoped ? this.propertyid : null;
+      if (isPropertyScoped) {
         if (!this.propertyid && !this.p) {
           throw new Error('Property ID or username is required');
         }
@@ -131,14 +140,14 @@ export class IrBookingListing {
 
       const parallelRequests: Promise<unknown>[] = [
         this.setupService.getPaymentEntries(),
-        this.bookingListingService.getExposedBookingsCriteria({ property_id: this.havePrivilege ? null : propertyId, language: LocaleController.language }),
+        this.bookingListingService.getExposedBookingsCriteria({ property_id: propertyId, language: LocaleController.language }),
         localeReady,
       ];
 
       // let propertyDataIndex: number | null = null;
       let allowedPropertiesIndex: number | null = null;
 
-      if (this.propertyid && !this.havePrivilege) {
+      if (this.propertyid && isPropertyScoped) {
         // propertyDataIndex = parallelRequests.length;
         parallelRequests.push(
           this.roomService.getExposedProperty({
@@ -149,7 +158,7 @@ export class IrBookingListing {
         );
       }
 
-      if (this.havePrivilege) {
+      if (spansProperties) {
         allowedPropertiesIndex = parallelRequests.length;
         parallelRequests.push(this.propertyService.getExposedAllowedProperties());
       }
@@ -163,9 +172,11 @@ export class IrBookingListing {
 
       updateUserSelection('property_id', propertyId);
 
+      // Kept in the store so every listing request (header search/export, load more, pagination) carries it.
       updateUserSelections({
         property_ids: this.allowedProperties,
         userTypeCode: this.userType,
+        is_combined_view: isCombinedView,
       });
 
       await this.fetchBookings();
