@@ -37,6 +37,7 @@
  - [ir-meal-report](../ir-meal-report)
  - [ir-monthly-bookings-report](../ir-monthly-bookings-report)
  - [ir-queue-manager](../ir-queue-manager)
+ - [ir-rate-parity-alert](../ir-rate-parity-alert)
  - [ir-room-nights](../igloo-calendar/ir-room-nights)
  - [ir-sales-by-channel](../ir-sales-by-channel)
  - [ir-sales-by-country](../ir-sales-by-country)
@@ -70,6 +71,7 @@ graph TD;
   ir-meal-report --> ir-loading-screen
   ir-monthly-bookings-report --> ir-loading-screen
   ir-queue-manager --> ir-loading-screen
+  ir-rate-parity-alert --> ir-loading-screen
   ir-room-nights --> ir-loading-screen
   ir-sales-by-channel --> ir-loading-screen
   ir-sales-by-country --> ir-loading-screen

@@ -103,6 +103,8 @@ import { Notification } from "./components/ir-notifications/types";
 import { PaymentOption } from "./models/payment-options";
 import { IrComboboxSelectEventDetail } from "./components/ui/ir-picker/ir-picker";
 import { GetACByACID } from "./components/pms-header/ir-property-switcher/legacy.types";
+import { RateParityAlertItem } from "./services/system/types";
+import { RateParityFilters } from "./components/ir-rate-parity-alert/utils";
 import { SidebarOpenEvent as SidebarOpenEvent1 } from "./components/ir-daily-revenue/types";
 import { IrRoomHeaderAction } from "./components/ir-booking-details/ir-room/ir-room-header/ir-room-header";
 import { ChannelReportResult, ChannelSaleFilter, SalesByChannelMode } from "./components/ir-sales-by-channel/types";
@@ -224,6 +226,8 @@ export { Notification } from "./components/ir-notifications/types";
 export { PaymentOption } from "./models/payment-options";
 export { IrComboboxSelectEventDetail } from "./components/ui/ir-picker/ir-picker";
 export { GetACByACID } from "./components/pms-header/ir-property-switcher/legacy.types";
+export { RateParityAlertItem } from "./services/system/types";
+export { RateParityFilters } from "./components/ir-rate-parity-alert/utils";
 export { SidebarOpenEvent as SidebarOpenEvent1 } from "./components/ir-daily-revenue/types";
 export { IrRoomHeaderAction } from "./components/ir-booking-details/ir-room/ir-room-header/ir-room-header";
 export { ChannelReportResult, ChannelSaleFilter, SalesByChannelMode } from "./components/ir-sales-by-channel/types";
@@ -6327,6 +6331,72 @@ export namespace Components {
          */
         "withOverlay": boolean;
     }
+    /**
+     * Google Hotels rate parity alert: properties whose direct rate is undercut by an OTA. Superadmin / MPO only.
+     */
+    interface IrRateParityAlert {
+        "baseUrl": string;
+        /**
+          * @default ''
+         */
+        "language": string;
+        /**
+          * @default ''
+         */
+        "ticket": string;
+        /**
+          * The signed-in user's type: `1` is Super Admin, `4` is MPO. Only a Super Admin gets the chart tab.
+         */
+        "userTypeCode": string | number;
+    }
+    /**
+     * Ranks the given properties by how far their direct rate is above the lowest OTA.
+     */
+    interface IrRateParityAlertChart {
+        /**
+          * Properties to rank.
+          * @default []
+         */
+        "items": RateParityAlertItem[];
+    }
+    /**
+     * Filter bar above the table, same structure as ir-city-ledger-folio-filters: edit locally, emit on Search or when a property is picked.
+     */
+    interface IrRateParityAlertFilters {
+        /**
+          * Countries to offer, already sorted.
+          * @default []
+         */
+        "countries": string[];
+        /**
+          * The filters currently applied to the table.
+          * @default { search: '', country: 'all' }
+         */
+        "filters": RateParityFilters;
+        /**
+          * Properties to suggest in the search box.
+          * @default []
+         */
+        "properties": RateParityAlertItem[];
+    }
+    interface IrRateParityAlertTable {
+        /**
+          * Rows to show, already filtered and sorted by the caller.
+          * @default []
+         */
+        "items": RateParityAlertItem[];
+    }
+    /**
+     * Google Hotels rate parity details for one property: the official website rate against the
+     * lowest reseller rate. Data-only (no fetching) so it can be reused outside the alert page.
+     */
+    interface IrRateParityDrawer {
+        /**
+          * The alert row to display.
+         */
+        "item": RateParityAlertItem | null;
+        "open": boolean;
+    }
     interface IrReallocationDrawer {
         "booking": Booking;
         "open": boolean;
@@ -8843,6 +8913,18 @@ export interface IrRadioCustomEvent<T> extends CustomEvent<T> {
 export interface IrRangePickerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLIrRangePickerElement;
+}
+export interface IrRateParityAlertFiltersCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLIrRateParityAlertFiltersElement;
+}
+export interface IrRateParityAlertTableCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLIrRateParityAlertTableElement;
+}
+export interface IrRateParityDrawerCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLIrRateParityDrawerElement;
 }
 export interface IrReallocationDrawerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -13728,6 +13810,82 @@ declare global {
         prototype: HTMLIrRangePickerElement;
         new (): HTMLIrRangePickerElement;
     };
+    /**
+     * Google Hotels rate parity alert: properties whose direct rate is undercut by an OTA. Superadmin / MPO only.
+     */
+    interface HTMLIrRateParityAlertElement extends Components.IrRateParityAlert, HTMLStencilElement {
+    }
+    var HTMLIrRateParityAlertElement: {
+        prototype: HTMLIrRateParityAlertElement;
+        new (): HTMLIrRateParityAlertElement;
+    };
+    /**
+     * Ranks the given properties by how far their direct rate is above the lowest OTA.
+     */
+    interface HTMLIrRateParityAlertChartElement extends Components.IrRateParityAlertChart, HTMLStencilElement {
+    }
+    var HTMLIrRateParityAlertChartElement: {
+        prototype: HTMLIrRateParityAlertChartElement;
+        new (): HTMLIrRateParityAlertChartElement;
+    };
+    interface HTMLIrRateParityAlertFiltersElementEventMap {
+        "applyFilters": RateParityFilters;
+    }
+    /**
+     * Filter bar above the table, same structure as ir-city-ledger-folio-filters: edit locally, emit on Search or when a property is picked.
+     */
+    interface HTMLIrRateParityAlertFiltersElement extends Components.IrRateParityAlertFilters, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLIrRateParityAlertFiltersElementEventMap>(type: K, listener: (this: HTMLIrRateParityAlertFiltersElement, ev: IrRateParityAlertFiltersCustomEvent<HTMLIrRateParityAlertFiltersElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLIrRateParityAlertFiltersElementEventMap>(type: K, listener: (this: HTMLIrRateParityAlertFiltersElement, ev: IrRateParityAlertFiltersCustomEvent<HTMLIrRateParityAlertFiltersElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLIrRateParityAlertFiltersElement: {
+        prototype: HTMLIrRateParityAlertFiltersElement;
+        new (): HTMLIrRateParityAlertFiltersElement;
+    };
+    interface HTMLIrRateParityAlertTableElementEventMap {
+        "openRateParityDetails": RateParityAlertItem;
+    }
+    interface HTMLIrRateParityAlertTableElement extends Components.IrRateParityAlertTable, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLIrRateParityAlertTableElementEventMap>(type: K, listener: (this: HTMLIrRateParityAlertTableElement, ev: IrRateParityAlertTableCustomEvent<HTMLIrRateParityAlertTableElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLIrRateParityAlertTableElementEventMap>(type: K, listener: (this: HTMLIrRateParityAlertTableElement, ev: IrRateParityAlertTableCustomEvent<HTMLIrRateParityAlertTableElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLIrRateParityAlertTableElement: {
+        prototype: HTMLIrRateParityAlertTableElement;
+        new (): HTMLIrRateParityAlertTableElement;
+    };
+    interface HTMLIrRateParityDrawerElementEventMap {
+        "rateParityDrawerClosed": { source: Element };
+    }
+    /**
+     * Google Hotels rate parity details for one property: the official website rate against the
+     * lowest reseller rate. Data-only (no fetching) so it can be reused outside the alert page.
+     */
+    interface HTMLIrRateParityDrawerElement extends Components.IrRateParityDrawer, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLIrRateParityDrawerElementEventMap>(type: K, listener: (this: HTMLIrRateParityDrawerElement, ev: IrRateParityDrawerCustomEvent<HTMLIrRateParityDrawerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLIrRateParityDrawerElementEventMap>(type: K, listener: (this: HTMLIrRateParityDrawerElement, ev: IrRateParityDrawerCustomEvent<HTMLIrRateParityDrawerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLIrRateParityDrawerElement: {
+        prototype: HTMLIrRateParityDrawerElement;
+        new (): HTMLIrRateParityDrawerElement;
+    };
     interface HTMLIrReallocationDrawerElementEventMap {
         "closeModal": void;
     }
@@ -15279,6 +15437,11 @@ declare global {
         "ir-queue-manager": HTMLIrQueueManagerElement;
         "ir-radio": HTMLIrRadioElement;
         "ir-range-picker": HTMLIrRangePickerElement;
+        "ir-rate-parity-alert": HTMLIrRateParityAlertElement;
+        "ir-rate-parity-alert-chart": HTMLIrRateParityAlertChartElement;
+        "ir-rate-parity-alert-filters": HTMLIrRateParityAlertFiltersElement;
+        "ir-rate-parity-alert-table": HTMLIrRateParityAlertTableElement;
+        "ir-rate-parity-drawer": HTMLIrRateParityDrawerElement;
         "ir-reallocation-drawer": HTMLIrReallocationDrawerElement;
         "ir-reallocation-form": HTMLIrReallocationFormElement;
         "ir-rectifier": HTMLIrRectifierElement;
@@ -22047,6 +22210,84 @@ declare namespace LocalJSX {
          */
         "withOverlay"?: boolean;
     }
+    /**
+     * Google Hotels rate parity alert: properties whose direct rate is undercut by an OTA. Superadmin / MPO only.
+     */
+    interface IrRateParityAlert {
+        "baseUrl"?: string;
+        /**
+          * @default ''
+         */
+        "language"?: string;
+        /**
+          * @default ''
+         */
+        "ticket"?: string;
+        /**
+          * The signed-in user's type: `1` is Super Admin, `4` is MPO. Only a Super Admin gets the chart tab.
+         */
+        "userTypeCode"?: string | number;
+    }
+    /**
+     * Ranks the given properties by how far their direct rate is above the lowest OTA.
+     */
+    interface IrRateParityAlertChart {
+        /**
+          * Properties to rank.
+          * @default []
+         */
+        "items"?: RateParityAlertItem[];
+    }
+    /**
+     * Filter bar above the table, same structure as ir-city-ledger-folio-filters: edit locally, emit on Search or when a property is picked.
+     */
+    interface IrRateParityAlertFilters {
+        /**
+          * Countries to offer, already sorted.
+          * @default []
+         */
+        "countries"?: string[];
+        /**
+          * The filters currently applied to the table.
+          * @default { search: '', country: 'all' }
+         */
+        "filters"?: RateParityFilters;
+        /**
+          * Emitted when the user presses Search or Enter, picks a suggested property, or clears the search box.
+         */
+        "onApplyFilters"?: (event: IrRateParityAlertFiltersCustomEvent<RateParityFilters>) => void;
+        /**
+          * Properties to suggest in the search box.
+          * @default []
+         */
+        "properties"?: RateParityAlertItem[];
+    }
+    interface IrRateParityAlertTable {
+        /**
+          * Rows to show, already filtered and sorted by the caller.
+          * @default []
+         */
+        "items"?: RateParityAlertItem[];
+        /**
+          * Emitted when the user asks for a row's channel-level details.
+         */
+        "onOpenRateParityDetails"?: (event: IrRateParityAlertTableCustomEvent<RateParityAlertItem>) => void;
+    }
+    /**
+     * Google Hotels rate parity details for one property: the official website rate against the
+     * lowest reseller rate. Data-only (no fetching) so it can be reused outside the alert page.
+     */
+    interface IrRateParityDrawer {
+        /**
+          * The alert row to display.
+         */
+        "item"?: RateParityAlertItem | null;
+        /**
+          * Emitted when the drawer is dismissed.
+         */
+        "onRateParityDrawerClosed"?: (event: IrRateParityDrawerCustomEvent<{ source: Element }>) => void;
+        "open"?: boolean;
+    }
     interface IrReallocationDrawer {
         "booking"?: Booking;
         "onCloseModal"?: (event: IrReallocationDrawerCustomEvent<void>) => void;
@@ -25652,6 +25893,15 @@ declare namespace LocalJSX {
         "withOverlay": boolean;
         "allowNullDates": boolean;
     }
+    interface IrRateParityAlertAttributes {
+        "language": string;
+        "ticket": string;
+        "baseUrl": string;
+        "userTypeCode": string;
+    }
+    interface IrRateParityDrawerAttributes {
+        "open": boolean;
+    }
     interface IrReallocationDrawerAttributes {
         "open": boolean;
         "roomIdentifier": string;
@@ -26443,6 +26693,11 @@ declare namespace LocalJSX {
         "ir-queue-manager": Omit<IrQueueManager, keyof IrQueueManagerAttributes> & { [K in keyof IrQueueManager & keyof IrQueueManagerAttributes]?: IrQueueManager[K] } & { [K in keyof IrQueueManager & keyof IrQueueManagerAttributes as `attr:${K}`]?: IrQueueManagerAttributes[K] } & { [K in keyof IrQueueManager & keyof IrQueueManagerAttributes as `prop:${K}`]?: IrQueueManager[K] };
         "ir-radio": Omit<IrRadio, keyof IrRadioAttributes> & { [K in keyof IrRadio & keyof IrRadioAttributes]?: IrRadio[K] } & { [K in keyof IrRadio & keyof IrRadioAttributes as `attr:${K}`]?: IrRadioAttributes[K] } & { [K in keyof IrRadio & keyof IrRadioAttributes as `prop:${K}`]?: IrRadio[K] };
         "ir-range-picker": Omit<IrRangePicker, keyof IrRangePickerAttributes> & { [K in keyof IrRangePicker & keyof IrRangePickerAttributes]?: IrRangePicker[K] } & { [K in keyof IrRangePicker & keyof IrRangePickerAttributes as `attr:${K}`]?: IrRangePickerAttributes[K] } & { [K in keyof IrRangePicker & keyof IrRangePickerAttributes as `prop:${K}`]?: IrRangePicker[K] };
+        "ir-rate-parity-alert": Omit<IrRateParityAlert, keyof IrRateParityAlertAttributes> & { [K in keyof IrRateParityAlert & keyof IrRateParityAlertAttributes]?: IrRateParityAlert[K] } & { [K in keyof IrRateParityAlert & keyof IrRateParityAlertAttributes as `attr:${K}`]?: IrRateParityAlertAttributes[K] } & { [K in keyof IrRateParityAlert & keyof IrRateParityAlertAttributes as `prop:${K}`]?: IrRateParityAlert[K] };
+        "ir-rate-parity-alert-chart": IrRateParityAlertChart;
+        "ir-rate-parity-alert-filters": IrRateParityAlertFilters;
+        "ir-rate-parity-alert-table": IrRateParityAlertTable;
+        "ir-rate-parity-drawer": Omit<IrRateParityDrawer, keyof IrRateParityDrawerAttributes> & { [K in keyof IrRateParityDrawer & keyof IrRateParityDrawerAttributes]?: IrRateParityDrawer[K] } & { [K in keyof IrRateParityDrawer & keyof IrRateParityDrawerAttributes as `attr:${K}`]?: IrRateParityDrawerAttributes[K] } & { [K in keyof IrRateParityDrawer & keyof IrRateParityDrawerAttributes as `prop:${K}`]?: IrRateParityDrawer[K] };
         "ir-reallocation-drawer": Omit<IrReallocationDrawer, keyof IrReallocationDrawerAttributes> & { [K in keyof IrReallocationDrawer & keyof IrReallocationDrawerAttributes]?: IrReallocationDrawer[K] } & { [K in keyof IrReallocationDrawer & keyof IrReallocationDrawerAttributes as `attr:${K}`]?: IrReallocationDrawerAttributes[K] } & { [K in keyof IrReallocationDrawer & keyof IrReallocationDrawerAttributes as `prop:${K}`]?: IrReallocationDrawer[K] };
         "ir-reallocation-form": Omit<IrReallocationForm, keyof IrReallocationFormAttributes> & { [K in keyof IrReallocationForm & keyof IrReallocationFormAttributes]?: IrReallocationForm[K] } & { [K in keyof IrReallocationForm & keyof IrReallocationFormAttributes as `attr:${K}`]?: IrReallocationFormAttributes[K] } & { [K in keyof IrReallocationForm & keyof IrReallocationFormAttributes as `prop:${K}`]?: IrReallocationForm[K] };
         "ir-rectifier": Omit<IrRectifier, keyof IrRectifierAttributes> & { [K in keyof IrRectifier & keyof IrRectifierAttributes]?: IrRectifier[K] } & { [K in keyof IrRectifier & keyof IrRectifierAttributes as `attr:${K}`]?: IrRectifierAttributes[K] } & { [K in keyof IrRectifier & keyof IrRectifierAttributes as `prop:${K}`]?: IrRectifier[K] };
@@ -27096,6 +27351,24 @@ declare module "@stencil/core" {
             "ir-queue-manager": LocalJSX.IntrinsicElements["ir-queue-manager"] & JSXBase.HTMLAttributes<HTMLIrQueueManagerElement>;
             "ir-radio": LocalJSX.IntrinsicElements["ir-radio"] & JSXBase.HTMLAttributes<HTMLIrRadioElement>;
             "ir-range-picker": LocalJSX.IntrinsicElements["ir-range-picker"] & JSXBase.HTMLAttributes<HTMLIrRangePickerElement>;
+            /**
+             * Google Hotels rate parity alert: properties whose direct rate is undercut by an OTA. Superadmin / MPO only.
+             */
+            "ir-rate-parity-alert": LocalJSX.IntrinsicElements["ir-rate-parity-alert"] & JSXBase.HTMLAttributes<HTMLIrRateParityAlertElement>;
+            /**
+             * Ranks the given properties by how far their direct rate is above the lowest OTA.
+             */
+            "ir-rate-parity-alert-chart": LocalJSX.IntrinsicElements["ir-rate-parity-alert-chart"] & JSXBase.HTMLAttributes<HTMLIrRateParityAlertChartElement>;
+            /**
+             * Filter bar above the table, same structure as ir-city-ledger-folio-filters: edit locally, emit on Search or when a property is picked.
+             */
+            "ir-rate-parity-alert-filters": LocalJSX.IntrinsicElements["ir-rate-parity-alert-filters"] & JSXBase.HTMLAttributes<HTMLIrRateParityAlertFiltersElement>;
+            "ir-rate-parity-alert-table": LocalJSX.IntrinsicElements["ir-rate-parity-alert-table"] & JSXBase.HTMLAttributes<HTMLIrRateParityAlertTableElement>;
+            /**
+             * Google Hotels rate parity details for one property: the official website rate against the
+             * lowest reseller rate. Data-only (no fetching) so it can be reused outside the alert page.
+             */
+            "ir-rate-parity-drawer": LocalJSX.IntrinsicElements["ir-rate-parity-drawer"] & JSXBase.HTMLAttributes<HTMLIrRateParityDrawerElement>;
             "ir-reallocation-drawer": LocalJSX.IntrinsicElements["ir-reallocation-drawer"] & JSXBase.HTMLAttributes<HTMLIrReallocationDrawerElement>;
             "ir-reallocation-form": LocalJSX.IntrinsicElements["ir-reallocation-form"] & JSXBase.HTMLAttributes<HTMLIrReallocationFormElement>;
             "ir-rectifier": LocalJSX.IntrinsicElements["ir-rectifier"] & JSXBase.HTMLAttributes<HTMLIrRectifierElement>;

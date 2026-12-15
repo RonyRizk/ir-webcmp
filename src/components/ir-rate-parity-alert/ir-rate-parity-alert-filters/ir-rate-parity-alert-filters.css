@@ -1,0 +1,57 @@
+:host {
+  display: block;
+}
+
+/* From ir-city-ledger-folio-filters (rules for controls this bar does not have are left out). */
+.filters-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.filters-bar__country-select {
+  flex: 1 0 100%;
+}
+
+.filters-bar__search-input {
+  flex: 1;
+  min-width: 0;
+}
+/* Never taller than the space the popup has left on screen. */
+.filters-bar__search-input::part(listbox) {
+  box-sizing: border-box;
+  max-height: min(300px, var(--auto-size-available-height, 300px));
+}
+
+.filters-bar__search-icon {
+  font-size: 0.875rem;
+  color: var(--wa-color-text-quiet, #9ca3af);
+  flex-shrink: 0;
+}
+
+.filters-bar__option-code {
+  font-size: var(--wa-font-size-s);
+  color: var(--wa-color-text-quiet);
+}
+/* The highlighted option has a solid background, so the code takes its text color. */
+ir-autocomplete-option[current] .filters-bar__option-code {
+  color: inherit;
+}
+
+.filters-bar__no-results {
+  padding: 0.25rem 1rem;
+  color: var(--wa-color-text-quiet);
+}
+
+@media (min-width: 640px) {
+  .filters-bar__country-select {
+    flex: 0 0 11rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .filters-bar__search-input {
+    max-width: 22rem;
+  }
+}

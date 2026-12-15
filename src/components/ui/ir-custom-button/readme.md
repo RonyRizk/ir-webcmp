@@ -155,6 +155,9 @@
  - [ir-pms-page](../../pms-header/ir-pms-page)
  - [ir-preview-screen-dialog](../../ir-preview-screen-dialog)
  - [ir-queue-manager](../../ir-queue-manager)
+ - [ir-rate-parity-alert-filters](../../ir-rate-parity-alert/ir-rate-parity-alert-filters)
+ - [ir-rate-parity-alert-table](../../ir-rate-parity-alert/ir-rate-parity-alert-table)
+ - [ir-rate-parity-drawer](../../ir-rate-parity-drawer)
  - [ir-reallocation-drawer](../../ir-reallocation-drawer)
  - [ir-rectifier-drawer](../../ir-rectifier-drawer)
  - [ir-reservation-information](../../ir-booking-details/ir-reservation-information)
@@ -311,6 +314,9 @@ graph TD;
   ir-pms-page --> ir-custom-button
   ir-preview-screen-dialog --> ir-custom-button
   ir-queue-manager --> ir-custom-button
+  ir-rate-parity-alert-filters --> ir-custom-button
+  ir-rate-parity-alert-table --> ir-custom-button
+  ir-rate-parity-drawer --> ir-custom-button
   ir-reallocation-drawer --> ir-custom-button
   ir-rectifier-drawer --> ir-custom-button
   ir-reservation-information --> ir-custom-button

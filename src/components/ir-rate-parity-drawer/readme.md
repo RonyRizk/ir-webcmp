@@ -1,0 +1,50 @@
+# ir-rate-parity-drawer
+
+
+
+<!-- Auto Generated Below -->
+
+
+## Overview
+
+Google Hotels rate parity details for one property: the official website rate against the
+lowest reseller rate. Data-only (no fetching) so it can be reused outside the alert page.
+
+## Properties
+
+| Property | Attribute | Description               | Type                  | Default     |
+| -------- | --------- | ------------------------- | --------------------- | ----------- |
+| `item`   | --        | The alert row to display. | `RateParityAlertItem` | `undefined` |
+| `open`   | `open`    |                           | `boolean`             | `undefined` |
+
+
+## Events
+
+| Event                    | Description                           | Type                                |
+| ------------------------ | ------------------------------------- | ----------------------------------- |
+| `rateParityDrawerClosed` | Emitted when the drawer is dismissed. | `CustomEvent<{ source: Element; }>` |
+
+
+## Dependencies
+
+### Used by
+
+ - [ir-rate-parity-alert](../ir-rate-parity-alert)
+
+### Depends on
+
+- [ir-custom-button](../ui/ir-custom-button)
+- [ir-drawer](../ir-drawer)
+
+### Graph
+```mermaid
+graph TD;
+  ir-rate-parity-drawer --> ir-custom-button
+  ir-rate-parity-drawer --> ir-drawer
+  ir-rate-parity-alert --> ir-rate-parity-drawer
+  style ir-rate-parity-drawer fill:#f9f,stroke:#333,stroke-width:4px
+```
+
+----------------------------------------------
+
+*Built with [StencilJS](https://stenciljs.com/)*

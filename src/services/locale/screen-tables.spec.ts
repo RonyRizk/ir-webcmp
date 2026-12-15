@@ -55,6 +55,7 @@ const SCREEN_ROOTS: Record<ScreenName, string[]> = {
   pmsPage: ['src/components/pms-header/ir-pms-page/ir-pms-page.tsx'],
   pmsSearch: ['src/components/pms-header/ir-pms-search/ir-pms-search.tsx'],
   queueManager: ['src/components/ir-queue-manager/ir-queue-manager.tsx'],
+  rateParityAlert: ['src/components/ir-rate-parity-alert/ir-rate-parity-alert.tsx'],
   resetPassword: ['src/components/ir-reset-password/ir-reset-password.tsx'],
   salesByChannel: ['src/components/ir-sales-by-channel/ir-sales-by-channel.tsx'],
   salesByCountry: ['src/components/ir-sales-by-country/ir-sales-by-country.tsx'],
@@ -92,7 +93,7 @@ const keyTables = (() => {
     if (!map.has(key)) map.set(key, new Set());
     map.get(key)!.add(table as LocaleTable);
   };
-  const catalog: Record<string, Record<string, string>> = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'lcz-labels.json'), 'utf8'));
+  const catalog: Record<string, Record<string, string>> = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'locale', 'lcz-labels.json'), 'utf8'));
   for (const [table, keys] of Object.entries(catalog)) for (const key of Object.keys(keys)) add(key, table);
   const legacy: Record<string, string[]> = JSON.parse(fs.readFileSync(path.join(__dirname, 'legacy-locale-keys.json'), 'utf8'));
   for (const [table, keys] of Object.entries(legacy)) for (const key of keys) add(key, table);

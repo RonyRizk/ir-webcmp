@@ -1,0 +1,10 @@
+:host {
+  display: block;
+}
+
+/* Filter bar above the table, as in ir-city-ledger-folio. */
+.rate-parity-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wa-space-m, 1rem);
+}

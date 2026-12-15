@@ -22,6 +22,7 @@ class ApiClient extends Auth {
     '/Get_Rooms_To_Check_In',
     '/Get_Rooms_To_Check_Out',
     '/Get_Exposed_Currencies',
+    '/Get_Exposed_Ota_Rate_Parity_Alert',
   ]);
 
   constructor() {

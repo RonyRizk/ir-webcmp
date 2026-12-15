@@ -54,6 +54,8 @@
  - [ir-payments-folio](../ir-booking-details/ir-payment-details/ir-payments-folio)
  - [ir-pickup-view](../ir-booking-details/ir-pickup-view)
  - [ir-queue-manager](../ir-queue-manager)
+ - [ir-rate-parity-alert-chart](../ir-rate-parity-alert/ir-rate-parity-alert-chart)
+ - [ir-rate-parity-alert-table](../ir-rate-parity-alert/ir-rate-parity-alert-table)
  - [ir-reallocation-form](../ir-reallocation-drawer/ir-reallocation-form)
  - [ir-revenue-table](../ir-daily-revenue/ir-revenue-table)
  - [ir-sales-by-channel-table](../ir-sales-by-channel/ir-sales-by-channel-table)
@@ -97,6 +99,8 @@ graph TD;
   ir-payments-folio --> ir-empty-state
   ir-pickup-view --> ir-empty-state
   ir-queue-manager --> ir-empty-state
+  ir-rate-parity-alert-chart --> ir-empty-state
+  ir-rate-parity-alert-table --> ir-empty-state
   ir-reallocation-form --> ir-empty-state
   ir-revenue-table --> ir-empty-state
   ir-sales-by-channel-table --> ir-empty-state

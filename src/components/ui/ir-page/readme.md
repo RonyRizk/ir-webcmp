@@ -42,6 +42,7 @@
  - [ir-housekeeping](../../ir-housekeeping)
  - [ir-meal-report](../../ir-meal-report)
  - [ir-monthly-bookings-report](../../ir-monthly-bookings-report)
+ - [ir-rate-parity-alert](../../ir-rate-parity-alert)
  - [ir-sales-by-channel](../../ir-sales-by-channel)
  - [ir-sales-by-country](../../ir-sales-by-country)
  - [ir-tax-service-categories](../../ir-tax-service-categories)
@@ -80,6 +81,7 @@ graph TD;
   ir-housekeeping --> ir-page
   ir-meal-report --> ir-page
   ir-monthly-bookings-report --> ir-page
+  ir-rate-parity-alert --> ir-page
   ir-sales-by-channel --> ir-page
   ir-sales-by-country --> ir-page
   ir-tax-service-categories --> ir-page

@@ -1,0 +1,77 @@
+:host {
+  display: block;
+}
+
+.rate-parity {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.rate-parity__rates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.rate-parity__fix {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+/* From ir-booking-editor-form */
+.rate-parity__heading {
+  margin: 0;
+  font-family: var(--wa-font-family-heading);
+  font-weight: var(--wa-font-weight-heading);
+  line-height: var(--wa-line-height-condensed);
+  font-size: var(--wa-font-size-l);
+}
+
+.rate-parity__fix p,
+.rate-parity__rates p,
+.rate-parity__note {
+  margin: 0;
+  padding: 0;
+}
+
+.rate-parity__note {
+  color: var(--wa-color-text-quiet);
+}
+
+/* One grid for all rows: the first column fits the widest icon or name, so the bars stay aligned. */
+.rate-parity__channels {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+}
+
+/* From ir-sales-by-channel-table */
+.booked-by-source__logo {
+  width: 1.5625rem;
+  height: 1.5625rem;
+  background-color: white;
+}
+
+.occ-row {
+  display: contents;
+}
+
+/* Offer buttons line up in front of the bars, whatever the length of the name. */
+.occ-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wa-space-xs);
+}
+
+.channel-offer-btn {
+  display: flex;
+}
+
+.occ-bar--official {
+  --indicator-color: var(--wa-color-danger-fill-loud);
+}

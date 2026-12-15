@@ -50,6 +50,7 @@
  - [ir-menu-drawer](../pms-header/ir-menu-drawer)
  - [ir-payment-folio](../ir-booking-details/ir-payment-details/ir-payment-folio)
  - [ir-pickup](../ir-booking-details/ir-pickup)
+ - [ir-rate-parity-drawer](../ir-rate-parity-drawer)
  - [ir-reallocation-drawer](../ir-reallocation-drawer)
  - [ir-rectifier-drawer](../ir-rectifier-drawer)
  - [ir-room-guests](../ir-booking-details/ir-room-guests)
@@ -82,6 +83,7 @@ graph TD;
   ir-menu-drawer --> ir-drawer
   ir-payment-folio --> ir-drawer
   ir-pickup --> ir-drawer
+  ir-rate-parity-drawer --> ir-drawer
   ir-reallocation-drawer --> ir-drawer
   ir-rectifier-drawer --> ir-drawer
   ir-room-guests --> ir-drawer

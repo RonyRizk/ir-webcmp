@@ -1,0 +1,136 @@
+@import url('../../../common/table.css');
+/* Same rules as ir-sales-by-channel-table.css (rules for elements this table does not render are left out). */
+:host {
+  display: block;
+  width: 100%;
+}
+
+.channel-table__scroll {
+  /* Contains the absolutely positioned .sr-only header, which would otherwise widen the page. */
+  position: relative;
+  overflow-x: auto;
+}
+.channel-table__card {
+  min-height: 50vh;
+}
+.channel-table__card::part(body) {
+  padding: 0.5rem;
+}
+.channel-table__empty-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+}
+.booked-by-source__logo {
+  width: 1.5625rem;
+  height: 1.5625rem;
+  background-color: white;
+}
+.cell--left {
+  text-align: start;
+}
+
+.cell-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.cell-stack p {
+  margin: 0;
+  padding: 0;
+}
+
+.value--primary {
+  font-weight: 600;
+}
+
+/* Second line of a cell: supporting detail, quieter than the value above it. */
+.value--secondary {
+  color: var(--wa-color-text-quiet);
+  font-size: var(--wa-font-size-s);
+  font-weight: var(--wa-font-weight-normal);
+}
+
+.task-row,
+.table th,
+.table td {
+  white-space: nowrap;
+  max-width: max-content !important;
+  padding: 0.25rem 1rem !important;
+}
+
+/* Long names wrap instead of stretching their column and pushing the rates out of view. */
+.property-name,
+.room-name {
+  display: inline-block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: var(--wa-line-height-condensed);
+}
+.property-name {
+  font-weight: 600;
+  text-align: start;
+}
+/* Phones: keep the pinned column narrow enough to leave room for the rates. */
+.property-column .cell-stack {
+  width: max-content;
+  max-width: 9rem;
+  white-space: normal;
+}
+.room-name {
+  min-width: 10rem;
+  max-width: 14rem;
+  margin-inline-start: auto !important;
+}
+
+.data-table {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The channel and its offer button, side by side at the end of the column. */
+.lowest-ota {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--wa-space-xs);
+}
+
+.channel-offer-btn {
+  display: flex;
+}
+
+/* Shrink to the icon, so the tooltip points at it and not at the middle of the cell. */
+.row-action-btn {
+  display: inline-block;
+  width: fit-content;
+}
+
+/* Directional icon: the "view more" chevron points the other way under RTL. */
+.ir-flip-rtl:dir(rtl) {
+  scale: -1 1;
+}
+
+/* Pinned property column (same approach as ir-translations-entries-table). */
+.ir-table-row td.property-column,
+.data-table thead th.property-column {
+  position: sticky;
+  inset-inline-start: 0;
+  /* Above sibling cells so they scroll underneath. */
+  z-index: 4;
+}
+
+@media (min-width: 768px) {
+  .property-column .cell-stack {
+    max-width: 15rem;
+  }
+}
+@media (min-width: 1280px) {
+  .property-column .cell-stack {
+    max-width: 22rem;
+  }
+  .room-name {
+    max-width: 20rem;
+  }
+}

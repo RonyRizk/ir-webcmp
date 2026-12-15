@@ -1,0 +1,43 @@
+:host {
+  display: block;
+}
+
+.rate-parity-chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wa-space-s);
+}
+
+/* From ir-booking-editor-form */
+.rate-parity-chart__heading {
+  margin: 0;
+  font-family: var(--wa-font-family-heading);
+  font-weight: var(--wa-font-weight-heading);
+  line-height: var(--wa-line-height-condensed);
+  font-size: var(--wa-font-size-l);
+}
+
+.rate-parity-chart__note {
+  margin: 0;
+  padding: 0;
+  color: var(--wa-color-text-quiet);
+  font-size: var(--wa-font-size-s);
+}
+
+/* From ir-sales-by-channel-table */
+.rate-parity-chart__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+}
+
+.rate-parity-chart__canvas {
+  position: relative;
+}
+
+/* Out of the flow: chart.js sets a fixed width, which would otherwise stop the page from shrinking. */
+.rate-parity-chart__canvas canvas {
+  position: absolute;
+  inset: 0;
+}
