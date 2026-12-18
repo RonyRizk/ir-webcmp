@@ -89,16 +89,11 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* The channel and its offer button, side by side at the end of the column. */
+/* The channel's logo or name, at the end of the column. */
 .lowest-ota {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: var(--wa-space-xs);
-}
-
-.channel-offer-btn {
-  display: flex;
 }
 
 /* Shrink to the icon, so the tooltip points at it and not at the middle of the cell. */

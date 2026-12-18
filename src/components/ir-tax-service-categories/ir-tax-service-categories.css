@@ -87,8 +87,9 @@
   display: none;
 }
 
+/* Wide enough for two digits, two decimals and the % sign, e.g. "28.88 %" */
 ir-tax-input::part(input) {
-  width: 8ch;
+  width: 10ch;
 }
 
 /* ── Grid (desktop: shared-column table layout) ──────────── */

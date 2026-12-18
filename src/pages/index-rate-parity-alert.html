@@ -17,13 +17,15 @@
 
 <body>
     <ir-common></ir-common>
-    <ir-rate-parity-alert baseurl="https://gateway.igloorooms.com/IR" language="ar" user-type-code="1"></ir-rate-parity-alert>
+    <ir-rate-parity-alert baseurl="https://gateway.igloorooms.com/IR" language="ar"></ir-rate-parity-alert>
     <script>
         const rateParityAlertEl = document.querySelector("ir-rate-parity-alert");
         if (rateParityAlertEl) {
             (async () => {
                 // ?lang=ar (with ?dir=rtl) previews the page translated and right-to-left.
                 rateParityAlertEl.language = new URLSearchParams(location.search).get('lang') || 'en';
+                // As login would: a Super Admin, unless a user is already stored.
+                if (!localStorage.getItem('UserInfo_b')) localStorage.setItem('UserInfo_b', JSON.stringify({ USER_TYPE_CODE: '1' }));
                 // Superadmin / MPO ticket only: the endpoint rejects other user types.
                 rateParityAlertEl.ticket = await getToken();
             })();

@@ -11,12 +11,11 @@ Google Hotels rate parity alert: properties whose direct rate is undercut by an 
 
 ## Properties
 
-| Property       | Attribute        | Description                                                                                       | Type               | Default     |
-| -------------- | ---------------- | ------------------------------------------------------------------------------------------------- | ------------------ | ----------- |
-| `baseUrl`      | `base-url`       |                                                                                                   | `string`           | `undefined` |
-| `language`     | `language`       |                                                                                                   | `string`           | `''`        |
-| `ticket`       | `ticket`         |                                                                                                   | `string`           | `''`        |
-| `userTypeCode` | `user-type-code` | The signed-in user's type: `1` is Super Admin, `4` is MPO. Only a Super Admin gets the chart tab. | `number \| string` | `undefined` |
+| Property   | Attribute  | Description | Type     | Default     |
+| ---------- | ---------- | ----------- | -------- | ----------- |
+| `baseUrl`  | `base-url` |             | `string` | `undefined` |
+| `language` | `language` |             | `string` | `''`        |
+| `ticket`   | `ticket`   |             | `string` | `''`        |
 
 
 ## Dependencies

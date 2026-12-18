@@ -22,11 +22,11 @@
     <link rel="stylesheet" href="assets/scripts/toastr/toastr.css" type="text/css">
 
     <script>
-        const agentsEl = document.querySelector("ir-tax-service-categories");
-        if (agentsEl) {
+        const taxServiceCategoriesEl = document.querySelector("ir-tax-service-categories");
+        if (taxServiceCategoriesEl) {
             (async () => {
-                agentsEl.propertyid = getId();
-                agentsEl.ticket = await getToken()
+                taxServiceCategoriesEl.propertyid = getId();
+                taxServiceCategoriesEl.ticket = await getToken()
             })();
         } 
     </script>

@@ -128,6 +128,10 @@ export class IrTranslationsEntryForm {
     return this.targetLanguages.length > 0;
   }
 
+  private get canClearTranslations(): boolean {
+    return this.targetLanguages.some(language => hasValue(this.values[language.code]));
+  }
+
   private buildTranslationPrompt(): string {
     const source = this.sourceLanguage;
     const missing = this.missingLanguages;
@@ -197,6 +201,12 @@ export class IrTranslationsEntryForm {
 
     this.values = next;
     showToast({ type: 'success', title: `Filled ${filled} translation${filled === 1 ? '' : 's'} from clipboard.` });
+  };
+
+  /** Blanks every language but the source one. Only the draft changes — nothing is written until Save. */
+  private handleClearTranslations = () => {
+    const cleared = Object.fromEntries(this.targetLanguages.map(language => [language.code, '']));
+    this.values = { ...this.values, ...cleared };
   };
 
   private handleKeyChange(value: string) {
@@ -381,6 +391,16 @@ export class IrTranslationsEntryForm {
               <ir-custom-button size="s" appearance="outlined" variant="neutral" disabled={!this.canPasteTranslations} onClickHandler={this.handlePasteTranslations}>
                 <wa-icon name="clipboard" slot="start" aria-hidden="true"></wa-icon>
                 Paste AI translations
+              </ir-custom-button>
+              <ir-custom-button
+                size="s"
+                appearance="outlined"
+                variant="neutral"
+                disabled={!this.canClearTranslations || this.isSubmitting}
+                onClickHandler={this.handleClearTranslations}
+              >
+                <wa-icon name="eraser" slot="start" aria-hidden="true"></wa-icon>
+                Clear translations
               </ir-custom-button>
             </div>
           )}

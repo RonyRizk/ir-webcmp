@@ -2,23 +2,137 @@
   display: block;
 }
 
+/* Hotel names can be long, or a single long word: they wrap rather than push the buttons out of the drawer. */
+ir-drawer::part(title) {
+  min-inline-size: 0;
+  line-height: var(--wa-line-height-condensed);
+  overflow-wrap: anywhere;
+}
+
+.google-hotels-btn {
+  align-self: center;
+  margin-inline-end: var(--wa-space-2xs);
+  white-space: nowrap;
+}
+
+/* The gap alone spaces the sections, so there is as much room above a divider as below it. */
 .rate-parity {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: var(--wa-space-l);
 }
 
+.rate-parity wa-divider {
+  --spacing: 0;
+}
+
+/* What belongs together sits closer than the sections do. */
+.rate-parity__summary,
+.channels {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wa-space-m);
+}
+
+/* The drawer's message, and its largest text after the prices. */
+.rate-parity__verdict {
+  margin: 0;
+  font-family: var(--wa-font-family-heading);
+  font-size: var(--wa-font-size-xl);
+  font-weight: var(--wa-font-weight-heading);
+  line-height: var(--wa-line-height-condensed);
+  text-wrap: balance;
+}
+
+/* On the text because the global theme fixes the color of every heading. */
+.rate-parity__verdict-text {
+  color: var(--wa-color-danger-on-quiet);
+}
+
+/*
+ * Side by side while the longer price (`--count-chars` characters, each about 0.62em wide) fits at the large size beside
+ * its icon tile, otherwise one under the other.
+ */
 .rate-parity__rates {
+  --tab-icon-space: calc(2.75rem + var(--wa-space-s));
+  --card-edges: calc(2 * var(--wa-space-m) + 2 * var(--wa-border-width-s));
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--count-chars, 1) * 0.62 * var(--wa-font-size-l) + var(--tab-icon-space) + var(--card-edges))), 1fr));
+  gap: var(--wa-space-m);
+}
+
+/* From ir-dashboard's summary cards (.dashboard-tab), with the card's own border because this drawer is white too. */
+.rate-card {
+  --spacing: var(--wa-space-m);
+  border-radius: var(--wa-border-radius-l);
+  box-shadow: none;
+  container-type: inline-size;
+}
+
+.rate-card::part(body) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'count icon'
+    'label label';
+  align-items: start;
+  gap: var(--wa-space-2xs) var(--wa-space-s);
+}
+
+/* The font shrinks to fit the price on one line, as on the dashboard. A price is never split over two. */
+.rate-card__value {
+  grid-area: count;
+  align-self: center;
+  min-inline-size: 0;
+  font-size: clamp(var(--wa-font-size-s), calc((100cqi - var(--card-edges) - var(--tab-icon-space)) / (var(--count-chars, 1) * 0.62)), var(--wa-font-size-2xl));
+  font-weight: var(--wa-font-weight-bold);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--wa-color-text-normal);
+}
+
+.rate-card__icon {
+  grid-area: icon;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border-radius: var(--wa-border-radius-l);
+  font-size: 1.25rem;
+}
+
+.rate-card__logo {
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  object-fit: contain;
+}
+
+.rate-card__icon--danger {
+  background-color: var(--wa-color-danger-fill-quiet);
+  color: var(--wa-color-danger-on-quiet);
+}
+
+.rate-card__icon--success {
+  background-color: var(--wa-color-success-fill-quiet);
+  color: var(--wa-color-success-on-quiet);
+}
+
+.rate-card__label {
+  grid-area: label;
+  min-inline-size: 0;
+  font-size: var(--wa-font-size-m);
+  font-weight: var(--wa-font-weight-normal);
+  color: var(--wa-color-text-quiet);
 }
 
 .rate-parity__fix {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.5rem;
+  gap: var(--wa-space-s);
 }
 
 /* From ir-booking-editor-form */
@@ -27,26 +141,20 @@
   font-family: var(--wa-font-family-heading);
   font-weight: var(--wa-font-weight-heading);
   line-height: var(--wa-line-height-condensed);
-  font-size: var(--wa-font-size-l);
+  font-size: var(--wa-font-size-m);
 }
 
-.rate-parity__fix p,
-.rate-parity__rates p,
-.rate-parity__note {
+.rate-parity__fix p {
   margin: 0;
   padding: 0;
 }
 
-.rate-parity__note {
-  color: var(--wa-color-text-quiet);
-}
-
 /* One grid for all rows: the first column fits the widest icon or name, so the bars stay aligned. */
-.rate-parity__channels {
+.channels__rows {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: fit-content(40%) minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0.25rem 0.5rem;
+  gap: var(--wa-space-xs) var(--wa-space-s);
 }
 
 /* From ir-sales-by-channel-table */
@@ -60,18 +168,66 @@
   display: contents;
 }
 
-/* Offer buttons line up in front of the bars, whatever the length of the name. */
 .occ-label {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--wa-space-xs);
+  overflow-wrap: anywhere;
 }
 
-.channel-offer-btn {
-  display: flex;
+.occ-value {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+
+/* The two rates being compared stand out from the rest. */
+.occ-value--key {
+  font-weight: var(--wa-font-weight-bold);
 }
 
 .occ-bar--official {
   --indicator-color: var(--wa-color-danger-fill-loud);
+}
+
+.occ-bar--lowest {
+  --indicator-color: var(--wa-color-success-fill-loud);
+}
+
+/* Phones: the drawer takes the whole screen, so what shared a line gets its own. */
+@media (max-width: 575px) {
+  /* The buttons on top, then the name across the full width. */
+  ir-drawer::part(header) {
+    flex-wrap: wrap;
+    row-gap: var(--wa-space-2xs);
+  }
+
+  ir-drawer::part(header-actions) {
+    order: -1;
+    flex: 1 0 100%;
+    justify-content: space-between;
+    padding-inline-start: 0;
+  }
+
+  ir-drawer::part(title) {
+    flex-basis: 100%;
+    padding-inline-end: var(--wa-form-control-padding-block);
+  }
+
+  /* Name and price on a line, the bar under both. */
+  .channels__rows {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--wa-space-s);
+  }
+
+  .occ-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: var(--wa-space-2xs) var(--wa-space-s);
+  }
+
+  .occ-bar {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
 }

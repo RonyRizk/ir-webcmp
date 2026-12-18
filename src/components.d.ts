@@ -6344,10 +6344,6 @@ export namespace Components {
           * @default ''
          */
         "ticket": string;
-        /**
-          * The signed-in user's type: `1` is Super Admin, `4` is MPO. Only a Super Admin gets the chart tab.
-         */
-        "userTypeCode": string | number;
     }
     /**
      * Ranks the given properties by how far their direct rate is above the lowest OTA.
@@ -22223,10 +22219,6 @@ declare namespace LocalJSX {
           * @default ''
          */
         "ticket"?: string;
-        /**
-          * The signed-in user's type: `1` is Super Admin, `4` is MPO. Only a Super Admin gets the chart tab.
-         */
-        "userTypeCode"?: string | number;
     }
     /**
      * Ranks the given properties by how far their direct rate is above the lowest OTA.
@@ -25897,7 +25889,6 @@ declare namespace LocalJSX {
         "language": string;
         "ticket": string;
         "baseUrl": string;
-        "userTypeCode": string;
     }
     interface IrRateParityDrawerAttributes {
         "open": boolean;

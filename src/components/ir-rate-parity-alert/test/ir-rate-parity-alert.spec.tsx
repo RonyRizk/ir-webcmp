@@ -29,11 +29,17 @@ class IrDrawerStub {
   }
 }
 
-async function render(attributes = '') {
+/** `storedUser` is the raw `UserInfo_b` login leaves in local storage; null when nobody signed in. */
+async function render(storedUser: string | null = null) {
   const page = await newSpecPage({
     components: [IrRateParityAlert, IrRateParityAlertFilters, IrRateParityAlertTable, IrRateParityDrawer, IrDrawerStub],
-    html: `<ir-rate-parity-alert ticket="t0k3n" ${attributes}></ir-rate-parity-alert>`,
+    html: '',
   });
+  // newSpecPage resets the window, storage included, so the user is stored before the component mounts, not before the page.
+  if (storedUser !== null) {
+    page.win.localStorage.setItem('UserInfo_b', storedUser);
+  }
+  await page.setContent('<ir-rate-parity-alert ticket="t0k3n"></ir-rate-parity-alert>');
   await page.waitForChanges();
   return page;
 }
@@ -148,12 +154,25 @@ describe('ir-rate-parity-alert', () => {
     expect(propertyNames(page)).toEqual(['Mediterranean Coral Suites', 'Theo Sunset Bay Hotel']);
   });
 
+  it('counts only the properties that match the filters in the Property header', async () => {
+    const page = await render();
+    const header = () => page.root.querySelector('th').textContent.trim();
+    expect(header()).toBe('Property (4)');
+
+    page.root
+      .querySelector('[data-testid="rate-parity-search"]')
+      .dispatchEvent(new (page.win as any).CustomEvent('combobox-change', { detail: 'Theo Sunset Bay Hotel', bubbles: true }));
+    await page.waitForChanges();
+
+    expect(header()).toBe('Property (1)');
+  });
+
   describe('tabs', () => {
     const tabs = (page: SpecPage) => Array.from(page.root.querySelectorAll('wa-tab')).map(tab => tab.textContent.trim());
     const panel = (page: SpecPage, name: string) => page.root.querySelector(`wa-tab-panel[name="${name}"]`);
 
     it('gives a Super Admin the table with its filters in the first tab, and a chart of every property in the second', async () => {
-      const page = await render('user-type-code="1"');
+      const page = await render('{"USER_TYPE_CODE":"1"}');
       const chartItems = () => (panel(page, 'chart').querySelector('ir-rate-parity-alert-chart') as unknown as { items: unknown[] }).items;
 
       expect(tabs(page)).toEqual(['Table', 'Chart']);
@@ -173,7 +192,7 @@ describe('ir-rate-parity-alert', () => {
     });
 
     it('keeps the chart tab selected once it is opened', async () => {
-      const page = await render('user-type-code="1"');
+      const page = await render('{"USER_TYPE_CODE":"1"}');
 
       page.root.querySelector('wa-tab-group').dispatchEvent(new (page.win as any).CustomEvent('wa-tab-show', { detail: { name: 'chart' }, bubbles: true }));
       await page.waitForChanges();
@@ -181,11 +200,20 @@ describe('ir-rate-parity-alert', () => {
       expect(page.root.querySelector('wa-tab-group').getAttribute('active')).toBe('chart');
     });
 
+    it('recognizes a Super Admin whose type is stored as a number', async () => {
+      const page = await render('{"USER_TYPE_CODE":1}');
+
+      expect(tabs(page)).toEqual(['Table', 'Chart']);
+    });
+
     it.each([
-      ['an MPO', 'user-type-code="4"'],
-      ['an unknown user type', ''],
-    ])('gives %s only the table, without tabs', async (_label, attributes) => {
-      const page = await render(attributes);
+      ['an MPO', '{"USER_TYPE_CODE":"4"}'],
+      ['a user without a type', '{}'],
+      ['a visitor with no stored user', null],
+      ['a visitor whose stored user is unreadable', '{not json'],
+      ['a visitor whose stored user is null', 'null'],
+    ])('gives %s only the table, without tabs', async (_label, stored) => {
+      const page = await render(stored);
 
       expect(tabs(page)).toEqual([]);
       expect(page.root.querySelector('ir-rate-parity-alert-chart')).toBeNull();

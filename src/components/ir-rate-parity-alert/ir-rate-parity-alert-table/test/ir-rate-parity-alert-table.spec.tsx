@@ -57,32 +57,13 @@ describe('ir-rate-parity-alert-table', () => {
     });
   });
 
-  it('links the lowest OTA to its offer in a new tab, or shows no offer button when it has no offer URL', async () => {
-    const offers: Record<string, string> = { 'Booking.com': 'https://testing.example/offers/booking', 'Agoda': 'https://testing.example/offers/agoda' };
-    const withOffers = { ...cedarCrest, channels: cedarCrest.channels.map(channel => ({ ...channel, offer_url: offers[channel.channel_name] ?? null })) };
-    const { rows } = await render([withOffers, theoSunsetBay]);
-    const [linked, unlinked] = rows().map(r => r.querySelector('[data-testid="rate-parity-offer"]'));
+  it('does not link the lowest OTA to its offer, even when the API sends an offer URL', async () => {
+    const withOffers = { ...cedarCrest, channels: cedarCrest.channels.map(channel => ({ ...channel, offer_url: 'https://testing.example/offers/booking' })) };
+    const { rows } = await render([withOffers]);
 
-    expect(linked.getAttribute('href')).toBe('https://testing.example/offers/booking');
-    expect(linked.getAttribute('target')).toBe('_blank');
-    expect(linked.querySelector('wa-icon').getAttribute('label')).toBe('View offer');
-    expect(rows()[0].querySelector(`wa-tooltip[for="${linked.id}"]`).textContent.trim()).toBe('View offer');
-
-    expect(unlinked).toBeNull();
-  });
-
-  it.each([
-    ['empty', ''],
-    ['not a URL', 'n/a'],
-    ['missing its protocol', 'testing.example/offers/booking'],
-    ['relative', '/offers/booking'],
-    ['missing its host', 'https://'],
-    ['a script', 'javascript:alert(1)'],
-  ])('shows no offer button when the offer URL is %s', async (_label, offer_url) => {
-    const { rows } = await render([{ ...cedarCrest, channels: cedarCrest.channels.map(channel => ({ ...channel, offer_url })) }]);
-
-    expect(rows()[0].querySelector('[data-testid="rate-parity-offer"]')).toBeNull();
-    expect(rows()[0].querySelector('[data-testid="rate-parity-lowest-ota"]').textContent.trim()).toBe('Booking.com');
+    const lowestOta = rows()[0].querySelector('[data-testid="rate-parity-lowest-ota"]');
+    expect(lowestOta.textContent.trim()).toBe('Booking.com');
+    expect(lowestOta.querySelector('[href]')).toBeNull();
   });
 
   it('links every row to its own Google Hotels search in a new tab', async () => {
@@ -125,6 +106,12 @@ describe('ir-rate-parity-alert-table', () => {
 
     expect(opened).toHaveBeenCalledTimes(1);
     expect(opened.mock.calls[0][0].ac_id).toBe(235);
+  });
+
+  it('shows the number of listed properties next to the Property header', async () => {
+    const { page } = await render([cedarCrest, theoSunsetBay, aegeanHorizon]);
+
+    expect(page.root.querySelector('th').textContent.trim()).toBe('Property (3)');
   });
 
   it('shows an empty state instead of an empty table when no property matches', async () => {

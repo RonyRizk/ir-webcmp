@@ -10,6 +10,8 @@ import { t } from '@/services/locale/t';
 // Lazy message: built at module load, before any locale is fetched.
 const taxSetupSchema = z.string({ errorMap: () => ({ message: t('Lcz_SelectASetupEntry', { fallback: 'Select a setup entry' }) }) }).min(1);
 
+const MAX_TAX_PERCENTAGE = 30;
+
 @Component({
   tag: 'ir-tax-input',
   styleUrl: 'ir-tax-input.css',
@@ -71,6 +73,12 @@ export class IrTaxInput {
   @State() tax: ChargeRule;
 
   /**
+   * The percentage exactly as typed. Kept apart from `tax.value` because the number drops
+   * what is still being typed: "1.0", on the way to "1.07", would be written back as "1".
+   */
+  @State() percentageText: string = '';
+
+  /**
    * Emitted when the tax rule meaningfully changes.
    *
    * Emission happens on:
@@ -80,7 +88,7 @@ export class IrTaxInput {
   @Event() taxChange: EventEmitter<ChargeRule>;
 
   componentWillLoad() {
-    if (this.chargeRule) this.updateTaxField(this.chargeRule);
+    if (this.chargeRule) this.syncFromChargeRule(this.chargeRule);
   }
 
   private get isTaxInputDisabled() {
@@ -90,8 +98,13 @@ export class IrTaxInput {
   @Watch('chargeRule')
   handleTaxValueChange(newValue: ChargeRule, oldValue: ChargeRule) {
     if (newValue !== oldValue) {
-      this.updateTaxField(newValue);
+      this.syncFromChargeRule(newValue);
     }
+  }
+
+  private syncFromChargeRule(chargeRule: ChargeRule) {
+    this.updateTaxField(chargeRule);
+    this.percentageText = this.tax.value?.toString() ?? '';
   }
 
   private updateTaxField(params: Partial<ChargeRule>) {
@@ -105,16 +118,13 @@ export class IrTaxInput {
           form="tax-service-categories__form"
           class="ir-tax-input__percentage-wrapper"
           value={this.tax?.value ?? null}
-          schema={this.isTaxInputDisabled ? z.number().nullable() : z.coerce.number().min(0).max(30)}
+          schema={this.isTaxInputDisabled ? z.number().nullable() : z.coerce.number().min(0).max(MAX_TAX_PERCENTAGE)}
         >
           <ir-input
             disabled={this.isTaxInputDisabled}
-            value={this.tax?.value?.toString() ?? ''}
-            mask={{
-              min: 0,
-              max: 30,
-              mask: Number,
-            }}
+            value={this.percentageText}
+            mask="percentage"
+            max={MAX_TAX_PERCENTAGE}
             onChange={() => {
               this.taxChange.emit({ value: this.tax?.value ?? this.chargeRule?.value ?? null, mode: this.tax?.mode ?? this.chargeRule?.mode ?? '' });
             }}
@@ -125,7 +135,9 @@ export class IrTaxInput {
             placeholder={this.placeholder}
             onText-change={e => {
               const inputValue = `${e.detail ?? ''}`.trim();
-              const value = inputValue === '' ? null : Number(inputValue);
+              // A lone "." is a decimal that hasn't been typed yet, not a number.
+              const value = inputValue === '' || inputValue === '.' ? null : Number(inputValue);
+              this.percentageText = inputValue;
               this.updateTaxField({ value });
             }}
           >

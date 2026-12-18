@@ -55,7 +55,7 @@ export class IrRateParityAlertTable {
           <div class="cell-stack">
             <p class="value--primary">{formatAmount(item.currency_symbol, item.lowest_ota_nightly)}</p>
             <p class="value--secondary lowest-ota" data-testid="rate-parity-lowest-ota">
-              <ChannelLabel logoId={`rate-parity-lowest-ota-${item.ac_id}`} name={item.lowest_ota_name} icon={lowestOta?.channel_icon} offerUrl={lowestOta?.offer_url} />
+              <ChannelLabel logoId={`rate-parity-lowest-ota-${item.ac_id}`} name={item.lowest_ota_name} icon={lowestOta?.channel_icon} />
             </p>
           </div>
         </td>
@@ -113,7 +113,9 @@ export class IrRateParityAlertTable {
           <table class="table data-table">
             <thead class="table-header">
               <tr>
-                <th class="cell--left property-column">{t('Lcz_Property', { fallback: 'Property' })}</th>
+                <th class="cell--left property-column">
+                  {t('Lcz_Property', { fallback: 'Property' })} ({formatCount(records.length)})
+                </th>
                 <th class="cell--left">{t('Lcz_Dates', { fallback: 'Dates' })}</th>
                 <th class="cell--align-end">{t('Lcz_DirectRate', { fallback: 'Direct rate' })}</th>
                 <th class="cell--align-end">{t('Lcz_LowestOta', { fallback: 'Lowest OTA' })}</th>

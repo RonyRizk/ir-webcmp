@@ -63,6 +63,10 @@ export const USED_SETUP_TABLES = [
   '_GUESTS',
   '_AUTH',
   '_PMS',
+  // Not read by this codebase, but translated from the manager all the same.
+  '_EMAIL_LABELS',
+  '_FD_LABELS',
+  '_HEADER_MENU',
 ] as const;
 /** Membership test for the list above — the manager checks this per table and per row. */
 export const USED_SETUP_TABLE_SET: ReadonlySet<string> = new Set(USED_SETUP_TABLES);

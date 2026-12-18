@@ -10,6 +10,15 @@ import { DEFAULT_RATE_PARITY_FILTERS, filterRateParityItems, getRateParityCountr
 
 const SUPER_ADMIN_USER_TYPE = '1';
 
+/** Whether the signed-in user, which login leaves in local storage, is a Super Admin. Missing or unreadable means no. */
+function isStoredUserSuperAdmin(): boolean {
+  try {
+    return JSON.parse(localStorage.getItem('UserInfo_b'))?.USER_TYPE_CODE?.toString() === SUPER_ADMIN_USER_TYPE;
+  } catch {
+    return false;
+  }
+}
+
 type RateParityTab = 'table' | 'chart';
 
 /** Google Hotels rate parity alert: properties whose direct rate is undercut by an OTA. Superadmin / MPO only. */
@@ -22,8 +31,6 @@ export class IrRateParityAlert {
   @Prop() language: string = '';
   @Prop() ticket: string = '';
   @Prop() baseUrl: string;
-  /** The signed-in user's type: `1` is Super Admin, `4` is MPO. Only a Super Admin gets the chart tab. */
-  @Prop() userTypeCode: string | number;
 
   @State() isPageLoading = true;
   @State() errorMessage = '';
@@ -31,6 +38,8 @@ export class IrRateParityAlert {
   @State() filters: RateParityFilters = DEFAULT_RATE_PARITY_FILTERS;
   @State() activeTab: RateParityTab = 'table';
   @State() selectedItem: RateParityAlertItem | null = null;
+  /** Only a Super Admin gets the chart tab. */
+  @State() isSuperAdmin = false;
 
   private apiClient = new ApiClient();
   private systemService = new SystemService();
@@ -58,6 +67,7 @@ export class IrRateParityAlert {
   private async initializeApp() {
     this.isPageLoading = true;
     this.errorMessage = '';
+    this.isSuperAdmin = isStoredUserSuperAdmin();
     try {
       const [alert] = await Promise.all([
         this.systemService.getExposedOtaRateParityAlert({ run_date: moment().format('YYYY-MM-DD') }),
@@ -93,7 +103,6 @@ export class IrRateParityAlert {
     }
     const items = this.alert?.items ?? [];
     const visibleItems = filterRateParityItems(items, this.filters);
-    const isSuperAdmin = this.userTypeCode?.toString() === SUPER_ADMIN_USER_TYPE;
     const filterableTable = (
       <div class="rate-parity-content">
         <ir-rate-parity-alert-filters
@@ -113,7 +122,7 @@ export class IrRateParityAlert {
               {this.errorMessage}
             </wa-callout>
           )}
-          {isSuperAdmin ? (
+          {this.isSuperAdmin ? (
             <wa-tab-group active={this.activeTab} activation="manual" onwa-tab-show={this.handleTabShow}>
               <wa-tab panel="table">{t('Lcz_Table', { fallback: 'Table' })}</wa-tab>
               <wa-tab panel="chart">{t('Lcz_Chart', { fallback: 'Chart' })}</wa-tab>
