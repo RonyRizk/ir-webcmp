@@ -1,7 +1,5 @@
 # ir-rate-parity-alert-filters
 
-
-
 <!-- Auto Generated Below -->
 
 

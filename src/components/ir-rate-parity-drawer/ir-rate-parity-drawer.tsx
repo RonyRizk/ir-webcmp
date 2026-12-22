@@ -1,6 +1,6 @@
 import { Component, Element, Event, EventEmitter, Prop, VNode, h } from '@stencil/core';
 import { ChannelLabel } from '@/components/ir-rate-parity-alert/ChannelLabel';
-import { getGoogleHotelsUrl } from '@/components/ir-rate-parity-alert/utils';
+import { formatRateParityCheckDates, getGoogleHotelsUrl } from '@/components/ir-rate-parity-alert/utils';
 import type { RateParityAlertItem, RateParityChannel } from '@/services/system/types';
 import { t } from '@/services/locale/t';
 import { formatAmount, formatPercent } from '@/utils/number';
@@ -21,6 +21,8 @@ export class IrRateParityDrawer {
   @Prop({ reflect: true }) open: boolean;
   /** The alert row to display. */
   @Prop() item: RateParityAlertItem | null;
+  /** When the run that produced `item` checked the rates (the alert's `run_datetime_utc`, UTC). Omitted, no dates show. */
+  @Prop() checkedAt?: string;
 
   @Element() el: HTMLElement;
 
@@ -81,7 +83,14 @@ export class IrRateParityDrawer {
     const sorted = [...channels].sort((a, b) => Number(b.is_official_site) - Number(a.is_official_site) || a.nightly_price - b.nightly_price);
     return (
       <section class="channels">
-        <h3 class="rate-parity__heading">{t('Lcz_NightlyRateByChannel', { fallback: 'Nightly rate by channel' })}</h3>
+        <div class="channels__header">
+          <h3 class="rate-parity__heading">{t('Lcz_NightlyRateByChannel', { fallback: 'Nightly rate by channel' })}</h3>
+          {this.checkedAt && (
+            <p class="channels__checked" data-testid="rate-parity-check-dates">
+              {formatRateParityCheckDates(this.checkedAt)}
+            </p>
+          )}
+        </div>
         <div class="channels__rows">
           {sorted.map((channel, index) => {
             const isLowest = !channel.is_official_site && channel.nightly_price < direct_nightly && channel.nightly_price <= lowest_ota_nightly;

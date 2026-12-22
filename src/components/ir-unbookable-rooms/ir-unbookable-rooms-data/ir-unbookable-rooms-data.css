@@ -26,6 +26,10 @@
   flex: 1 1 0%;
 }
 
+.unbookable-rooms__summary {
+  margin: 0 0 var(--wa-space-m);
+}
+
 .property-card__header {
   display: flex;
   align-items: center;

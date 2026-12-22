@@ -16,6 +16,7 @@ import { IrRateParityAlertFilters } from '../ir-rate-parity-alert-filters/ir-rat
 import { IrRateParityAlertTable } from '../ir-rate-parity-alert-table/ir-rate-parity-alert-table';
 import { IrRateParityDrawer } from '../../ir-rate-parity-drawer/ir-rate-parity-drawer';
 import { aegeanHorizon, cedarCrest, mediterraneanCoral, sampleAlert, theoSunsetBay } from './fixtures';
+import { freezeToday } from './fixed-clock';
 
 /** Spec-test double for `ir-drawer`: same public props and `drawerHide` event, without wa-drawer internals mock-doc can't run. */
 @Component({ tag: 'ir-drawer', shadow: false })
@@ -238,5 +239,29 @@ describe('ir-rate-parity-alert', () => {
     await page.waitForChanges();
 
     expect(drawer().open).toBeFalsy();
+  });
+  describe('check dates', () => {
+    let restoreToday: () => void;
+    // Tuesday 15 Dec 2026, the day after the sample run (Monday 14 Dec, 08:26 UTC).
+    beforeEach(() => (restoreToday = freezeToday(new Date(2026, 11, 15, 10, 0))));
+    afterEach(() => restoreToday());
+
+    it('says under the page title when the rates were checked and when they are checked next', async () => {
+      const page = await render();
+      const irPage = page.root.querySelector('ir-page') as any;
+
+      expect(irPage.description ?? irPage.getAttribute('description')).toBe('Rates checked on Monday, 14 December. Next check on Thursday, 17 December.');
+    });
+
+    it('repeats the dates in the details drawer of the clicked property', async () => {
+      const page = await render();
+
+      const aegeanRow = Array.from(page.root.querySelectorAll('[data-testid="rate-parity-row"]'))[2];
+      aegeanRow.querySelector('[data-testid="rate-parity-view-more"]').dispatchEvent(new (page.win as any).CustomEvent('clickHandler', { bubbles: true }));
+      await page.waitForChanges();
+
+      const drawer = page.root.querySelector('ir-drawer');
+      expect(drawer.querySelector('[data-testid="rate-parity-check-dates"]').textContent.trim()).toBe('Rates checked on Monday, 14 December. Next check on Thursday, 17 December.');
+    });
   });
 });

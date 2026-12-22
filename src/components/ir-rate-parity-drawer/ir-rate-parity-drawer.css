@@ -150,6 +150,19 @@ ir-drawer::part(title) {
 }
 
 /* One grid for all rows: the first column fits the widest icon or name, so the bars stay aligned. */
+/* The heading and when its rates were checked read as one block. */
+.channels__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wa-space-3xs);
+}
+
+.channels__checked {
+  margin: 0;
+  color: var(--wa-color-text-quiet);
+  font-size: var(--wa-font-size-s);
+}
+
 .channels__rows {
   display: grid;
   grid-template-columns: fit-content(40%) minmax(0, 1fr) auto;

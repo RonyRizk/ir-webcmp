@@ -1,4 +1,4 @@
-import { filterRateParityItems, formatStay, getGoogleHotelsUrl, getRateParityCountries } from '../utils';
+import { filterRateParityItems, formatStay, getGoogleHotelsUrl, getRateParityCountries, nextRateParityRun } from '../utils';
 import { aegeanHorizon, cedarCrest, mediterraneanCoral, theoSunsetBay } from './fixtures';
 
 const ids = (items: { ac_id: number }[]) => items.map(i => i.ac_id);
@@ -67,5 +67,31 @@ describe('getGoogleHotelsUrl', () => {
     const url = new URL(getGoogleHotelsUrl({ ...theoSunsetBay, property_name, country: 'Saudi Arabia' }));
 
     expect(url.searchParams.get('q')).toBe(query);
+  });
+});
+
+describe('nextRateParityRun', () => {
+  // Rate parity is re-fetched every Thursday; a dismissal lasts until the start (local midnight) of the next one.
+  it('is the coming Thursday at midnight for a day earlier in the week', () => {
+    // Monday 14 Dec 2026, mid-afternoon.
+    expect(nextRateParityRun(new Date(2026, 11, 14, 15, 30))).toEqual(new Date(2026, 11, 17, 0, 0, 0, 0));
+  });
+
+  it('is the following week for a day after Thursday', () => {
+    // Friday 18 Dec 2026 and Sunday 20 Dec 2026.
+    expect(nextRateParityRun(new Date(2026, 11, 18, 9, 0))).toEqual(new Date(2026, 11, 24, 0, 0, 0, 0));
+    expect(nextRateParityRun(new Date(2026, 11, 20, 23, 59))).toEqual(new Date(2026, 11, 24, 0, 0, 0, 0));
+  });
+
+  it("is a week later on a Thursday, since that day's run is the one being dismissed", () => {
+    // Thursday 17 Dec 2026, early and late.
+    expect(nextRateParityRun(new Date(2026, 11, 17, 0, 0))).toEqual(new Date(2026, 11, 24, 0, 0, 0, 0));
+    expect(nextRateParityRun(new Date(2026, 11, 17, 18, 0))).toEqual(new Date(2026, 11, 24, 0, 0, 0, 0));
+  });
+
+  it('crosses month and year boundaries', () => {
+    // Wednesday 30 Dec 2026 → Thursday 31 Dec; Thursday 31 Dec → Thursday 7 Jan 2027.
+    expect(nextRateParityRun(new Date(2026, 11, 30, 12, 0))).toEqual(new Date(2026, 11, 31, 0, 0, 0, 0));
+    expect(nextRateParityRun(new Date(2026, 11, 31, 12, 0))).toEqual(new Date(2027, 0, 7, 0, 0, 0, 0));
   });
 });

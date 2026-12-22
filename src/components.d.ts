@@ -3067,6 +3067,11 @@ export namespace Components {
      * 2. the visible tab plus the day's stats (Get_Monthly_Stats, Get_Exposed_Calendar with the front desk only, and
      *    pending bookings when the property's criteria list the pending status);
      * 3. every remaining tab, in the background, so each card's count fills in.
+     * A property the latest Google Hotels rate parity run lists (an OTA undercuts its direct rate) gets a danger banner on
+     * top that opens ir-rate-parity-drawer. Its X asks whether to hide it until the page reloads or, through a cookie, until
+     * the next Thursday run (see rate-parity-dismissal.ts).
+     * When at least one room type can't be booked for 14 nights in a row within the next 2 months, the same danger banner
+     * (under the rate parity one) links to the Availability Alert report. It can't be hidden.
      * Realtime notifications are batched every 3s: UPDATE_CALENDAR_AVAILABILITY reloads the whole day, ROOM_STATUS_CHANGED
      * reloads the stats plus the affected arrivals / departures tab and in-house, and CHANGE_IN_BOOK_STATUS cancelling (003) a
      * booking whose stay covers the selected day reloads the stats plus cancellations.
@@ -6387,6 +6392,10 @@ export namespace Components {
      * lowest reseller rate. Data-only (no fetching) so it can be reused outside the alert page.
      */
     interface IrRateParityDrawer {
+        /**
+          * When the run that produced `item` checked the rates (the alert's `run_datetime_utc`, UTC). Omitted, no dates show.
+         */
+        "checkedAt"?: string;
         /**
           * The alert row to display.
          */
@@ -11557,6 +11566,11 @@ declare global {
      * 2. the visible tab plus the day's stats (Get_Monthly_Stats, Get_Exposed_Calendar with the front desk only, and
      *    pending bookings when the property's criteria list the pending status);
      * 3. every remaining tab, in the background, so each card's count fills in.
+     * A property the latest Google Hotels rate parity run lists (an OTA undercuts its direct rate) gets a danger banner on
+     * top that opens ir-rate-parity-drawer. Its X asks whether to hide it until the page reloads or, through a cookie, until
+     * the next Thursday run (see rate-parity-dismissal.ts).
+     * When at least one room type can't be booked for 14 nights in a row within the next 2 months, the same danger banner
+     * (under the rate parity one) links to the Availability Alert report. It can't be hidden.
      * Realtime notifications are batched every 3s: UPDATE_CALENDAR_AVAILABILITY reloads the whole day, ROOM_STATUS_CHANGED
      * reloads the stats plus the affected arrivals / departures tab and in-house, and CHANGE_IN_BOOK_STATUS cancelling (003) a
      * booking whose stay covers the selected day reloads the stats plus cancellations.
@@ -18630,6 +18644,11 @@ declare namespace LocalJSX {
      * 2. the visible tab plus the day's stats (Get_Monthly_Stats, Get_Exposed_Calendar with the front desk only, and
      *    pending bookings when the property's criteria list the pending status);
      * 3. every remaining tab, in the background, so each card's count fills in.
+     * A property the latest Google Hotels rate parity run lists (an OTA undercuts its direct rate) gets a danger banner on
+     * top that opens ir-rate-parity-drawer. Its X asks whether to hide it until the page reloads or, through a cookie, until
+     * the next Thursday run (see rate-parity-dismissal.ts).
+     * When at least one room type can't be booked for 14 nights in a row within the next 2 months, the same danger banner
+     * (under the rate parity one) links to the Availability Alert report. It can't be hidden.
      * Realtime notifications are batched every 3s: UPDATE_CALENDAR_AVAILABILITY reloads the whole day, ROOM_STATUS_CHANGED
      * reloads the stats plus the affected arrivals / departures tab and in-house, and CHANGE_IN_BOOK_STATUS cancelling (003) a
      * booking whose stay covers the selected day reloads the stats plus cancellations.
@@ -22271,6 +22290,10 @@ declare namespace LocalJSX {
      */
     interface IrRateParityDrawer {
         /**
+          * When the run that produced `item` checked the rates (the alert's `run_datetime_utc`, UTC). Omitted, no dates show.
+         */
+        "checkedAt"?: string;
+        /**
           * The alert row to display.
          */
         "item"?: RateParityAlertItem | null;
@@ -25892,6 +25915,7 @@ declare namespace LocalJSX {
     }
     interface IrRateParityDrawerAttributes {
         "open": boolean;
+        "checkedAt": string;
     }
     interface IrReallocationDrawerAttributes {
         "open": boolean;
@@ -27031,6 +27055,11 @@ declare module "@stencil/core" {
              * 2. the visible tab plus the day's stats (Get_Monthly_Stats, Get_Exposed_Calendar with the front desk only, and
              *    pending bookings when the property's criteria list the pending status);
              * 3. every remaining tab, in the background, so each card's count fills in.
+             * A property the latest Google Hotels rate parity run lists (an OTA undercuts its direct rate) gets a danger banner on
+             * top that opens ir-rate-parity-drawer. Its X asks whether to hide it until the page reloads or, through a cookie, until
+             * the next Thursday run (see rate-parity-dismissal.ts).
+             * When at least one room type can't be booked for 14 nights in a row within the next 2 months, the same danger banner
+             * (under the rate parity one) links to the Availability Alert report. It can't be hidden.
              * Realtime notifications are batched every 3s: UPDATE_CALENDAR_AVAILABILITY reloads the whole day, ROOM_STATUS_CHANGED
              * reloads the stats plus the affected arrivals / departures tab and in-house, and CHANGE_IN_BOOK_STATUS cancelling (003) a
              * booking whose stay covers the selected day reloads the stats plus cancellations.

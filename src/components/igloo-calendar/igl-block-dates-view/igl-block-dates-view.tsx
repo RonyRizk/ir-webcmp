@@ -111,6 +111,15 @@ export class IglBlockDatesView {
 
             {!OUT_OF_SERVICE && (
               <div class="block-dates__fields">
+                <wa-input
+                  class="block-dates__reason"
+                  size="s"
+                  placeholder={t('Lcz_OptionalReason', { fallback: 'Optional reason' })}
+                  value={OPTIONAL_REASON}
+                  oninput={event => this.handleOptionalReason(event)}
+                >
+                  <wa-icon slot="start" name="comment" label={t('Lcz_OptionalReason', { fallback: 'Optional reason' })}></wa-icon>
+                </wa-input>
                 <wa-select class="block-dates__select" size="s" value={releaseValue} defaultValue={releaseValue} onchange={evt => this.handleReleaseAfterChange(evt)}>
                   <wa-icon slot="start" name="clock"></wa-icon>
                   {releaseHours > 0 && (
@@ -129,16 +138,6 @@ export class IglBlockDatesView {
                     );
                   })}
                 </wa-select>
-
-                <wa-input
-                  class="block-dates__reason"
-                  size="s"
-                  placeholder={t('Lcz_OptionalReason', { fallback: 'Optional reason' })}
-                  value={OPTIONAL_REASON}
-                  oninput={event => this.handleOptionalReason(event)}
-                >
-                  <wa-icon slot="start" name="comment" label={t('Lcz_OptionalReason', { fallback: 'Optional reason' })}></wa-icon>
-                </wa-input>
               </div>
             )}
 

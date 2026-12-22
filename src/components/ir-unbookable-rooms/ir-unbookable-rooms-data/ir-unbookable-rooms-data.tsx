@@ -58,6 +58,23 @@ export class IrUnbookableRoomsData {
     return formatDate(moment().add(this.progressFilters.period_to_check, 'months'), 'MMM DD');
   }
 
+  /** "2 room types are not bookable for 14 consecutive nights within the next 2 months." — always the filters the results were fetched with. */
+  private getSummary(roomTypesCount: number): string {
+    const { consecutive_period, period_to_check } = this.progressFilters;
+    const nights =
+      consecutive_period === 1
+        ? t('Lcz_OneConsecutiveNight', { fallback: '%1 consecutive night', params: [formatCount(consecutive_period)] })
+        : t('Lcz_ConsecutiveNightsCount', { fallback: '%1 consecutive nights', params: [formatCount(consecutive_period)] });
+    const period =
+      period_to_check === 1
+        ? t('Lcz_TheNextMonth', { fallback: 'the next month' })
+        : t('Lcz_TheNextMonthsCount', { fallback: 'the next %1 months', params: [formatCount(period_to_check)] });
+    const params = [formatCount(roomTypesCount), nights, period];
+    return roomTypesCount === 1
+      ? t('Lcz_OneRoomTypeNotBookableSummary', { fallback: '%1 room type is not bookable for %2 within %3.', params })
+      : t('Lcz_RoomTypesNotBookableSummary', { fallback: '%1 room types are not bookable for %2 within %3.', params });
+  }
+
   @Debounce(300)
   private filterProperties(value: string): void {
     this.propertyNameFilter = value?.trim().toLowerCase() ?? '';
@@ -109,6 +126,7 @@ export class IrUnbookableRoomsData {
                 <wa-icon slot="start" name="magnifying-glass"></wa-icon>
               </ir-input>
             )}
+            {this.mode === 'default' && <p class="unbookable-rooms__summary">{this.getSummary(filteredRooms.length)}</p>}
             {filteredEntries.map(({ propertyId, entries }, i) => [
               <article class="property-card">
                 <wa-details

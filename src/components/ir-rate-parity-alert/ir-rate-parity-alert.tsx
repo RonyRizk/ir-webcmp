@@ -6,7 +6,7 @@ import type { RateParityAlert, RateParityAlertItem } from '@/services/system/typ
 import { LocaleController } from '@/services/locale/locale.controller';
 import { SCREEN_TABLES } from '@/services/locale/screen-tables';
 import { t } from '@/services/locale/t';
-import { DEFAULT_RATE_PARITY_FILTERS, filterRateParityItems, getRateParityCountries, type RateParityFilters } from './utils';
+import { DEFAULT_RATE_PARITY_FILTERS, filterRateParityItems, formatRateParityCheckDates, getRateParityCountries, type RateParityFilters } from './utils';
 
 const SUPER_ADMIN_USER_TYPE = '1';
 
@@ -116,7 +116,10 @@ export class IrRateParityAlert {
     );
     return (
       <Host>
-        <ir-page label={t('Lcz_RateParityAlert', { fallback: 'Rate Parity Alert' })}>
+        <ir-page
+          label={t('Lcz_RateParityAlert', { fallback: 'Rate Parity Alert' })}
+          description={this.alert?.run_datetime_utc ? formatRateParityCheckDates(this.alert.run_datetime_utc) : undefined}
+        >
           {this.errorMessage && (
             <wa-callout size="s" appearance="filled-outlined" variant="danger">
               {this.errorMessage}
@@ -134,7 +137,12 @@ export class IrRateParityAlert {
           ) : (
             filterableTable
           )}
-          <ir-rate-parity-drawer open={!!this.selectedItem} item={this.selectedItem} onRateParityDrawerClosed={() => (this.selectedItem = null)}></ir-rate-parity-drawer>
+          <ir-rate-parity-drawer
+            open={!!this.selectedItem}
+            item={this.selectedItem}
+            checkedAt={this.alert?.run_datetime_utc}
+            onRateParityDrawerClosed={() => (this.selectedItem = null)}
+          ></ir-rate-parity-drawer>
         </ir-page>
       </Host>
     );

@@ -1,7 +1,5 @@
 # ir-rate-parity-drawer
 
-
-
 <!-- Auto Generated Below -->
 
 
@@ -12,10 +10,11 @@ lowest reseller rate. Data-only (no fetching) so it can be reused outside the al
 
 ## Properties
 
-| Property | Attribute | Description               | Type                  | Default     |
-| -------- | --------- | ------------------------- | --------------------- | ----------- |
-| `item`   | --        | The alert row to display. | `RateParityAlertItem` | `undefined` |
-| `open`   | `open`    |                           | `boolean`             | `undefined` |
+| Property    | Attribute    | Description                                                                                                        | Type                  | Default     |
+| ----------- | ------------ | ------------------------------------------------------------------------------------------------------------------ | --------------------- | ----------- |
+| `checkedAt` | `checked-at` | When the run that produced `item` checked the rates (the alert's `run_datetime_utc`, UTC). Omitted, no dates show. | `string`              | `undefined` |
+| `item`      | --           | The alert row to display.                                                                                          | `RateParityAlertItem` | `undefined` |
+| `open`      | `open`       |                                                                                                                    | `boolean`             | `undefined` |
 
 
 ## Events
@@ -29,6 +28,7 @@ lowest reseller rate. Data-only (no fetching) so it can be reused outside the al
 
 ### Used by
 
+ - [ir-dashboard](../ir-dashboard)
  - [ir-rate-parity-alert](../ir-rate-parity-alert)
 
 ### Depends on
@@ -41,6 +41,7 @@ lowest reseller rate. Data-only (no fetching) so it can be reused outside the al
 graph TD;
   ir-rate-parity-drawer --> ir-custom-button
   ir-rate-parity-drawer --> ir-drawer
+  ir-dashboard --> ir-rate-parity-drawer
   ir-rate-parity-alert --> ir-rate-parity-drawer
   style ir-rate-parity-drawer fill:#f9f,stroke:#333,stroke-width:4px
 ```

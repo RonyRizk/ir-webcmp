@@ -104,6 +104,7 @@
  - [ir-clone-rates-review](../../ir-clone-rates/ir-clone-rates-review)
  - [ir-daily-revenue](../../ir-daily-revenue)
  - [ir-daily-revenue-filters](../../ir-daily-revenue/ir-daily-revenue-filters)
+ - [ir-dashboard](../../ir-dashboard)
  - [ir-date-range-filter](../ir-date-range-filter)
  - [ir-departure-time-dialog](../../ir-booking-details/ir-room/ir-departure-time-dialog)
  - [ir-departures-table](../../ir-departures/ir-departures-table)
@@ -263,6 +264,7 @@ graph TD;
   ir-clone-rates-review --> ir-custom-button
   ir-daily-revenue --> ir-custom-button
   ir-daily-revenue-filters --> ir-custom-button
+  ir-dashboard --> ir-custom-button
   ir-date-range-filter --> ir-custom-button
   ir-departure-time-dialog --> ir-custom-button
   ir-departures-table --> ir-custom-button

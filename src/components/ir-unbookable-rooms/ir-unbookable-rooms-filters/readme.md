@@ -1,7 +1,5 @@
 # ir-unbookable-rooms-filters
 
-
-
 <!-- Auto Generated Below -->
 
 

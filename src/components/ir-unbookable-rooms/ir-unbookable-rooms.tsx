@@ -45,6 +45,7 @@ export class IrUnbookableRooms {
       period_to_check: this.normalizePositiveNumber(this.period_to_check, 2),
       consecutive_period: this.normalizePositiveNumber(this.consecutive_period, 14),
     };
+    this.progressFilters = { period_to_check: this.filters.period_to_check, consecutive_period: this.filters.consecutive_period };
 
     if (this.ticket) {
       this.apiClientService.setApiClient(this.ticket);

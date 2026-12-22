@@ -61,7 +61,7 @@ async function getToken() {
 
         if (!token || isExpired) {
             console.log(`[${env}] token missing or expired. Fetching new one from ${_gatewayBaseUrl()}...`);
-            const newtoken = await authenticate("A35", "ZouzouEbbhah@2026");
+            const newtoken = await authenticate("A35", "93*xS+ZSei38");
 
             if (newtoken) {
                 localStorage.setItem(storageKey, newtoken);

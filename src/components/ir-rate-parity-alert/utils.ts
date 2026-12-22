@@ -1,10 +1,14 @@
+import moment from 'moment';
 import type { RateParityAlertItem } from '@/services/system/types';
+import { t } from '@/services/locale/t';
 import { formatDate, formatDateRange } from '@/utils/date';
 
 /** `search` matches the property's name or code; `country` is a country name, or 'all'. */
 export type RateParityFilters = { search: string; country: string };
 
 export const DEFAULT_RATE_PARITY_FILTERS: RateParityFilters = { search: '', country: 'all' };
+
+const THURSDAY = 4;
 
 const byCountryThenGap = (a: RateParityAlertItem, b: RateParityAlertItem) => a.country.localeCompare(b.country, undefined, { sensitivity: 'base' }) || b.pct_higher - a.pct_higher;
 
@@ -78,4 +82,22 @@ export function getGoogleHotelsUrl(item: RateParityAlertItem): string {
   // Google Hotels rarely matches a name in both languages.
   const query = `${getEnglishName(item.property_name)}, ${item.country}`;
   return `https://www.google.com/travel/search?q=${encodeURIComponent(query)}&ts=${encodeGoogleStay(item)}`;
+}
+
+/** Start (local midnight) of the next Thursday after `from`, when rate parity is re-fetched. On a Thursday, the one a week later. */
+export function nextRateParityRun(from: Date): Date {
+  const daysAhead = (THURSDAY - from.getDay() + 7) % 7 || 7;
+  return new Date(from.getFullYear(), from.getMonth(), from.getDate() + daysAhead);
+}
+
+/**
+ * "Rates checked on Monday, 14 December. Next check on Thursday, 17 December." for a run's `run_datetime_utc`
+ * ("2026-12-14 08:26:29", UTC), in the user's time zone; the next check counts from today.
+ */
+export function formatRateParityCheckDates(checkedAtUtc: string): string {
+  const format = 'dddd, D MMMM';
+  return t('Lcz_RateParityCheckDates', {
+    fallback: 'Rates checked on %1. Next check on %2.',
+    params: [moment.utc(checkedAtUtc, 'YYYY-MM-DD HH:mm:ss').local().format(format), moment(nextRateParityRun(new Date())).format(format)],
+  });
 }

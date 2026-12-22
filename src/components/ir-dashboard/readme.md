@@ -16,6 +16,13 @@ Loads in order of importance, each part showing a skeleton until its data lands:
    pending bookings when the property's criteria list the pending status);
 3. every remaining tab, in the background, so each card's count fills in.
 
+A property the latest Google Hotels rate parity run lists (an OTA undercuts its direct rate) gets a danger banner on
+top that opens ir-rate-parity-drawer. Its X asks whether to hide it until the page reloads or, through a cookie, until
+the next Thursday run (see rate-parity-dismissal.ts).
+
+When at least one room type can't be booked for 14 nights in a row within the next 2 months, the same danger banner
+(under the rate parity one) links to the Availability Alert report. It can't be hidden.
+
 Realtime notifications are batched every 3s: UPDATE_CALENDAR_AVAILABILITY reloads the whole day, ROOM_STATUS_CHANGED
 reloads the stats plus the affected arrivals / departures tab and in-house, and CHANGE_IN_BOOK_STATUS cancelling (003) a
 booking whose stay covers the selected day reloads the stats plus cancellations.
@@ -43,10 +50,13 @@ booking whose stay covers the selected day reloads the stats plus cancellations.
 - [ir-dashboard-arrivals](ir-dashboard-arrivals)
 - [ir-dashboard-departures](ir-dashboard-departures)
 - [ir-dashboard-bookings-table](ir-dashboard-bookings-table)
+- [ir-custom-button](../ui/ir-custom-button)
+- [ir-dialog](../ui/ir-dialog)
 - [ir-page](../ui/ir-page)
 - [ir-dashboard-stats](ir-dashboard-stats)
 - [ir-booking-details-drawer](../ir-booking-details/ir-booking-details-drawer)
 - [ir-payment-folio](../ir-booking-details/ir-payment-details/ir-payment-folio)
+- [ir-rate-parity-drawer](../ir-rate-parity-drawer)
 
 ### Graph
 ```mermaid
@@ -54,10 +64,13 @@ graph TD;
   ir-dashboard --> ir-dashboard-arrivals
   ir-dashboard --> ir-dashboard-departures
   ir-dashboard --> ir-dashboard-bookings-table
+  ir-dashboard --> ir-custom-button
+  ir-dashboard --> ir-dialog
   ir-dashboard --> ir-page
   ir-dashboard --> ir-dashboard-stats
   ir-dashboard --> ir-booking-details-drawer
   ir-dashboard --> ir-payment-folio
+  ir-dashboard --> ir-rate-parity-drawer
   ir-dashboard-arrivals --> ir-arrivals-table
   ir-dashboard-arrivals --> ir-room-guests
   ir-arrivals-table --> ir-booking-number-cell
@@ -388,6 +401,8 @@ graph TD;
   ir-booking-editor-guest-form --> ir-validator
   ir-booking-editor-guest-form --> ir-country-picker
   ir-booking-editor-guest-form --> ir-mobile-input
+  ir-rate-parity-drawer --> ir-custom-button
+  ir-rate-parity-drawer --> ir-drawer
   ir-secure-tasks --> ir-dashboard
   style ir-dashboard fill:#f9f,stroke:#333,stroke-width:4px
 ```

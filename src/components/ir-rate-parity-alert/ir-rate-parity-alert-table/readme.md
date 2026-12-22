@@ -1,7 +1,5 @@
 # ir-rate-parity-alert-table
 
-
-
 <!-- Auto Generated Below -->
 
 

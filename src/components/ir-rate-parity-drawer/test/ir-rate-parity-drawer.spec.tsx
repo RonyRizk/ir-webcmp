@@ -2,7 +2,8 @@ import { newSpecPage } from '@stencil/core/testing';
 import { Component, Event, EventEmitter, Prop, h } from '@stencil/core';
 import { IrRateParityDrawer } from '../ir-rate-parity-drawer';
 import type { RateParityAlertItem } from '@/services/system/types';
-import { theoSunsetBay } from '@/components/ir-rate-parity-alert/test/fixtures';
+import { sampleAlert, theoSunsetBay } from '@/components/ir-rate-parity-alert/test/fixtures';
+import { freezeToday } from '@/components/ir-rate-parity-alert/test/fixed-clock';
 
 /** Spec-test double for `ir-drawer`: same public props and `drawerHide` event, without wa-drawer internals mock-doc can't run. */
 @Component({ tag: 'ir-drawer', shadow: false })
@@ -16,10 +17,10 @@ class IrDrawerStub {
   }
 }
 
-async function render(props: { open?: boolean; item?: RateParityAlertItem }) {
+async function render(props: { open?: boolean; item?: RateParityAlertItem; checkedAt?: string }) {
   const page = await newSpecPage({
     components: [IrRateParityDrawer, IrDrawerStub],
-    template: () => <ir-rate-parity-drawer open={props.open} item={props.item}></ir-rate-parity-drawer>,
+    template: () => <ir-rate-parity-drawer open={props.open} item={props.item} checkedAt={props.checkedAt}></ir-rate-parity-drawer>,
   });
   const drawer = page.root.querySelector('ir-drawer') as HTMLElement & { open: boolean; label: string };
   const text = (testId: string) => drawer.querySelector(`[data-testid="${testId}"]`)?.textContent.trim();
@@ -177,5 +178,25 @@ describe('ir-rate-parity-drawer', () => {
     await page.waitForChanges();
 
     expect(closed).toHaveBeenCalledTimes(1);
+  });
+  describe('check dates', () => {
+    let restoreToday: () => void;
+    // Tuesday 15 Dec 2026, the day after the sample run (Monday 14 Dec, 08:26 UTC).
+    beforeEach(() => (restoreToday = freezeToday(new Date(2026, 11, 15, 10, 0))));
+    afterEach(() => restoreToday());
+
+    it('says, under the channel rates, when they were checked and when they are checked next', async () => {
+      const { drawer, text } = await render({ open: true, item: theoSunsetBay, checkedAt: sampleAlert.run_datetime_utc });
+
+      expect(text('rate-parity-check-dates')).toBe('Rates checked on Monday, 14 December. Next check on Thursday, 17 December.');
+      const heading = drawer.querySelector('[data-testid="rate-parity-check-dates"]').previousElementSibling;
+      expect(heading.textContent.trim()).toBe('Nightly rate by channel');
+    });
+
+    it('leaves the dates out when it is not told when the rates were checked', async () => {
+      const { text } = await render({ open: true, item: theoSunsetBay });
+
+      expect(text('rate-parity-check-dates')).toBeUndefined();
+    });
   });
 });
