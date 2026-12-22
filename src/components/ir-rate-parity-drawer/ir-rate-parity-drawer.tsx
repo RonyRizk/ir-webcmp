@@ -3,6 +3,7 @@ import { ChannelLabel } from '@/components/ir-rate-parity-alert/ChannelLabel';
 import { formatRateParityCheckDates, getGoogleHotelsUrl } from '@/components/ir-rate-parity-alert/utils';
 import type { RateParityAlertItem, RateParityChannel } from '@/services/system/types';
 import { t } from '@/services/locale/t';
+import { formatDate } from '@/utils/date';
 import { formatAmount, formatPercent } from '@/utils/number';
 
 const DISCOUNTS_URL = 'https://x.igloorooms.com/manage/acpromodiscounts.aspx';
@@ -79,12 +80,17 @@ export class IrRateParityDrawer {
 
   /** The direct rate first, then the resellers from the cheapest. */
   private renderChannels(channels: RateParityChannel[], maxPrice: number) {
-    const { ac_id, direct_nightly, lowest_ota_nightly } = this.item;
+    const { ac_id, checkin_date, checkout_date, direct_nightly, lowest_ota_nightly } = this.item;
     const sorted = [...channels].sort((a, b) => Number(b.is_official_site) - Number(a.is_official_site) || a.nightly_price - b.nightly_price);
     return (
       <section class="channels">
         <div class="channels__header">
-          <h3 class="rate-parity__heading">{t('Lcz_NightlyRateByChannel', { fallback: 'Nightly rate by channel' })}</h3>
+          <div class="channels__title">
+            <h3 class="rate-parity__heading">{t('Lcz_NightlyRateByChannel', { fallback: 'Nightly rate by channel' })}</h3>
+            <span class="channels__stay" data-testid="rate-parity-stay">
+              {formatDate(checkin_date, 'MMM DD')} <wa-icon class="ir-flip-rtl" name="arrow-right"></wa-icon> {formatDate(checkout_date, 'MMM DD')}
+            </span>
+          </div>
           {this.checkedAt && (
             <p class="channels__checked" data-testid="rate-parity-check-dates">
               {formatRateParityCheckDates(this.checkedAt)}

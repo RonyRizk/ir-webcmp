@@ -3071,7 +3071,7 @@ export namespace Components {
      * top that opens ir-rate-parity-drawer. Its X asks whether to hide it until the page reloads or, through a cookie, until
      * the next Thursday run (see rate-parity-dismissal.ts).
      * When at least one room type can't be booked for 14 nights in a row within the next 2 months, the same danger banner
-     * (under the rate parity one) links to the Availability Alert report. It can't be hidden.
+     * (always above the rate parity one) links to the Availability Alert report. It can't be hidden.
      * Realtime notifications are batched every 3s: UPDATE_CALENDAR_AVAILABILITY reloads the whole day, ROOM_STATUS_CHANGED
      * reloads the stats plus the affected arrivals / departures tab and in-house, and CHANGE_IN_BOOK_STATUS cancelling (003) a
      * booking whose stay covers the selected day reloads the stats plus cancellations.
@@ -11570,7 +11570,7 @@ declare global {
      * top that opens ir-rate-parity-drawer. Its X asks whether to hide it until the page reloads or, through a cookie, until
      * the next Thursday run (see rate-parity-dismissal.ts).
      * When at least one room type can't be booked for 14 nights in a row within the next 2 months, the same danger banner
-     * (under the rate parity one) links to the Availability Alert report. It can't be hidden.
+     * (always above the rate parity one) links to the Availability Alert report. It can't be hidden.
      * Realtime notifications are batched every 3s: UPDATE_CALENDAR_AVAILABILITY reloads the whole day, ROOM_STATUS_CHANGED
      * reloads the stats plus the affected arrivals / departures tab and in-house, and CHANGE_IN_BOOK_STATUS cancelling (003) a
      * booking whose stay covers the selected day reloads the stats plus cancellations.
@@ -18648,7 +18648,7 @@ declare namespace LocalJSX {
      * top that opens ir-rate-parity-drawer. Its X asks whether to hide it until the page reloads or, through a cookie, until
      * the next Thursday run (see rate-parity-dismissal.ts).
      * When at least one room type can't be booked for 14 nights in a row within the next 2 months, the same danger banner
-     * (under the rate parity one) links to the Availability Alert report. It can't be hidden.
+     * (always above the rate parity one) links to the Availability Alert report. It can't be hidden.
      * Realtime notifications are batched every 3s: UPDATE_CALENDAR_AVAILABILITY reloads the whole day, ROOM_STATUS_CHANGED
      * reloads the stats plus the affected arrivals / departures tab and in-house, and CHANGE_IN_BOOK_STATUS cancelling (003) a
      * booking whose stay covers the selected day reloads the stats plus cancellations.
@@ -27059,7 +27059,7 @@ declare module "@stencil/core" {
              * top that opens ir-rate-parity-drawer. Its X asks whether to hide it until the page reloads or, through a cookie, until
              * the next Thursday run (see rate-parity-dismissal.ts).
              * When at least one room type can't be booked for 14 nights in a row within the next 2 months, the same danger banner
-             * (under the rate parity one) links to the Availability Alert report. It can't be hidden.
+             * (always above the rate parity one) links to the Availability Alert report. It can't be hidden.
              * Realtime notifications are batched every 3s: UPDATE_CALENDAR_AVAILABILITY reloads the whole day, ROOM_STATUS_CHANGED
              * reloads the stats plus the affected arrivals / departures tab and in-house, and CHANGE_IN_BOOK_STATUS cancelling (003) a
              * booking whose stay covers the selected day reloads the stats plus cancellations.

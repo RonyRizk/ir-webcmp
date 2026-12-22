@@ -529,7 +529,7 @@ ir-page::part(header) {
 }
 
 /*
- * Dashboard alerts (rate parity, availability): danger wa-callouts (the theme's gentle red) at the top of the layout,
+ * Dashboard alerts (availability first, then rate parity): danger wa-callouts (the theme's gentle red) at the top of the layout,
  * side by side in .dashboard-alerts, each only as wide as its content, wrapping to a new line when they don't fit, so
  * the page never scrolls sideways. On desktop they sit in the main column, level with the date picker at the top of
  * the rail and above the summary cards; the rail keeps spanning the full height beside them. On phones they lead the
@@ -548,8 +548,8 @@ ir-page::part(header) {
   flex: 0 1 auto;
   min-inline-size: 0;
   max-inline-size: 100%;
-  /* Close to the date picker's height on desktop, so the two read as one row. */
-  padding-block: var(--wa-space-2xs);
+  /* Tighter than wa-callout's own 1em: the arrow and X buttons already add height. */
+  padding-block: var(--wa-space-xs);
   /* A click anywhere on the alert opens it. */
   cursor: pointer;
 }
@@ -617,8 +617,7 @@ ir-page::part(header) {
 }
 
 /*
- * Phones: full width, one under the other, the availability alert first. The icon, the arrow and the X stay by the
- * first line when the message wraps.
+ * Phones: full width, one under the other. The icon, the arrow and the X stay by the first line when the message wraps.
  */
 @media (max-width: 767.98px) {
   .dashboard-alerts {
@@ -628,10 +627,6 @@ ir-page::part(header) {
 
   .dashboard-alert {
     padding-block: var(--wa-space-s);
-  }
-
-  .availability-banner {
-    order: -1;
   }
 
   .dashboard-alert::part(icon) {
@@ -708,7 +703,11 @@ ir-page::part(header) {
     animation: rate-parity-alarm 2.5s ease-in-out 400ms infinite;
   }
 
-  .rate-parity-banner:is(:hover, :focus-within),
+  /* The entrance stays listed: dropping it would replay its fade-in, a white flash, once the pointer leaves. */
+  .rate-parity-banner:is(:hover, :focus-within) {
+    animation: rate-parity-enter 320ms var(--ease-out) both;
+  }
+
   .rate-parity-banner:is(:hover, :focus-within) .rate-parity-banner__alarm {
     animation: none;
   }

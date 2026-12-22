@@ -250,7 +250,7 @@ describe('ir-rate-parity-alert', () => {
       const page = await render();
       const irPage = page.root.querySelector('ir-page') as any;
 
-      expect(irPage.description ?? irPage.getAttribute('description')).toBe('Rates checked on Monday, 14 December. Next check on Thursday, 17 December.');
+      expect(irPage.description ?? irPage.getAttribute('description')).toBe('Rates checked on Dec 14. Next check on Dec 17.');
     });
 
     it('repeats the dates in the details drawer of the clicked property', async () => {
@@ -261,7 +261,7 @@ describe('ir-rate-parity-alert', () => {
       await page.waitForChanges();
 
       const drawer = page.root.querySelector('ir-drawer');
-      expect(drawer.querySelector('[data-testid="rate-parity-check-dates"]').textContent.trim()).toBe('Rates checked on Monday, 14 December. Next check on Thursday, 17 December.');
+      expect(drawer.querySelector('[data-testid="rate-parity-check-dates"]').textContent.trim()).toBe('Rates checked on Dec 14. Next check on Dec 17.');
     });
   });
 });

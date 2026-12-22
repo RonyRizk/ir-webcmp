@@ -99,7 +99,7 @@ const RAIL_COMPACT_MIN_HEIGHT = 570;
  * the next Thursday run (see rate-parity-dismissal.ts).
  *
  * When at least one room type can't be booked for 14 nights in a row within the next 2 months, the same danger banner
- * (under the rate parity one) links to the Availability Alert report. It can't be hidden.
+ * (always above the rate parity one) links to the Availability Alert report. It can't be hidden.
  *
  * Realtime notifications are batched every 3s: UPDATE_CALENDAR_AVAILABILITY reloads the whole day, ROOM_STATUS_CHANGED
  * reloads the stats plus the affected arrivals / departures tab and in-house, and CHANGE_IN_BOOK_STATUS cancelling (003) a
@@ -492,7 +492,7 @@ export class IrDashboard {
   /** Finds the property in the latest rate parity run; the run only lists properties an OTA undercuts. */
   private async loadRateParityAlert() {
     try {
-      const alert = await this.systemService.getExposedOtaRateParityAlert();
+      const alert = await this.systemService.getExposedOtaRateParityAlert({ specific_property_id: this.propertyId });
       this.rateParityItem = alert?.items?.find(item => item.ac_id === this.propertyId) ?? null;
       this.rateParityCheckedAt = alert?.run_datetime_utc ?? null;
     } catch (error) {
@@ -1089,8 +1089,8 @@ export class IrDashboard {
           >
             {(this.showsRateParityBanner || this.showsAvailabilityBanner) && (
               <div class="dashboard-alerts">
-                {this.renderRateParityBanner()}
                 {this.renderAvailabilityBanner()}
+                {this.renderRateParityBanner()}
               </div>
             )}
             <aside class="dashboard-aside" ref={el => (this.asideRef = el)}>

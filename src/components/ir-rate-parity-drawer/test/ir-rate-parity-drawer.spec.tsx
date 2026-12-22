@@ -179,6 +179,16 @@ describe('ir-rate-parity-drawer', () => {
 
     expect(closed).toHaveBeenCalledTimes(1);
   });
+
+  it('shows, next to the channel rates heading, the stay dates the rates are for', async () => {
+    const { drawer } = await render({ open: true, item: { ...theoSunsetBay, checkin_date: '2026-12-28', checkout_date: '2026-12-31' } });
+
+    const stay = drawer.querySelector('[data-testid="rate-parity-stay"]');
+    expect(stay.textContent.trim().split(/\s+/).join(' ')).toBe('Dec 28 Dec 31');
+    expect(stay.querySelector('wa-icon').getAttribute('name')).toBe('arrow-right');
+    expect(stay.previousElementSibling.textContent.trim()).toBe('Nightly rate by channel');
+  });
+
   describe('check dates', () => {
     let restoreToday: () => void;
     // Tuesday 15 Dec 2026, the day after the sample run (Monday 14 Dec, 08:26 UTC).
@@ -188,9 +198,9 @@ describe('ir-rate-parity-drawer', () => {
     it('says, under the channel rates, when they were checked and when they are checked next', async () => {
       const { drawer, text } = await render({ open: true, item: theoSunsetBay, checkedAt: sampleAlert.run_datetime_utc });
 
-      expect(text('rate-parity-check-dates')).toBe('Rates checked on Monday, 14 December. Next check on Thursday, 17 December.');
+      expect(text('rate-parity-check-dates')).toBe('Rates checked on Dec 14. Next check on Dec 17.');
       const heading = drawer.querySelector('[data-testid="rate-parity-check-dates"]').previousElementSibling;
-      expect(heading.textContent.trim()).toBe('Nightly rate by channel');
+      expect(heading.querySelector('h3').textContent.trim()).toBe('Nightly rate by channel');
     });
 
     it('leaves the dates out when it is not told when the rates were checked', async () => {

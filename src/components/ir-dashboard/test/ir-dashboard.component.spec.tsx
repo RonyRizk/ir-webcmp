@@ -1035,7 +1035,7 @@ describe('ir-dashboard', () => {
       const { page } = await mount({ propertyid: theoSunsetBay.ac_id });
 
       expect(mockSystemService.getExposedOtaRateParityAlert).toHaveBeenCalledTimes(1);
-      expect(mockSystemService.getExposedOtaRateParityAlert).toHaveBeenCalledWith();
+      expect(mockSystemService.getExposedOtaRateParityAlert).toHaveBeenCalledWith({ specific_property_id: theoSunsetBay.ac_id });
       expect(banner(page)).not.toBeNull();
       expect(banner(page).querySelector('.dashboard-alert__title').textContent.replace(/\s+/g, ' ').trim()).toBe('Your direct rate is 2.3% higher than Expedia.com!');
       // Only an arrow, named for screen readers; no "View details" text.
@@ -1248,13 +1248,13 @@ describe('ir-dashboard', () => {
       expect(banner(page).querySelector('.dashboard-alert__dismiss')).toBeNull();
     });
 
-    it('follows the rate parity alert when both apply (on phones CSS puts it first)', async () => {
+    it('comes before the rate parity alert when both apply', async () => {
       mockSystemService.getExposedOtaRateParityAlert.mockResolvedValue({ ...sampleAlert, items: [theoSunsetBay] });
       mockPropertyService.fetchUnBookableRooms.mockResolvedValue([unbookable(10)]);
       const { page } = await mount({ propertyid: theoSunsetBay.ac_id });
 
       const alerts = Array.from($(page, '.dashboard-alerts').children).map((el: any) => el.getAttribute('data-testid'));
-      expect(alerts).toEqual(['rate-parity-banner', 'availability-banner']);
+      expect(alerts).toEqual(['availability-banner', 'rate-parity-banner']);
     });
   });
 });

@@ -149,12 +149,28 @@ ir-drawer::part(title) {
   padding: 0;
 }
 
-/* One grid for all rows: the first column fits the widest icon or name, so the bars stay aligned. */
 /* The heading and when its rates were checked read as one block. */
 .channels__header {
   display: flex;
   flex-direction: column;
   gap: var(--wa-space-3xs);
+}
+
+/* The stay the rates are for sits beside the heading, and wraps under it when there is no room. */
+.channels__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--wa-space-3xs) var(--wa-space-2xs);
+}
+
+.channels__stay {
+  color: var(--wa-color-text-normal);
+  font-family: var(--wa-font-family-heading);
+  font-size: var(--wa-font-size-m);
+  font-weight: var(--wa-font-weight-heading);
+  line-height: var(--wa-line-height-condensed);
+  white-space: nowrap;
 }
 
 .channels__checked {
@@ -163,6 +179,7 @@ ir-drawer::part(title) {
   font-size: var(--wa-font-size-s);
 }
 
+/* One grid for all rows: the first column fits the widest icon or name, so the bars stay aligned. */
 .channels__rows {
   display: grid;
   grid-template-columns: fit-content(40%) minmax(0, 1fr) auto;

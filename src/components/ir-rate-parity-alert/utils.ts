@@ -91,11 +91,11 @@ export function nextRateParityRun(from: Date): Date {
 }
 
 /**
- * "Rates checked on Monday, 14 December. Next check on Thursday, 17 December." for a run's `run_datetime_utc`
+ * "Rates checked on Dec 14. Next check on Dec 17." for a run's `run_datetime_utc`
  * ("2026-12-14 08:26:29", UTC), in the user's time zone; the next check counts from today.
  */
 export function formatRateParityCheckDates(checkedAtUtc: string): string {
-  const format = 'dddd, D MMMM';
+  const format = 'MMM D';
   return t('Lcz_RateParityCheckDates', {
     fallback: 'Rates checked on %1. Next check on %2.',
     params: [moment.utc(checkedAtUtc, 'YYYY-MM-DD HH:mm:ss').local().format(format), moment(nextRateParityRun(new Date())).format(format)],
