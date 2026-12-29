@@ -145,12 +145,10 @@ graph TD;
   ir-dashboard --> ir-dashboard-departures
   ir-dashboard --> ir-dashboard-bookings-table
   ir-dashboard --> ir-custom-button
-  ir-dashboard --> ir-dialog
   ir-dashboard --> ir-page
   ir-dashboard --> ir-dashboard-stats
   ir-dashboard --> ir-booking-details-drawer
   ir-dashboard --> ir-payment-folio
-  ir-dashboard --> ir-rate-parity-drawer
   ir-dashboard-arrivals --> ir-arrivals-table
   ir-dashboard-arrivals --> ir-room-guests
   ir-arrivals-table --> ir-booking-number-cell
@@ -427,8 +425,6 @@ graph TD;
   ir-guest-info-form --> ir-input
   ir-guest-info-form --> ir-country-picker
   ir-guest-info-form --> ir-mobile-input
-  ir-rate-parity-drawer --> ir-custom-button
-  ir-rate-parity-drawer --> ir-drawer
   igloo-calendar --> ir-toast
   igloo-calendar --> ir-interceptor
   igloo-calendar --> igl-to-be-assigned

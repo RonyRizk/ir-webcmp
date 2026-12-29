@@ -28,8 +28,8 @@ lowest reseller rate. Data-only (no fetching) so it can be reused outside the al
 
 ### Used by
 
- - [ir-dashboard](../ir-dashboard)
  - [ir-rate-parity-alert](../ir-rate-parity-alert)
+ - [ir-rate-parity-banner](../ir-rate-parity-banner)
 
 ### Depends on
 
@@ -41,8 +41,8 @@ lowest reseller rate. Data-only (no fetching) so it can be reused outside the al
 graph TD;
   ir-rate-parity-drawer --> ir-custom-button
   ir-rate-parity-drawer --> ir-drawer
-  ir-dashboard --> ir-rate-parity-drawer
   ir-rate-parity-alert --> ir-rate-parity-drawer
+  ir-rate-parity-banner --> ir-rate-parity-drawer
   style ir-rate-parity-drawer fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

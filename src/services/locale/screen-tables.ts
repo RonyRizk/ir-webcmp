@@ -80,6 +80,7 @@ export const SCREEN_TABLES = {
   pmsSearch: [],
   queueManager: ['_FRONTDESK'],
   rateParityAlert: ['_REPORTS', '_CALENDAR', '_GUESTS'],
+  rateParityBanner: ['_REPORTS'],
   resetPassword: ['_USER_MGT', '_AUTH'],
   salesByChannel: ['_REPORTS'],
   salesByCountry: ['_REPORTS'],

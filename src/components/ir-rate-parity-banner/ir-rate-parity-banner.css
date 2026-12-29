@@ -1,0 +1,121 @@
+@import url('../../common/dashboard-alert.css');
+
+:host {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  display: block;
+  min-inline-size: 0;
+}
+
+/* Out of the flow while there is no alert, so it leaves no gap in a flex or grid parent. Not `display: none`: the dialog that hides the alert is still closing. */
+:host(.is-hidden) {
+  position: absolute;
+}
+
+/*
+ * One alarm beat every 2.5s, then rest: a deeper red wave sweeps across the callout's background, in reading direction, while
+ * the warning icon shakes. It keeps the alert catching the eye while the hotel works elsewhere on the page, without
+ * moving constantly. Both stop while the hotel points at or tabs into the alert (it already has their attention) and
+ * restart together, so they stay in step. Nothing moves for those who ask for reduced motion.
+ *
+ * The sheen is a background layer whose position animates rather than a moving pseudo-element: that would need the
+ * callout to clip its overflow, and at this height it would clip the buttons' focus rings. Backgrounds already follow
+ * the rounded corners. The layer is three times the callout's width with the band in its middle third, so at 100% the
+ * band sits off the start edge and at 0% off the end edge (swapped for right-to-left).
+ */
+.rate-parity-banner__alarm {
+  transform-origin: 50% 85%;
+}
+
+.rate-parity-banner {
+  --sheen-from: 100%;
+  --sheen-to: 0%;
+}
+
+.rate-parity-banner:dir(rtl) {
+  --sheen-from: 0%;
+  --sheen-to: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rate-parity-banner {
+    background-image: linear-gradient(105deg, transparent 38%, color-mix(in oklab, var(--wa-color-danger-fill-loud) 22%, transparent) 50%, transparent 62%);
+    background-repeat: no-repeat;
+    background-size: 300% 100%;
+    background-position: var(--sheen-from) 0;
+    animation:
+      rate-parity-enter 320ms var(--ease-out) both,
+      rate-parity-sheen 2.5s 400ms infinite;
+  }
+
+  .rate-parity-banner__alarm {
+    animation: rate-parity-alarm 2.5s ease-in-out 400ms infinite;
+  }
+
+  /* The entrance stays listed: dropping it would replay its fade-in, a white flash, once the pointer leaves. */
+  .rate-parity-banner:is(:hover, :focus-within) {
+    animation: rate-parity-enter 320ms var(--ease-out) both;
+  }
+
+  .rate-parity-banner:is(:hover, :focus-within) .rate-parity-banner__alarm {
+    animation: none;
+  }
+}
+
+/* The sweep takes the first quarter of the cycle, about 0.6s (on-screen movement, so ease-in-out); then the band waits off-edge. */
+@keyframes rate-parity-sheen {
+  0% {
+    background-position: var(--sheen-from) 0;
+    animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  25%,
+  100% {
+    background-position: var(--sheen-to) 0;
+  }
+}
+
+@keyframes rate-parity-enter {
+  from {
+    opacity: 0;
+    translate: 0 -0.375rem;
+  }
+}
+
+/* A short shake at the start of each cycle, then still until the next one. */
+@keyframes rate-parity-alarm {
+  0%,
+  18%,
+  100% {
+    rotate: 0deg;
+  }
+  3% {
+    rotate: -14deg;
+  }
+  6% {
+    rotate: 12deg;
+  }
+  9% {
+    rotate: -10deg;
+  }
+  12% {
+    rotate: 7deg;
+  }
+  15% {
+    rotate: -3deg;
+  }
+}
+
+.rate-parity-dismiss__text {
+  margin: 0;
+}
+
+.rate-parity-dismiss__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--wa-space-s);
+}
+
+/* The global rule that mirrors directional icons doesn't reach into this shadow root. */
+.ir-flip-rtl:dir(rtl) {
+  scale: -1 1;
+}

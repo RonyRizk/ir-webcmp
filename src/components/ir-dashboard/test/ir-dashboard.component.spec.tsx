@@ -31,7 +31,6 @@ const mockDashboardService = {
   getCancellations: jest.fn(),
 };
 const mockLoaders = { loadArrivals: jest.fn(), loadDepartures: jest.fn() };
-const mockSystemService = { getExposedOtaRateParityAlert: jest.fn() };
 const mockPropertyService = { fetchUnBookableRooms: jest.fn() };
 const mockRealtime: { subscribe: jest.Mock; unsubscribe: jest.Mock; handler: (msg: unknown) => void } = { subscribe: jest.fn(), unsubscribe: jest.fn(), handler: null };
 /** Stand-ins for each BatchingQueue the component creates; tests flush them by hand instead of waiting 3s. */
@@ -44,7 +43,6 @@ jest.mock('../../../services/booking-service/booking.service', () => ({ BookingS
 jest.mock('../../../services/booking-listing', () => ({ BookingListingService: jest.fn(() => mockListingService) }));
 jest.mock('../../../services/setup', () => ({ SetupService: jest.fn(() => mockSetupService) }));
 jest.mock('../../../services/dashboard', () => ({ DashboardService: jest.fn(() => mockDashboardService) }));
-jest.mock('../../../services/system', () => ({ SystemService: jest.fn(() => mockSystemService) }));
 jest.mock('../../../services/property', () => ({ PropertyService: jest.fn(() => mockPropertyService) }));
 jest.mock('../../../services/realtime/realtime.service', () => ({ realtimeService: { subscribe: (...args: unknown[]) => mockRealtime.subscribe(...args) } }));
 jest.mock('../../../utils/Queue/batch-queue', () => ({
@@ -73,10 +71,6 @@ import locales from '../../../stores/locales.store';
 import { addDaysISO, todayISO } from '../../../utils/calendar-dates';
 import { IrDashboard } from '../ir-dashboard';
 import { DATE_CHANGE_DEBOUNCE_MS } from '../dashboard.helpers';
-import { mediterraneanCoral, sampleAlert, theoSunsetBay } from '../../ir-rate-parity-alert/test/fixtures';
-import { nextRateParityRun } from '../../ir-rate-parity-alert/utils';
-import { freezeToday } from '../../ir-rate-parity-alert/test/fixed-clock';
-import { installCookieJar } from './cookie-jar';
 
 const TODAY = todayISO();
 const TOMORROW = addDaysISO(TODAY, 1);
@@ -230,7 +224,6 @@ describe('ir-dashboard', () => {
       ...mockListingService,
       ...mockDashboardService,
       ...mockLoaders,
-      ...mockSystemService,
       ...mockPropertyService,
     }).forEach(fn => fn.mockReset());
     mockLocaleController.language = 'en';
@@ -263,8 +256,6 @@ describe('ir-dashboard', () => {
     mockBookingService.getCountries.mockResolvedValue(COUNTRIES);
     mockSetupService.getPaymentEntries.mockResolvedValue({ types: PAY_TYPES, groups: PAY_GROUPS, methods: PAY_METHODS });
 
-    // Most properties aren't undercut: the latest run lists other properties only.
-    mockSystemService.getExposedOtaRateParityAlert.mockResolvedValue({ ...sampleAlert, items: [mediterraneanCoral] });
     mockDashboardService.getDayPerformance.mockResolvedValue(PERFORMANCE);
     mockDashboardService.getUnitsSummary.mockResolvedValue(UNITS);
     mockDashboardService.getPendingUnits.mockResolvedValue(3);
@@ -1021,176 +1012,6 @@ describe('ir-dashboard', () => {
       expect(prop(folio, 'payment')).toBeNull();
     });
   });
-  describe('rate parity alert', () => {
-    const banner = (page: SpecPage) => $(page, '[data-testid="rate-parity-banner"]');
-    let jar: ReturnType<typeof installCookieJar>;
-
-    beforeEach(() => {
-      jar = installCookieJar(new Date());
-      mockSystemService.getExposedOtaRateParityAlert.mockResolvedValue({ ...sampleAlert, items: [mediterraneanCoral, theoSunsetBay] });
-    });
-    afterEach(() => jar.restore());
-
-    it("warns the hotel, from the latest run, when the property's direct rate is undercut", async () => {
-      const { page } = await mount({ propertyid: theoSunsetBay.ac_id });
-
-      expect(mockSystemService.getExposedOtaRateParityAlert).toHaveBeenCalledTimes(1);
-      expect(mockSystemService.getExposedOtaRateParityAlert).toHaveBeenCalledWith({ specific_property_id: theoSunsetBay.ac_id });
-      expect(banner(page)).not.toBeNull();
-      expect(banner(page).querySelector('.dashboard-alert__title').textContent.replace(/\s+/g, ' ').trim()).toBe('Your direct rate is 2.3% higher than Expedia.com!');
-      // Only an arrow, named for screen readers; no "View details" text.
-      const open = $(page, '[data-testid="rate-parity-banner-open"]');
-      expect(open.textContent.trim()).toBe('');
-      expect(open.querySelector('wa-icon').getAttribute('label')).toBe('View details');
-    });
-
-    it('opens the rate parity details, not the availability alert report, when the availability alert loads first', async () => {
-      const rateParity = deferred<typeof sampleAlert>();
-      mockSystemService.getExposedOtaRateParityAlert.mockReturnValue(rateParity.promise);
-      mockPropertyService.fetchUnBookableRooms.mockResolvedValue([{ property_id: 1, room_type_id: 10, room_type_name: 'Room 10', first_night_not_bookable: TOMORROW }]);
-      const { page } = await mount({ propertyid: theoSunsetBay.ac_id });
-      expect($(page, '[data-testid="availability-banner"]')).not.toBeNull();
-
-      rateParity.resolve({ ...sampleAlert, items: [theoSunsetBay] });
-      await flush(page);
-
-      expect(prop($(page, '[data-testid="rate-parity-banner-open"]'), 'href')).toBeFalsy();
-      expect(prop($(page, '[data-testid="availability-banner-open"]'), 'href')).toBe('https://x.igloorooms.com/manage/AcAvailabilityAlert.aspx');
-
-      click(banner(page).querySelector('.dashboard-alert__title'));
-      await flush(page);
-      expect($(page, 'ir-rate-parity-drawer').hasAttribute('open')).toBe(true);
-    });
-
-    it('opens the details from a click anywhere on the alert', async () => {
-      const { page } = await mount({ propertyid: theoSunsetBay.ac_id });
-
-      click(banner(page).querySelector('.dashboard-alert__title'));
-      await flush(page);
-
-      expect($(page, 'ir-rate-parity-drawer').hasAttribute('open')).toBe(true);
-    });
-
-    it('shows nothing for a property the latest run does not list', async () => {
-      const { page } = await mount({ propertyid: 1 });
-
-      expect(banner(page)).toBeNull();
-    });
-
-    it("opens the property's rate parity details when the hotel clicks the alert, and closes them again", async () => {
-      const { page } = await mount({ propertyid: theoSunsetBay.ac_id });
-      const drawer = $(page, 'ir-rate-parity-drawer');
-      expect(drawer.hasAttribute('open')).toBe(false);
-
-      emit($(page, '[data-testid="rate-parity-banner-open"]'), 'clickHandler');
-      await flush(page);
-
-      expect(drawer.hasAttribute('open')).toBe(true);
-      expect(prop(drawer, 'item')).toEqual(theoSunsetBay);
-      // The drawer writes when the rates were checked and when they are checked next.
-      expect(prop(drawer, 'checkedAt')).toBe(sampleAlert.run_datetime_utc);
-
-      emit(drawer, 'rateParityDrawerClosed', { source: drawer });
-      await flush(page);
-
-      expect(drawer.hasAttribute('open')).toBe(false);
-      // Reading the details doesn't dismiss the alert.
-      expect(banner(page)).not.toBeNull();
-    });
-
-    describe('dismissing', () => {
-      const dialog = (page: SpecPage) => $(page, '[data-testid="rate-parity-dismiss-dialog"]');
-
-      async function askToDismiss(page: SpecPage) {
-        const dismiss = $(page, '[data-testid="rate-parity-banner-dismiss"]');
-        // The native click reaches the alert too; it mustn't open the details as well.
-        click(dismiss);
-        emit(dismiss, 'clickHandler');
-        await flush(page);
-      }
-
-      async function choose(page: SpecPage, testId: string) {
-        emit($(page, `[data-testid="${testId}"]`), 'clickHandler');
-        await flush(page);
-      }
-
-      /** A later page load: the global stores start empty, the browser's cookies stay. */
-      async function visit(propertyid: number) {
-        // Emptied before the property, as in beforeEach: their setters re-run pipelines that read it.
-        initializeArrivalsStore([]);
-        initializeDeparturesStore([]);
-        calendar_data.property = null;
-        return mount({ propertyid });
-      }
-
-      it('asks how long to hide the alert, and keeps it if the hotel backs out', async () => {
-        const { page } = await mount({ propertyid: theoSunsetBay.ac_id });
-        expect(dialog(page).hasAttribute('open')).toBe(false);
-
-        await askToDismiss(page);
-
-        expect(dialog(page).hasAttribute('open')).toBe(true);
-        // Asking doesn't open the details.
-        expect($(page, 'ir-rate-parity-drawer').hasAttribute('open')).toBe(false);
-
-        emit(dialog(page), 'irDialogHide', { source: dialog(page) });
-        await flush(page);
-
-        expect(dialog(page).hasAttribute('open')).toBe(false);
-        expect(banner(page)).not.toBeNull();
-      });
-
-      it('names the direct rate alert and offers to hide it until the date of the next check', async () => {
-        // Tuesday 15 Dec 2026: the next check is Thursday 17 Dec.
-        const restoreToday = freezeToday(new Date(2026, 11, 15, 10, 0));
-        try {
-          const { page } = await mount({ propertyid: theoSunsetBay.ac_id });
-          await askToDismiss(page);
-
-          expect(prop(dialog(page), 'label')).toBe('Hide direct rate alert?');
-          expect(dialog(page).querySelector('.rate-parity-dismiss__text').textContent.trim()).toBe(
-            'Hide the alert until Thursday, 17 December, when rates are checked again, or just until you reload the page.',
-          );
-        } finally {
-          restoreToday();
-        }
-      });
-
-      it('hides the alert for now only: it is back on the next visit', async () => {
-        const { page } = await mount({ propertyid: theoSunsetBay.ac_id });
-
-        await askToDismiss(page);
-        await choose(page, 'rate-parity-hide-now');
-
-        expect(banner(page)).toBeNull();
-        expect(dialog(page).hasAttribute('open')).toBe(false);
-
-        const { page: nextVisit } = await visit(theoSunsetBay.ac_id);
-        expect(banner(nextVisit)).not.toBeNull();
-      });
-
-      it('hides the alert on every visit until the next Thursday run, for this property only', async () => {
-        const { page } = await mount({ propertyid: theoSunsetBay.ac_id });
-
-        await askToDismiss(page);
-        await choose(page, 'rate-parity-hide-until-next-run');
-
-        expect(banner(page)).toBeNull();
-        expect(dialog(page).hasAttribute('open')).toBe(false);
-
-        const { page: nextVisit } = await visit(theoSunsetBay.ac_id);
-        expect(banner(nextVisit)).toBeNull();
-
-        const { page: otherProperty } = await visit(mediterraneanCoral.ac_id);
-        expect(banner(otherProperty)).not.toBeNull();
-
-        // The next run starts at local midnight on Thursday.
-        jar.setNow(nextRateParityRun(new Date()));
-        const { page: afterNextRun } = await visit(theoSunsetBay.ac_id);
-        expect(banner(afterNextRun)).not.toBeNull();
-      });
-    });
-  });
   describe('availability alert', () => {
     const banner = (page: SpecPage) => $(page, '[data-testid="availability-banner"]');
     const unbookable = (room_type_id: number) => ({ property_id: 1, room_type_id, room_type_name: `Room ${room_type_id}`, first_night_not_bookable: TOMORROW });
@@ -1246,15 +1067,6 @@ describe('ir-dashboard', () => {
       const { page } = await mount({ propertyid: 1 });
 
       expect(banner(page).querySelector('.dashboard-alert__dismiss')).toBeNull();
-    });
-
-    it('comes before the rate parity alert when both apply', async () => {
-      mockSystemService.getExposedOtaRateParityAlert.mockResolvedValue({ ...sampleAlert, items: [theoSunsetBay] });
-      mockPropertyService.fetchUnBookableRooms.mockResolvedValue([unbookable(10)]);
-      const { page } = await mount({ propertyid: theoSunsetBay.ac_id });
-
-      const alerts = Array.from($(page, '.dashboard-alerts').children).map((el: any) => el.getAttribute('data-testid'));
-      expect(alerts).toEqual(['availability-banner', 'rate-parity-banner']);
     });
   });
 });

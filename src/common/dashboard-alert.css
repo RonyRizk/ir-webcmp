@@ -1,0 +1,92 @@
+/*
+ * The look of the dashboard's alerts: a danger wa-callout with a message, an arrow and, for the ones that can be hidden,
+ * an X. Shared by ir-dashboard (availability alert) and ir-rate-parity-banner, which can't see the dashboard's styles
+ * from its shadow root.
+ */
+.dashboard-alert {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  /* Tighter than wa-callout's own 1em: the arrow and X buttons already add height. */
+  padding-block: var(--wa-space-xs);
+  /* A click anywhere on the alert opens it. */
+  cursor: pointer;
+}
+
+/* wa-callout clips its message, which would cut off the buttons' focus rings; long words wrap instead of spilling out. */
+.dashboard-alert::part(message) {
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-alert__row {
+  display: flex;
+  align-items: center;
+  gap: var(--wa-space-m);
+}
+
+/* Title and figures share one line when there is room, and stack when there isn't. */
+.dashboard-alert__content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--wa-space-3xs) var(--wa-space-m);
+  min-inline-size: 0;
+}
+
+.dashboard-alert__title {
+  font-weight: var(--wa-font-weight-bold);
+}
+
+/* "ALERT:" names what this is before the sentence starts. */
+.dashboard-alert__label {
+  color: var(--wa-color-danger-on-quiet);
+  letter-spacing: 0.02em;
+}
+
+/* The figure carries the alarm: the one number in danger red. */
+.dashboard-alert__figure {
+  color: var(--wa-color-danger-on-quiet);
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-alert__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--wa-space-2xs);
+}
+
+/* The whole alert opens its details, and the arrow slides forward while it is pointed at to say so. */
+.dashboard-alert__arrow {
+  --nudge: var(--wa-space-2xs);
+  transition: translate 200ms var(--ease-out);
+}
+
+.dashboard-alert__arrow:dir(rtl) {
+  --nudge: calc(-1 * var(--wa-space-2xs));
+}
+
+/* Not while the pointer is on the X: that hides the alert rather than opening it. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .dashboard-alert:hover:not(:has(.dashboard-alert__dismiss:hover)) .dashboard-alert__arrow {
+    translate: var(--nudge) 0;
+  }
+}
+
+/* Phones: the icon, the arrow and the X stay by the first line when the message wraps. */
+@media (max-width: 767.98px) {
+  .dashboard-alert {
+    padding-block: var(--wa-space-s);
+  }
+
+  .dashboard-alert::part(icon) {
+    align-items: flex-start;
+  }
+
+  .dashboard-alert__row {
+    align-items: flex-start;
+    gap: var(--wa-space-s);
+  }
+}

@@ -70,7 +70,6 @@ Type: `Promise<void>`
  - [ir-city-ledger-folio](../../ir-city-ledger/ir-city-ledger-folio)
  - [ir-cl-invoice-dialog](../../ir-city-ledger/ir-cl-invoice-dialog)
  - [ir-clone-rates-review](../../ir-clone-rates/ir-clone-rates-review)
- - [ir-dashboard](../../ir-dashboard)
  - [ir-departure-time-dialog](../../ir-booking-details/ir-room/ir-departure-time-dialog)
  - [ir-extra-service](../../ir-booking-details/ir-extra-services/ir-extra-service)
  - [ir-fd-confirm-dialog](../../ir-city-ledger/ir-city-ledger-fiscal-documents/ir-city-ledger-fiscal-documents-table/ir-fd-confirm-dialog)
@@ -85,6 +84,7 @@ Type: `Promise<void>`
  - [ir-payment-details](../../ir-booking-details/ir-payment-details)
  - [ir-preview-screen-dialog](../../ir-preview-screen-dialog)
  - [ir-property-switcher](../../pms-header/ir-property-switcher)
+ - [ir-rate-parity-banner](../../ir-rate-parity-banner)
  - [ir-room](../../ir-booking-details/ir-room)
  - [ir-tasks-table](../../ir-housekeeping/ir-hk-tasks/ir-tasks-table)
  - [ir-test-cmp](../../ir-test-cmp)
@@ -119,7 +119,6 @@ graph TD;
   ir-city-ledger-folio --> ir-dialog
   ir-cl-invoice-dialog --> ir-dialog
   ir-clone-rates-review --> ir-dialog
-  ir-dashboard --> ir-dialog
   ir-departure-time-dialog --> ir-dialog
   ir-extra-service --> ir-dialog
   ir-fd-confirm-dialog --> ir-dialog
@@ -134,6 +133,7 @@ graph TD;
   ir-payment-details --> ir-dialog
   ir-preview-screen-dialog --> ir-dialog
   ir-property-switcher --> ir-dialog
+  ir-rate-parity-banner --> ir-dialog
   ir-room --> ir-dialog
   ir-tasks-table --> ir-dialog
   ir-test-cmp --> ir-dialog

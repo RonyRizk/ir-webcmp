@@ -33,6 +33,7 @@
  - [ir-payment-option](../../ir-payment-option)
  - [ir-pms-page](../../pms-header/ir-pms-page)
  - [ir-queue-manager](../../ir-queue-manager)
+ - [ir-rate-parity-banner](../../ir-rate-parity-banner)
  - [ir-reset-password](../../ir-reset-password)
  - [ir-user-management](../../ir-user-management)
 
@@ -62,6 +63,7 @@ graph TD;
   ir-payment-option --> ir-toast
   ir-pms-page --> ir-toast
   ir-queue-manager --> ir-toast
+  ir-rate-parity-banner --> ir-toast
   ir-reset-password --> ir-toast
   ir-user-management --> ir-toast
   style ir-toast fill:#f9f,stroke:#333,stroke-width:4px

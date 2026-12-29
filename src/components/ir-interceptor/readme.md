@@ -41,6 +41,7 @@
  - [ir-payment-option](../ir-payment-option)
  - [ir-pms-page](../pms-header/ir-pms-page)
  - [ir-queue-manager](../ir-queue-manager)
+ - [ir-rate-parity-banner](../ir-rate-parity-banner)
  - [ir-reset-password](../ir-reset-password)
  - [ir-user-management](../ir-user-management)
 
@@ -73,6 +74,7 @@ graph TD;
   ir-payment-option --> ir-interceptor
   ir-pms-page --> ir-interceptor
   ir-queue-manager --> ir-interceptor
+  ir-rate-parity-banner --> ir-interceptor
   ir-reset-password --> ir-interceptor
   ir-user-management --> ir-interceptor
   style ir-interceptor fill:#f9f,stroke:#333,stroke-width:4px

@@ -1,4 +1,5 @@
-import { Component, Prop, h } from '@stencil/core';
+import { Component, Element, Prop, h } from '@stencil/core';
+import { connectPageService, disconnectPageService } from '@/stores/page-services.store';
 import { TPositions } from './toast';
 
 @Component({
@@ -7,11 +8,21 @@ import { TPositions } from './toast';
   scoped: true,
 })
 export class IrToast {
+  @Element() el: HTMLIrToastElement;
+
   /**
    * Position where toasts will appear.
    * Options include: `'top-left'`, `'top-right'`, `'bottom-left'`, `'bottom-right'`.
    */
   @Prop({ reflect: true, mutable: true }) position: TPositions = 'top-right';
+
+  connectedCallback() {
+    connectPageService('toast', this.el);
+  }
+
+  disconnectedCallback() {
+    disconnectPageService('toast', this.el);
+  }
 
   private get providerPosition(): HTMLIrToastProviderElement['position'] {
     const map: Record<TPositions, HTMLIrToastProviderElement['position']> = {

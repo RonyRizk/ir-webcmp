@@ -1,7 +1,8 @@
-import { Component, Event, EventEmitter, Host, Listen, Prop, State, h } from '@stencil/core';
+import { Component, Element, Event, EventEmitter, Host, Listen, Prop, State, h } from '@stencil/core';
 import axios, { AxiosRequestConfig, AxiosResponse } from 'axios';
 import { IToast } from '@components/ui/ir-toast/toast';
 import interceptor_requests from '@/stores/ir-interceptor.store';
+import { connectPageService, disconnectPageService } from '@/stores/page-services.store';
 import { InterceptorError } from './InterceptorError';
 import { t } from '@/services/locale/t';
 import { LocaleController } from '@/services/locale/locale.controller';
@@ -14,12 +15,17 @@ import { installLanguageInjector } from '@/models/language-injector';
  */
 const handledErrors = new WeakSet<object>();
 
+/** The interceptors on the page, oldest first. */
+const connectedInterceptors: IrInterceptor[] = [];
+
 @Component({
   tag: 'ir-interceptor',
   styleUrl: 'ir-interceptor.css',
   scoped: true,
 })
 export class IrInterceptor {
+  @Element() el: HTMLIrInterceptorElement;
+
   /**
    * List of endpoint paths that should trigger loader logic and OTP handling.
    */
@@ -86,22 +92,47 @@ export class IrInterceptor {
   private pendingResolve?: (resp: AxiosResponse) => void;
   private pendingReject?: (err: any) => void;
   private response?: AxiosResponse;
+  private detachFromAxios?: () => void;
 
   @Listen('preventPageLoad', { target: 'body' })
   handleStopPageLoading(e: CustomEvent) {
     this.isLoading = false;
     this.isPageLoadingStopped = e.detail;
   }
-  componentWillLoad() {
+  connectedCallback() {
+    connectedInterceptors.push(this);
+    connectPageService('interceptor', this.el);
     this.setupAxiosInterceptors();
   }
+
+  disconnectedCallback() {
+    this.detachFromAxios?.();
+    connectedInterceptors.splice(connectedInterceptors.indexOf(this), 1);
+    disconnectPageService('interceptor', this.el);
+  }
+
   /**
-   * Sets up Axios request and response interceptors.
+   * Sets up Axios request and response interceptors, until the component is removed.
    */
   private setupAxiosInterceptors() {
     installLanguageInjector(() => LocaleController.language);
-    axios.interceptors.request.use(this.handleRequest.bind(this), this.handleError.bind(this));
-    axios.interceptors.response.use(this.handleResponse.bind(this), this.handleError.bind(this));
+    const request = axios.interceptors.request.use(this.handleRequest.bind(this), this.handleError.bind(this));
+    const response = axios.interceptors.response.use(
+      (res: AxiosResponse) => this.responder?.handleResponse(res) ?? res,
+      (error: unknown) => this.responder?.handleError(error) ?? Promise.reject(error),
+    );
+    this.detachFromAxios = () => {
+      axios.interceptors.request.eject(request);
+      axios.interceptors.response.eject(response);
+    };
+  }
+
+  /**
+   * Who handles a response: this interceptor or, when it was removed while the request was on its way, the one that took
+   * over. A removed interceptor can't: nobody would see its toast or its OTP modal.
+   */
+  private get responder(): IrInterceptor | undefined {
+    return connectedInterceptors.includes(this) ? this : connectedInterceptors[connectedInterceptors.length - 1];
   }
   private getLastPathSegment(url: string): string {
     return `/${new URL(url, 'http://dummy.local').pathname.split('/').filter(Boolean).pop()}`;
@@ -172,7 +203,8 @@ export class IrInterceptor {
    * Handles and throws known API exception messages.
    */
   private handleResponseExceptions({ response, extractedUrl }: { response: AxiosResponse; extractedUrl: string }) {
-    this.handleError(response.data.ExceptionMsg, extractedUrl, response.data.ExceptionCode);
+    // Called for its toast only; the error thrown below is the one the caller gets.
+    this.handleError(response.data.ExceptionMsg, extractedUrl, response.data.ExceptionCode).catch(() => {});
     const error = new InterceptorError(response.data.ExceptionMsg, response.data.ExceptionCode);
     handledErrors.add(error);
     throw error;

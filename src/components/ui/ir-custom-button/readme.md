@@ -158,6 +158,7 @@
  - [ir-queue-manager](../../ir-queue-manager)
  - [ir-rate-parity-alert-filters](../../ir-rate-parity-alert/ir-rate-parity-alert-filters)
  - [ir-rate-parity-alert-table](../../ir-rate-parity-alert/ir-rate-parity-alert-table)
+ - [ir-rate-parity-banner](../../ir-rate-parity-banner)
  - [ir-rate-parity-drawer](../../ir-rate-parity-drawer)
  - [ir-reallocation-drawer](../../ir-reallocation-drawer)
  - [ir-rectifier-drawer](../../ir-rectifier-drawer)
@@ -318,6 +319,7 @@ graph TD;
   ir-queue-manager --> ir-custom-button
   ir-rate-parity-alert-filters --> ir-custom-button
   ir-rate-parity-alert-table --> ir-custom-button
+  ir-rate-parity-banner --> ir-custom-button
   ir-rate-parity-drawer --> ir-custom-button
   ir-reallocation-drawer --> ir-custom-button
   ir-rectifier-drawer --> ir-custom-button

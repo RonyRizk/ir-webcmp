@@ -56,6 +56,7 @@ const SCREEN_ROOTS: Record<ScreenName, string[]> = {
   pmsSearch: ['src/components/pms-header/ir-pms-search/ir-pms-search.tsx'],
   queueManager: ['src/components/ir-queue-manager/ir-queue-manager.tsx'],
   rateParityAlert: ['src/components/ir-rate-parity-alert/ir-rate-parity-alert.tsx'],
+  rateParityBanner: ['src/components/ir-rate-parity-banner/ir-rate-parity-banner.tsx'],
   resetPassword: ['src/components/ir-reset-password/ir-reset-password.tsx'],
   salesByChannel: ['src/components/ir-sales-by-channel/ir-sales-by-channel.tsx'],
   salesByCountry: ['src/components/ir-sales-by-country/ir-sales-by-country.tsx'],
