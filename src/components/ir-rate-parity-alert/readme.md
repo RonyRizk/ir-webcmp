@@ -53,7 +53,9 @@ graph TD;
   ir-toast-provider --> ir-toast-item
   ir-rate-parity-alert-chart --> ir-empty-state
   ir-rate-parity-drawer --> ir-custom-button
+  ir-rate-parity-drawer --> ir-smart-discount
   ir-rate-parity-drawer --> ir-drawer
+  ir-smart-discount --> ir-custom-button
   style ir-rate-parity-alert fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

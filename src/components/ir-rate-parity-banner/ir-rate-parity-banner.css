@@ -104,6 +104,16 @@
   }
 }
 
+/* The arrow reads as the end of the sentence: it sits in the line of text and takes its size. */
+.rate-parity-banner__open {
+  --ir-c-btn-font-size: inherit;
+  display: inline-block;
+}
+
+.rate-parity-banner__open .ir__custom-button {
+  font-size: inherit;
+}
+
 .rate-parity-dismiss__text {
   margin: 0;
 }

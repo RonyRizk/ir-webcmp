@@ -41,3 +41,21 @@
   left: auto;
   right: 0;
 }
+
+/* ── wa-time-input ───────────────────────────────────────────────────────────
+ * It lays the hour and minute out in the document direction, so 10:30 reads as 30:10.
+ * Usages set `dir="ltr"`, which keeps the time and its arrow keys left to right; the label,
+ * the clock icon and the alignment go back to following the page here.
+ */
+:dir(rtl) > wa-time-input {
+  direction: rtl;
+}
+
+:dir(rtl) > wa-time-input::part(input) {
+  direction: ltr;
+  justify-content: flex-end;
+}
+
+:dir(rtl) > wa-time-input::part(columns) {
+  direction: ltr;
+}

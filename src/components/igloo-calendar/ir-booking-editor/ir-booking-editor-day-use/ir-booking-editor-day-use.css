@@ -80,8 +80,8 @@
   padding-top: 1.5rem;
 }
 
-.booking-editor__day-use-hours-row ir-input {
-  width: 70px;
+.booking-editor__day-use-hours-row wa-time-input {
+  width: 7rem;
 }
 
 @media (min-width: 768px) {

@@ -1,0 +1,95 @@
+/* Same surface as wa-select's list, with a search field on top. */
+:host {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(20rem, var(--auto-size-available-width, 100vw));
+  max-height: min(300px, var(--auto-size-available-height, 300px));
+  font: inherit;
+  font-size: var(--wa-font-size-s);
+  color: var(--wa-color-text-normal);
+  background: var(--wa-color-surface-raised);
+  border: var(--wa-border-style) var(--wa-border-width-s) var(--wa-color-surface-border);
+  border-radius: var(--wa-border-radius-m);
+  box-shadow: var(--wa-shadow-m);
+  overflow: hidden;
+}
+
+.search {
+  flex: 0 0 auto;
+  padding: 0.5rem;
+}
+
+.listbox {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding-block-end: 0.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Mirrors wa-option. Plain rows, because 250 custom elements would slow the list down as it opens. */
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  min-height: 2.25rem;
+  padding: 0 1em;
+  line-height: var(--wa-line-height-condensed);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  /* Rows out of view are not laid out or painted. The size they hold must match their real one, or scrolling to a row misses it. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 2.25rem;
+}
+
+@media (hover: hover) {
+  .option:not(.option--active):hover {
+    background-color: var(--wa-color-neutral-fill-normal);
+    color: var(--wa-color-neutral-on-normal);
+  }
+}
+
+.option--active {
+  background-color: var(--wa-color-brand-fill-loud);
+  color: var(--wa-color-brand-on-loud);
+}
+
+.option[aria-selected='true'] .name {
+  font-weight: var(--wa-font-weight-semibold);
+}
+
+@media (forced-colors: active) {
+  .option--active {
+    outline: dashed 1px SelectedItem;
+    outline-offset: -1px;
+  }
+}
+
+.flag {
+  flex: 0 0 auto;
+  height: var(--wa-font-size-s);
+  aspect-ratio: 4/3;
+  border-radius: 3px;
+}
+
+.name {
+  flex: 1 1 auto;
+}
+
+.option:not(.option--active) .dial-code {
+  color: var(--wa-color-text-quiet);
+}
+
+.empty {
+  margin: 0;
+  color: var(--wa-color-text-quiet);
+  text-align: center;
+}
+
+.empty--visible {
+  padding: 0.5rem 1rem 1.25rem;
+}

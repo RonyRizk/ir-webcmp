@@ -20,13 +20,14 @@ else on the page provides them (see page-services.store.ts).
 
 ## Properties
 
-| Property     | Attribute    | Description                                                                                                     | Type     | Default     |
-| ------------ | ------------ | --------------------------------------------------------------------------------------------------------------- | -------- | ----------- |
-| `baseurl`    | `baseurl`    | API base URL override.                                                                                          | `string` | `undefined` |
-| `cacheDays`  | `cache-days` | How many days the property's rates stay in session storage once stored. The next Thursday run ends them sooner. | `number` | `5`         |
-| `language`   | `language`   | Two-letter language code used for translations and API locale.                                                  | `string` | `''`        |
-| `propertyid` | `propertyid` | ID of the property (hotel) to check.                                                                            | `number` | `undefined` |
-| `ticket`     | `ticket`     | Authentication token issued by the PMS backend.                                                                 | `string` | `undefined` |
+| Property     | Attribute    | Description                                                                                                     | Type                                                                  | Default     |
+| ------------ | ------------ | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ----------- |
+| `baseurl`    | `baseurl`    | API base URL override.                                                                                          | `string`                                                              | `undefined` |
+| `cacheDays`  | `cache-days` | How many days the property's rates stay in session storage once stored. The next Thursday run ends them sooner. | `number`                                                              | `5`         |
+| `language`   | `language`   | Two-letter language code used for translations and API locale.                                                  | `string`                                                              | `''`        |
+| `propertyid` | `propertyid` | ID of the property (hotel) to check.                                                                            | `number`                                                              | `undefined` |
+| `size`       | `size`       | The alert's size: its text, padding, icons and buttons.                                                         | `"l" \| "large" \| "m" \| "medium" \| "s" \| "small" \| "xl" \| "xs"` | `'s'`       |
+| `ticket`     | `ticket`     | Authentication token issued by the PMS backend.                                                                 | `string`                                                              | `undefined` |
 
 
 ## Events
@@ -38,13 +39,15 @@ else on the page provides them (see page-services.store.ts).
 
 ## Shadow Parts
 
-| Part        | Description                                                                                                     |
-| ----------- | --------------------------------------------------------------------------------------------------------------- |
-| `"actions"` | The wrapper around the arrow and the X.                                                                         |
-| `"banner"`  | The alert's box. Set `border-radius: 0` on it for square corners. Not `base`, which its buttons already export. |
-| `"icon"`    | The wrapper around the warning icon.                                                                            |
-| `"message"` | The wrapper around the title and the buttons.                                                                   |
-| `"title"`   | The alert's sentence.                                                                                           |
+| Part             | Description                                                                                                          |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `"actions"`      | The wrapper around the X.                                                                                            |
+| `"arrow"`        | The arrow icon that ends the sentence. Set `font-size` on it to resize it; it follows the sentence's size otherwise. |
+| `"banner"`       | The alert's box. Set `border-radius: 0` on it for square corners. Not `base`, which its buttons already export.      |
+| `"dismiss-icon"` | The X icon. Set `font-size` on it to resize it.                                                                      |
+| `"icon"`         | The wrapper around the warning icon.                                                                                 |
+| `"message"`      | The wrapper around the title and the buttons.                                                                        |
+| `"title"`        | The alert's sentence, with the arrow at its end.                                                                     |
 
 
 ## Dependencies
@@ -73,7 +76,9 @@ graph TD;
   ir-toast --> ir-toast-provider
   ir-toast-provider --> ir-toast-item
   ir-rate-parity-drawer --> ir-custom-button
+  ir-rate-parity-drawer --> ir-smart-discount
   ir-rate-parity-drawer --> ir-drawer
+  ir-smart-discount --> ir-custom-button
   style ir-rate-parity-banner fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

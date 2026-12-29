@@ -50,6 +50,7 @@
  - [ir-booking-editor-guest-form](../../igloo-calendar/ir-booking-editor/ir-booking-editor-guest-form)
  - [ir-booking-editor-header](../../igloo-calendar/ir-booking-editor/ir-booking-editor-header)
  - [ir-booking-pricing-form](../../ir-booking-details/ir-room/ir-booking-pricing-drawer/ir-booking-pricing-form)
+ - [ir-city-editor-drawer](../../ir-countries/ir-country-editor-drawer/ir-city-editor-drawer)
  - [ir-city-ledger-fiscal-documents-filters](../../ir-city-ledger/ir-city-ledger-fiscal-documents/ir-city-ledger-fiscal-documents-filters)
  - [ir-city-ledger-folio-filters](../../ir-city-ledger/ir-city-ledger-folio/ir-city-ledger-folio-filters)
  - [ir-city-ledger-statements-filter](../../ir-city-ledger/ir-city-ledger-statements/ir-city-ledger-statements-filter)
@@ -58,6 +59,8 @@
  - [ir-cl-invoice-select](../../ir-city-ledger/ir-city-ledger-folio/ir-city-ledger-transaction-drawer/ir-city-ledger-transaction-form/fields/ir-cl-invoice-select)
  - [ir-cl-opening-balance-fields](../../ir-city-ledger/ir-city-ledger-folio/ir-city-ledger-transaction-drawer/ir-city-ledger-transaction-form/fields/ir-cl-opening-balance-fields)
  - [ir-cl-payment-fields](../../ir-city-ledger/ir-city-ledger-folio/ir-city-ledger-transaction-drawer/ir-city-ledger-transaction-form/fields/ir-cl-payment-fields)
+ - [ir-coordinate-fields](../../ir-countries/ir-coordinate-fields)
+ - [ir-country-editor-form](../../ir-countries/ir-country-editor-drawer/ir-country-editor-form)
  - [ir-departure-time-dialog](../../ir-booking-details/ir-room/ir-departure-time-dialog)
  - [ir-extra-service-config-form](../../ir-booking-details/ir-extra-services/ir-extra-service-config/ir-extra-service-config-form)
  - [ir-extra-service-editor-form](../../ir-extra-services-settings/ir-extra-service-editor-drawer/ir-extra-service-editor-form)
@@ -65,8 +68,10 @@
  - [ir-fiscal-documents-filters](../../ir-fiscal-documents/ir-fiscal-documents-filters)
  - [ir-guest-info-form](../../ir-guest-info/ir-guest-info-form)
  - [ir-hk-user-drawer-form](../../ir-housekeeping/ir-hk-user/ir-hk-user-drawer/ir-hk-user-drawer-form)
+ - [ir-marketplace-link-dialog](../../ir-countries/ir-country-editor-drawer/ir-marketplace-link-dialog)
  - [ir-payment-folio-form](../../ir-booking-details/ir-payment-details/ir-payment-folio/ir-payment-folio-form)
  - [ir-pickup-form](../../ir-booking-details/ir-pickup/ir-pickup-form)
+ - [ir-poi-editor-dialog](../../ir-countries/ir-country-editor-drawer/ir-city-editor-drawer/ir-poi-editor-dialog)
  - [ir-reallocation-form](../../ir-reallocation-drawer/ir-reallocation-form)
  - [ir-rectifier](../../ir-rectifier-drawer/ir-rectifier)
  - [ir-reset-password](../../ir-reset-password)
@@ -90,6 +95,7 @@ graph TD;
   ir-booking-editor-guest-form --> ir-validator
   ir-booking-editor-header --> ir-validator
   ir-booking-pricing-form --> ir-validator
+  ir-city-editor-drawer --> ir-validator
   ir-city-ledger-fiscal-documents-filters --> ir-validator
   ir-city-ledger-folio-filters --> ir-validator
   ir-city-ledger-statements-filter --> ir-validator
@@ -98,6 +104,8 @@ graph TD;
   ir-cl-invoice-select --> ir-validator
   ir-cl-opening-balance-fields --> ir-validator
   ir-cl-payment-fields --> ir-validator
+  ir-coordinate-fields --> ir-validator
+  ir-country-editor-form --> ir-validator
   ir-departure-time-dialog --> ir-validator
   ir-extra-service-config-form --> ir-validator
   ir-extra-service-editor-form --> ir-validator
@@ -105,8 +113,10 @@ graph TD;
   ir-fiscal-documents-filters --> ir-validator
   ir-guest-info-form --> ir-validator
   ir-hk-user-drawer-form --> ir-validator
+  ir-marketplace-link-dialog --> ir-validator
   ir-payment-folio-form --> ir-validator
   ir-pickup-form --> ir-validator
+  ir-poi-editor-dialog --> ir-validator
   ir-reallocation-form --> ir-validator
   ir-rectifier --> ir-validator
   ir-reset-password --> ir-validator

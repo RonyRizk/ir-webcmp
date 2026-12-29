@@ -1,4 +1,5 @@
 .ir__drawer {
+  --size: var(--ir-drawer-width, 40rem);
   text-align: start !important;
 }
 

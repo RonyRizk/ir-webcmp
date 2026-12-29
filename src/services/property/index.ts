@@ -11,6 +11,7 @@ import {
   FetchUnBookableRoomsSchema,
   GetUnifiedFolioParamsSchema,
   HandleExposedPropertyTaxCategoriesParamsSchema,
+  SetAcExtraParamsSchema,
   SetPropertyCalendarExtraParamsSchema,
   SetPropertyGapConfigParamsSchema,
   SetRoomCalendarExtraParamsSchema,
@@ -33,6 +34,7 @@ import {
   type HandleExposedPropertyTaxCategoriesParams,
   type MonthlyStatsParams,
   type MonthlyStatsResults,
+  type SetAcExtraParams,
   type SetPropertyCalendarExtraParams,
   type SetPropertyGapConfigParams,
   type SetRoomCalendarExtraParams,
@@ -144,6 +146,15 @@ export class PropertyService {
   public async exposedRectifier(params: ExposedRectifierParams) {
     const payload = ExposedRectifierParamsSchema.parse(params);
     const { data } = await axios.post('/Exposed_Rectifier', payload);
+    if (data.ExceptionMsg !== '') {
+      throw new Error(data.ExceptionMsg);
+    }
+    return data.My_Result;
+  }
+  /** Stores one of the property's extras; `getExposedProperty` returns them all in `extra_info`. */
+  public async setAcExtra(params: SetAcExtraParams) {
+    const payload = SetAcExtraParamsSchema.parse(params);
+    const { data } = await axios.post('/Set_Ac_extra', payload);
     if (data.ExceptionMsg !== '') {
       throw new Error(data.ExceptionMsg);
     }

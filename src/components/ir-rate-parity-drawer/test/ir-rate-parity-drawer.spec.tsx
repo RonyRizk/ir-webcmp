@@ -164,7 +164,7 @@ describe('ir-rate-parity-drawer', () => {
     expect(section.querySelector('h3').textContent.trim()).toBe('How to fix');
 
     const link = section.querySelector('[data-testid="rate-parity-fix-link"]');
-    expect(link.textContent.trim()).toBe('Go to Discounts');
+    expect(link.textContent.trim()).toBe('Apply your own Discounts');
     expect(link.getAttribute('href')).toBe('https://x.igloorooms.com/manage/acpromodiscounts.aspx');
     expect(link.getAttribute('target')).toBe('_blank');
   });

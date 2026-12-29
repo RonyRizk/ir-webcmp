@@ -1,3 +1,12 @@
+export interface SlotManagerOptions {
+  /**
+   * Watch only the host's direct children, and call `onStateChange` only when a slot gains or loses its content.
+   * Without it, every DOM change anywhere inside the host triggers `onStateChange`.
+   * Leave it off when the render also depends on something other than `hasSlot()`, such as the slotted text.
+   */
+  shallow?: boolean;
+}
+
 /**
  * SlotManager - A reusable service for managing slot state in Stencil components
  *
@@ -10,10 +19,15 @@
  */
 export class SlotManager {
   private slotState = new Map<string, boolean>();
-  private slotObserver: MutationObserver | null = null;
+  private slotObservers: MutationObserver[] = [];
   private isInitialized = false;
 
-  constructor(private readonly hostElement: HTMLElement, private readonly slotNames: readonly string[], private readonly onStateChange?: () => void) {}
+  constructor(
+    private readonly hostElement: HTMLElement,
+    private readonly slotNames: readonly string[],
+    private readonly onStateChange?: () => void,
+    private readonly options: SlotManagerOptions = {},
+  ) {}
 
   /**
    * Initialize the slot state. Call this in componentWillLoad()
@@ -36,13 +50,19 @@ export class SlotManager {
     this.hostElement.addEventListener('slotchange', this.handleSlotChange);
 
     // Use MutationObserver as a fallback for browsers that don't fire slotchange reliably
-    this.slotObserver = new MutationObserver(this.handleSlotChange);
-    this.slotObserver.observe(this.hostElement, {
-      childList: true,
-      subtree: true,
-      attributes: true,
-      attributeFilter: ['slot'],
-    });
+    if (this.options.shallow) {
+      // Two observers, because one cannot watch children shallowly and their attributes at the same time.
+      this.observe({ childList: true });
+      this.observe({ subtree: true, attributeFilter: ['slot'] });
+    } else {
+      this.observe({ childList: true, subtree: true, attributeFilter: ['slot'] });
+    }
+  }
+
+  private observe(init: MutationObserverInit): void {
+    const observer = new MutationObserver(this.handleSlotChange);
+    observer.observe(this.hostElement, init);
+    this.slotObservers.push(observer);
   }
 
   /**
@@ -50,8 +70,8 @@ export class SlotManager {
    */
   destroy(): void {
     this.hostElement.removeEventListener('slotchange', this.handleSlotChange);
-    this.slotObserver?.disconnect();
-    this.slotObserver = null;
+    this.slotObservers.forEach(observer => observer.disconnect());
+    this.slotObservers = [];
     this.slotState.clear();
     this.isInitialized = false;
   }
@@ -87,7 +107,11 @@ export class SlotManager {
   }
 
   private handleSlotChange = (): void => {
+    const previous = this.slotState;
     this.updateSlotState();
+    if (this.options.shallow && this.slotNames.every(name => previous.get(name) === this.slotState.get(name))) {
+      return;
+    }
     this.onStateChange?.();
   };
 
@@ -110,8 +134,8 @@ export class SlotManager {
  * Convenience function to create a SlotManager with automatic lifecycle management
  * Returns helper methods that can be called directly in lifecycle hooks
  */
-export function createSlotManager(hostElement: HTMLElement, slotNames: readonly string[], onStateChange?: () => void) {
-  const manager = new SlotManager(hostElement, slotNames, onStateChange);
+export function createSlotManager(hostElement: HTMLElement, slotNames: readonly string[], onStateChange?: () => void, options?: SlotManagerOptions) {
+  const manager = new SlotManager(hostElement, slotNames, onStateChange, options);
 
   return {
     manager,

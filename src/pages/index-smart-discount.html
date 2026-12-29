@@ -1,0 +1,52 @@
+<!doctype html>
+<html dir="ltr" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0" />
+  <title>Smart discount</title>
+  <script type="module" src="/build/ir-webcmp.esm.js"></script>
+  <script nomodule src="/build/ir-webcmp.js"></script>
+  <script src="/scripts/index.js"></script>
+</head>
+
+<body>
+  <style>
+    .smart-discount {
+      max-width: 1200px;
+    }
+
+    .smart-discount::part(card) {
+      background-color: var(--wa-color-surface-default);
+    }
+
+    .smart-discount::part(card-header) {
+      border: 0;
+    }
+
+    .smart-discount::part(card-title) {
+      font-family: var(--wa-font-family-heading);
+      font-weight: var(--wa-font-weight-heading);
+      line-height: var(--wa-line-height-condensed);
+      text-wrap: balance;
+      font-size: var(--wa-font-size-l);
+    }
+  </style>
+  <ir-common></ir-common>
+  <ir-toast></ir-toast>
+  <ir-interceptor></ir-interceptor>
+  <form style="margin:20px">
+    <ir-smart-discount class="smart-discount" label="Direct rate optimizer" baseurl="https://gateway.igloorooms.com/IR"
+      language="en" appearance="plain"></ir-smart-discount>
+  </form>
+
+  <script>
+    (async () => {
+      const smartDiscount = document.querySelector('ir-smart-discount');
+      smartDiscount.propertyid = getId();
+      smartDiscount.ticket = await getToken();
+    })();
+  </script>
+</body>
+
+</html>

@@ -1,6 +1,6 @@
 import { SetupEntrySchema } from '@/models/IBooking';
 import type { SetupEntries } from '@/models/IBooking';
-import * as z from 'zod';
+import { z } from 'zod';
 import { LanguageSchema } from '../commonSchemas';
 
 // ---------------------------------------------------------------------------

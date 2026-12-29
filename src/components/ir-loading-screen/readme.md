@@ -23,6 +23,7 @@
  - [ir-channel](../ir-channel)
  - [ir-city-ledger](../ir-city-ledger)
  - [ir-clone-rates](../ir-clone-rates)
+ - [ir-countries](../ir-countries)
  - [ir-daily-revenue](../ir-daily-revenue)
  - [ir-departures](../ir-departures)
  - [ir-dp-report](../ir-dp-report)
@@ -57,6 +58,7 @@ graph TD;
   ir-channel --> ir-loading-screen
   ir-city-ledger --> ir-loading-screen
   ir-clone-rates --> ir-loading-screen
+  ir-countries --> ir-loading-screen
   ir-daily-revenue --> ir-loading-screen
   ir-departures --> ir-loading-screen
   ir-dp-report --> ir-loading-screen

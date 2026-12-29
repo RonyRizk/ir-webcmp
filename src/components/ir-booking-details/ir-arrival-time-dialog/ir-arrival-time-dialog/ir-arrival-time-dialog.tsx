@@ -174,8 +174,7 @@ export class IrArrivalTimeDialog {
         open={this.open}
         label={t('Lcz_ExpectedArrivalTime', { fallback: 'Expected Arrival Time' })}
         ref={el => (this.dialogRef = el)}
-        onIrDialogHide={e => {
-          e.preventDefault();
+        onIrDialogHide={() => {
           const saved = this.closedBySave;
           this.arrivalTimeClose.emit({ saved });
         }}

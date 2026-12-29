@@ -358,7 +358,6 @@ graph TD;
   ir-booking-editor-form --> ir-service-assignee-select
   ir-booking-editor-day-use --> ir-unit-tag
   ir-booking-editor-day-use --> ir-validator
-  ir-booking-editor-day-use --> ir-input
   igl-application-info --> ir-validator
   igl-application-info --> ir-input
   ir-booking-editor-guest-form --> ir-input

@@ -3,7 +3,6 @@ import booking_store, { setBookingDraft } from '@/stores/booking.store';
 import calendar_data from '@/stores/calendar-data';
 import { formatAmount } from '@/utils/utils';
 import { DAY_USE_STATUS_ICON, formatDayUseStatusText, getDayUseUnitAvailability } from '@/utils/booking';
-import { createTimeToMask } from '@/components/ui/ir-input/masks';
 import { DayUseHoursSchema } from '../types';
 import moment from 'moment';
 import { formatDate } from '@/utils/date';
@@ -26,6 +25,11 @@ export class IrBookingEditorDayUse {
 
   private getDayUseHour(value: string): number {
     return this.isValidDayUseTime(value) ? Number(value.slice(0, 2)) : 0;
+  }
+
+  /** "to" can't start in an earlier hour than "from". The browser refuses to submit the form when it does. */
+  private getDayUseToMin(from: string): string {
+    return this.isValidDayUseTime(from) ? `${from.slice(0, 2)}:00` : '';
   }
 
   private handleDayUseFromChange(from: string, dayUseHours: { from: string; to: string }) {
@@ -73,23 +77,26 @@ export class IrBookingEditorDayUse {
         <section class="booking-editor__day-use-hours">
           <div class="booking-editor__day-use-hours-row">
             <ir-validator value={dayUseHours.from} schema={DayUseHoursSchema.shape.from}>
-              <ir-input
+              <wa-time-input
+                size="s"
+                hour-format="24"
+                dir="ltr"
                 label={t('Lcz_TimePeriod', { fallback: 'Time period' })}
-                mask="time"
-                placeholder="11:30"
                 value={dayUseHours.from}
-                onText-change={e => this.handleDayUseFromChange(e.detail, dayUseHours)}
-              ></ir-input>
+                oninput={e => this.handleDayUseFromChange((e.target as HTMLInputElement).value, dayUseHours)}
+              ></wa-time-input>
             </ir-validator>
             <wa-icon class="booking-editor__day-use-hours-connector ir-flip-rtl" name="arrow-right"></wa-icon>
             <ir-validator value={dayUseHours.to} schema={DayUseHoursSchema.shape.to}>
-              <ir-input
+              <wa-time-input
+                size="s"
+                hour-format="24"
+                dir="ltr"
                 disabled={!this.isValidDayUseTime(dayUseHours.from)}
-                mask={createTimeToMask(this.getDayUseHour(dayUseHours.from))}
-                placeholder="16:00"
+                min={this.getDayUseToMin(dayUseHours.from)}
                 value={dayUseHours.to}
-                onText-change={e => setBookingDraft({ dayUseHours: { ...dayUseHours, to: e.detail } })}
-              ></ir-input>
+                oninput={e => setBookingDraft({ dayUseHours: { ...dayUseHours, to: (e.target as HTMLInputElement).value } })}
+              ></wa-time-input>
             </ir-validator>
             {this.getDayUseDuration(dayUseHours) && (
               <span class="booking-editor__day-use-duration booking-editor__day-use-hours-connector">

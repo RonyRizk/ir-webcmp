@@ -2,6 +2,11 @@ import { FactoryArg, Masked, MaskedRange } from 'imask';
 import moment from 'moment';
 import { normalizeNumericInput } from '@/utils/number';
 
+const hyphenate = (text: string) => text.toLowerCase().replace(/[\s-]+/g, '-');
+
+/** Text as `masks.permalink` leaves it: "Beirut City" becomes "beirut-city". For text saved before the mask has tidied it. */
+export const toPermalink = (text: string) => hyphenate(text).replace(/^-|-$/g, '');
+
 export const masks = {
   price: {
     mask: Number,
@@ -40,6 +45,21 @@ export const masks = {
       // Allow partial input while typing
       // but restrict characters to valid email charset
       return /^[a-zA-Z0-9._%+-]*(@?[a-zA-Z0-9.-]*)?$/.test(value);
+    },
+  },
+  /** Part of a web address: lowercase, with a single hyphen between words. */
+  permalink: {
+    mask: /^\S*$/,
+    prepare(chars: string, masked: Masked, flags?: { tail?: boolean }) {
+      // What follows the caret is left for `commit`: merging its hyphen with one just typed would leave the caret before it.
+      if (flags?.tail) return chars;
+      const text = hyphenate(chars);
+      // `masked.value` is what comes before the insertion: no hyphen at the start, nor next to another.
+      return masked.value === '' || masked.value.endsWith('-') ? text.replace(/^-/, '') : text;
+    },
+    // Hyphens left at the ends or doubled stay while typing, since another word may be on its way.
+    commit(value: string, masked: Masked) {
+      masked._value = toPermalink(value);
     },
   },
   url: {
@@ -104,39 +124,6 @@ export const masks = {
     },
   },
 } as const;
-
-function buildTimeToMask(minHour: number) {
-  return {
-    ...masks.time,
-    blocks: {
-      ...masks.time.blocks,
-      HH: {
-        ...masks.time.blocks.HH,
-        from: minHour,
-      },
-    },
-  };
-}
-
-/**
- * "to" time mask for a from/to time pair — same shape as `masks.time`, but the hour block's
- * lower bound is raised to `minHour` so the field can't accept an hour earlier than the paired
- * "from" time. Cached per hour (0-23) so the same `minHour` always yields the same object
- * reference — `ir-input` rebuilds its IMask instance whenever the `mask` prop reference changes,
- * so a fresh object on every render would tear down/recreate the mask on every keystroke.
- */
-const timeToMaskCache = new Map<number, ReturnType<typeof buildTimeToMask>>();
-
-export function createTimeToMask(minHour: number) {
-  const clampedMinHour = Math.min(Math.max(Math.trunc(minHour) || 0, 0), 23);
-  const cached = timeToMaskCache.get(clampedMinHour);
-  if (cached) {
-    return cached;
-  }
-  const mask = buildTimeToMask(clampedMinHour);
-  timeToMaskCache.set(clampedMinHour, mask);
-  return mask;
-}
 
 /**
  * Wraps mask options so anything typed or pasted in Arabic-Indic / Persian digits is converted to

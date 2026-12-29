@@ -367,6 +367,29 @@ describe('ir-rate-parity-banner', () => {
     });
   });
 
+  describe('styling from outside', () => {
+    it('ends the sentence with the arrow, and names the arrow and the X as parts', async () => {
+      const page = await mount();
+
+      expect(banner(page).querySelector('[part="title"] [data-testid="rate-parity-banner-open"] wa-icon').getAttribute('part')).toBe('arrow');
+      expect($(page, '[data-testid="rate-parity-banner-dismiss"] wa-icon').getAttribute('part')).toBe('dismiss-icon');
+    });
+
+    it('is small unless given a size, which its buttons follow', async () => {
+      const page = await mount();
+      const sizes = () =>
+        [banner(page), $(page, '[data-testid="rate-parity-banner-open"]'), $(page, '[data-testid="rate-parity-banner-dismiss"]')].map(
+          el => prop(el, 'size') ?? el.getAttribute('size'),
+        );
+      expect(sizes()).toEqual(['s', 's', 's']);
+
+      page.body.querySelector('ir-rate-parity-banner').size = 'l';
+      await flush(page);
+
+      expect(sizes()).toEqual(['l', 'l', 'l']);
+    });
+  });
+
   describe('details', () => {
     it('opens them from a click anywhere on the alert', async () => {
       const page = await mount();

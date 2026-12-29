@@ -6,7 +6,8 @@
 ## Overview
 
 Google Hotels rate parity details for one property: the official website rate against the
-lowest reseller rate. Data-only (no fetching) so it can be reused outside the alert page.
+lowest reseller rate, and the smart discount that closes the gap. The rates come in as `item`; only the smart discount
+loads and saves by itself, with the ticket its host already set.
 
 ## Properties
 
@@ -34,13 +35,16 @@ lowest reseller rate. Data-only (no fetching) so it can be reused outside the al
 ### Depends on
 
 - [ir-custom-button](../ui/ir-custom-button)
+- [ir-smart-discount](../ir-smart-discount)
 - [ir-drawer](../ir-drawer)
 
 ### Graph
 ```mermaid
 graph TD;
   ir-rate-parity-drawer --> ir-custom-button
+  ir-rate-parity-drawer --> ir-smart-discount
   ir-rate-parity-drawer --> ir-drawer
+  ir-smart-discount --> ir-custom-button
   ir-rate-parity-alert --> ir-rate-parity-drawer
   ir-rate-parity-banner --> ir-rate-parity-drawer
   style ir-rate-parity-drawer fill:#f9f,stroke:#333,stroke-width:4px

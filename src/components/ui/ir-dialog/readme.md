@@ -11,18 +11,18 @@
 | --------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ----------- |
 | `label`         | `label`          | The dialog's label as displayed in the header. You should always include a relevant label, as it is required for proper accessibility. If you need to display HTML, use the label slot instead. | `string`  | `undefined` |
 | `lightDismiss`  | `light-dismiss`  | When enabled, the dialog will be closed when the user clicks outside of it.                                                                                                                     | `boolean` | `true`      |
-| `open`          | `open`           | Indicates whether or not the dialog is open. Toggle this attribute to show and hide the dialog.                                                                                                 | `boolean` | `undefined` |
+| `open`          | `open`           | Indicates whether or not the dialog is open. Toggle this attribute to show and hide the dialog. It goes back to `false` by itself when the user dismisses the dialog.                           | `boolean` | `undefined` |
 | `withoutHeader` | `without-header` | Disables the header. This will also remove the default close button.                                                                                                                            | `boolean` | `undefined` |
 
 
 ## Events
 
-| Event               | Description                                                                                                                                                                                                                                                                                                                                                                                                                        | Type                                |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| `irDialogAfterHide` | Emitted after the dialog closes and all animations are complete.                                                                                                                                                                                                                                                                                                                                                                   | `CustomEvent<void>`                 |
-| `irDialogAfterShow` | Emitted after the dialog opens and all animations are complete.                                                                                                                                                                                                                                                                                                                                                                    | `CustomEvent<void>`                 |
-| `irDialogHide`      | Emitted when the dialog is requested to close. Calling event.preventDefault() will prevent the dialog from closing. You can inspect event.detail.source to see which element caused the dialog to close. If the source is the dialog element itself, the user has pressed Escape or the dialog has been closed programmatically. Avoid using this unless closing the dialog will result in destructive behavior such as data loss. | `CustomEvent<{ source: Element; }>` |
-| `irDialogShow`      | Emitted when the dialog opens.                                                                                                                                                                                                                                                                                                                                                                                                     | `CustomEvent<void>`                 |
+| Event               | Description                                                                                                                                                                                                                                                                                                                                                                                                                                  | Type                                |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| `irDialogAfterHide` | Emitted after the dialog closes and all animations are complete.                                                                                                                                                                                                                                                                                                                                                                             | `CustomEvent<void>`                 |
+| `irDialogAfterShow` | Emitted after the dialog opens and all animations are complete.                                                                                                                                                                                                                                                                                                                                                                              | `CustomEvent<void>`                 |
+| `irDialogHide`      | Emitted once each time the dialog is requested to close. Calling event.preventDefault() will prevent the dialog from closing. You can inspect event.detail.source to see which element caused the dialog to close. If the source is the dialog element itself, the user has pressed Escape or the dialog has been closed programmatically. Avoid using this unless closing the dialog will result in destructive behavior such as data loss. | `CustomEvent<{ source: Element; }>` |
+| `irDialogShow`      | Emitted when the dialog opens.                                                                                                                                                                                                                                                                                                                                                                                                               | `CustomEvent<void>`                 |
 
 
 ## Methods
@@ -80,11 +80,14 @@ Type: `Promise<void>`
  - [ir-hk-staff-tasks](../../ir-housekeeping/ir-hk-staff-tasks)
  - [ir-hk-tasks](../../ir-housekeeping/ir-hk-tasks)
  - [ir-hold-transaction-dialog](../../ir-city-ledger/ir-city-ledger-folio/ir-city-ledger-folio-table/ir-hold-transaction-dialog)
+ - [ir-marketplace-link-dialog](../../ir-countries/ir-country-editor-drawer/ir-marketplace-link-dialog)
  - [ir-otp-modal](../../ir-otp-modal)
  - [ir-payment-details](../../ir-booking-details/ir-payment-details)
+ - [ir-poi-editor-dialog](../../ir-countries/ir-country-editor-drawer/ir-city-editor-drawer/ir-poi-editor-dialog)
  - [ir-preview-screen-dialog](../../ir-preview-screen-dialog)
  - [ir-property-switcher](../../pms-header/ir-property-switcher)
  - [ir-rate-parity-banner](../../ir-rate-parity-banner)
+ - [ir-removal-dialog](../../ir-countries/ir-removal-dialog)
  - [ir-room](../../ir-booking-details/ir-room)
  - [ir-tasks-table](../../ir-housekeeping/ir-hk-tasks/ir-tasks-table)
  - [ir-test-cmp](../../ir-test-cmp)
@@ -129,11 +132,14 @@ graph TD;
   ir-hk-staff-tasks --> ir-dialog
   ir-hk-tasks --> ir-dialog
   ir-hold-transaction-dialog --> ir-dialog
+  ir-marketplace-link-dialog --> ir-dialog
   ir-otp-modal --> ir-dialog
   ir-payment-details --> ir-dialog
+  ir-poi-editor-dialog --> ir-dialog
   ir-preview-screen-dialog --> ir-dialog
   ir-property-switcher --> ir-dialog
   ir-rate-parity-banner --> ir-dialog
+  ir-removal-dialog --> ir-dialog
   ir-room --> ir-dialog
   ir-tasks-table --> ir-dialog
   ir-test-cmp --> ir-dialog

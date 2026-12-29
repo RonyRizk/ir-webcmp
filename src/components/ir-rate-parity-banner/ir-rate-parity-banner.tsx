@@ -1,3 +1,4 @@
+import type WaCallout from '@awesome.me/webawesome/dist/components/callout/callout';
 import { Component, Element, Event, EventEmitter, Host, Prop, State, Watch, h } from '@stencil/core';
 import moment from 'moment';
 import { nextRateParityRun } from '@/components/ir-rate-parity-alert/utils';
@@ -12,6 +13,8 @@ import { connectStandIn, disconnectStandIn, markStandIn, needsStandIn } from '@/
 import { formatPercent } from '@/utils/number';
 import { dismissRateParityAlertUntilNextRun, isRateParityAlertDismissed } from './rate-parity-dismissal';
 import { readStoredRateParity, storeRateParity, type StoredRateParity } from './rate-parity-storage';
+
+export type NativeCallout = WaCallout;
 
 /** Requests on their way, so banners that need the same rates at the same time share one. */
 const pendingRates = new Map<string, Promise<StoredRateParity>>();
@@ -31,8 +34,10 @@ const pendingRates = new Map<string, Promise<StoredRateParity>>();
  * @part banner - The alert's box. Set `border-radius: 0` on it for square corners. Not `base`, which its buttons already export.
  * @part icon - The wrapper around the warning icon.
  * @part message - The wrapper around the title and the buttons.
- * @part title - The alert's sentence.
- * @part actions - The wrapper around the arrow and the X.
+ * @part title - The alert's sentence, with the arrow at its end.
+ * @part arrow - The arrow icon that ends the sentence. Set `font-size` on it to resize it; it follows the sentence's size otherwise.
+ * @part actions - The wrapper around the X.
+ * @part dismiss-icon - The X icon. Set `font-size` on it to resize it.
  */
 @Component({
   tag: 'ir-rate-parity-banner',
@@ -52,6 +57,8 @@ export class IrRateParityBanner {
   @Prop() baseurl: string;
   /** How many days the property's rates stay in session storage once stored. The next Thursday run ends them sooner. */
   @Prop() cacheDays: number = 5;
+  /** The alert's size: its text, padding, icons and buttons. */
+  @Prop() size: NativeCallout['size'] = 's';
 
   /** The property's row in the latest rate parity run, when an OTA undercuts its direct rate; null otherwise. */
   @State() item: RateParityAlertItem | null = null;
@@ -220,7 +227,7 @@ export class IrRateParityBanner {
         class="dashboard-alert rate-parity-banner"
         variant="danger"
         appearance="filled-outlined"
-        size="s"
+        size={this.size}
         data-testid="rate-parity-banner"
         onClick={this.handleBannerClick}
       >
@@ -229,30 +236,32 @@ export class IrRateParityBanner {
           <div class="dashboard-alert__content">
             <span part="title" class="dashboard-alert__title">
               {this.emphasize(t('Lcz_YourDirectRateIsHigherThan', { fallback: 'Your direct rate is %1 higher than %2!', params: [gap, this.item.lowest_ota_name] }), gap)}
+              {/* Keeps the arrow on the last word's line when the sentence wraps. */}
+              {'\u00a0'}
+              <ir-custom-button
+                class="dashboard-alert__open rate-parity-banner__open"
+                iconBtn
+                variant="danger"
+                appearance="plain"
+                size={this.size}
+                data-testid="rate-parity-banner-open"
+                onClickHandler={() => (this.isDrawerOpen = true)}
+              >
+                <wa-icon part="arrow" class="dashboard-alert__arrow ir-flip-rtl" name="arrow-right" label={t('Lcz_ViewDetails', { fallback: 'View details' })}></wa-icon>
+              </ir-custom-button>
             </span>
           </div>
           <div part="actions" class="dashboard-alert__actions">
-            <ir-custom-button
-              class="dashboard-alert__open"
-              iconBtn
-              variant="danger"
-              appearance="plain"
-              size="s"
-              data-testid="rate-parity-banner-open"
-              onClickHandler={() => (this.isDrawerOpen = true)}
-            >
-              <wa-icon class="dashboard-alert__arrow ir-flip-rtl" name="arrow-right" label={t('Lcz_ViewDetails', { fallback: 'View details' })}></wa-icon>
-            </ir-custom-button>
             <ir-custom-button
               class="dashboard-alert__dismiss"
               iconBtn
               variant="neutral"
               appearance="plain"
-              size="s"
+              size={this.size}
               data-testid="rate-parity-banner-dismiss"
               onClickHandler={() => (this.isDismissOpen = true)}
             >
-              <wa-icon name="xmark" label={t('Lcz_HideAlert', { fallback: 'Hide alert' })}></wa-icon>
+              <wa-icon part="dismiss-icon" name="xmark" label={t('Lcz_HideAlert', { fallback: 'Hide alert' })}></wa-icon>
             </ir-custom-button>
           </div>
         </div>

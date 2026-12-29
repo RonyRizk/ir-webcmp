@@ -134,7 +134,7 @@ export class IrNotifications {
         <div style={{ position: 'relative' }}>
           <wa-tooltip for="notifications-button">{t('Lcz_Notifications', { fallback: 'Notifications' })}</wa-tooltip>
           {this.notifications?.length > 0 && (
-            <wa-badge pill class="header-notification-badge">
+            <wa-badge variant="danger" pill class="header-notification-badge">
               {formatCount(this.notifications.length)}
             </wa-badge>
           )}

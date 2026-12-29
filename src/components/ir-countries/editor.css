@@ -1,0 +1,87 @@
+@import url('../../common/select-popup.css');
+
+/*
+ * Layout shared by the country and city drawers: details above lists, told apart by space alone.
+ * `editor--split` puts them side by side on a wide screen.
+ * Scoped components only reach their own markup, so each one that uses these classes imports this file.
+ */
+
+.editor {
+  display: grid;
+  gap: var(--wa-space-2xl);
+}
+
+.editor__card {
+  --spacing: 0;
+}
+
+/* Same inset as the table's cells, so the heading lines up with the first column. */
+.editor__card::part(header) {
+  padding: var(--wa-space-m);
+}
+
+.editor__lists {
+  min-inline-size: 0; /* A wide table scrolls inside its column instead of stretching the grid. */
+}
+
+/* Side by side once the lists keep a usable width next to the fields. */
+@media (min-width: 1280px) {
+  .editor--split {
+    grid-template-columns: clamp(24rem, 29vw, 30rem) minmax(0, 1fr);
+    gap: var(--wa-space-3xl);
+  }
+
+  /* Stays in view while a long list scrolls. The inset lines its heading up with the one beside it. */
+  .editor--split .editor__details {
+    position: sticky;
+    inset-block-start: 0;
+    align-self: start;
+    padding-block-start: var(--wa-space-m);
+  }
+}
+
+.editor__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--wa-space-xs);
+  margin: 0;
+  color: var(--wa-color-text-normal);
+  font-family: inherit;
+  font-size: var(--wa-font-size-m);
+  font-weight: var(--wa-font-weight-heading);
+  line-height: var(--wa-line-height-condensed);
+}
+
+.editor__count {
+  font-size: var(--wa-font-size-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.editor__form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--wa-space-m);
+}
+
+.editor__form > .editor__heading {
+  grid-column: 1 / -1;
+}
+
+.editor__field--wide {
+  grid-column: span 2;
+}
+
+/* Still above the lists, but wide enough to lay the fields out in rows of four. */
+@media (min-width: 1000px) and (max-width: 1279.98px) {
+  .editor__form {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* The shared footer stretches its buttons, which is too wide on drawers this size. */
+.editor__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--wa-space-s);
+  inline-size: 100%;
+}

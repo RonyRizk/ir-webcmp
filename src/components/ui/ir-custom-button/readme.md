@@ -88,6 +88,7 @@
  - [ir-booking-rooms](../../ir-booking-details/ir-booking-rooms)
  - [ir-booking-source-editor-dialog](../../ir-booking-details/ir-booking-source-editor-dialog)
  - [ir-checkout-dialog](../../ir-checkout-dialog)
+ - [ir-city-editor-drawer](../../ir-countries/ir-country-editor-drawer/ir-city-editor-drawer)
  - [ir-city-ledger-fiscal-documents-filters](../../ir-city-ledger/ir-city-ledger-fiscal-documents/ir-city-ledger-fiscal-documents-filters)
  - [ir-city-ledger-fiscal-documents-table](../../ir-city-ledger/ir-city-ledger-fiscal-documents/ir-city-ledger-fiscal-documents-table)
  - [ir-city-ledger-folio](../../ir-city-ledger/ir-city-ledger-folio)
@@ -97,11 +98,18 @@
  - [ir-city-ledger-statements-filter](../../ir-city-ledger/ir-city-ledger-statements/ir-city-ledger-statements-filter)
  - [ir-city-ledger-toolbar](../../ir-city-ledger/ir-city-ledger-toolbar)
  - [ir-city-ledger-transaction-drawer](../../ir-city-ledger/ir-city-ledger-folio/ir-city-ledger-transaction-drawer)
+ - [ir-city-pois-table](../../ir-countries/ir-country-editor-drawer/ir-city-editor-drawer/ir-city-pois-table)
  - [ir-cl-fiscal-document-preview](../../ir-city-ledger/ir-city-ledger-fiscal-documents/ir-cl-fiscal-document-preview)
  - [ir-cl-invoice-dialog](../../ir-city-ledger/ir-cl-invoice-dialog)
  - [ir-clone-rates](../../ir-clone-rates)
  - [ir-clone-rates-drawer](../../ir-clone-rates/ir-clone-rates-drawer)
  - [ir-clone-rates-review](../../ir-clone-rates/ir-clone-rates-review)
+ - [ir-coordinate-fields](../../ir-countries/ir-coordinate-fields)
+ - [ir-countries](../../ir-countries)
+ - [ir-countries-table](../../ir-countries/ir-countries-table)
+ - [ir-country-cities-table](../../ir-countries/ir-country-editor-drawer/ir-country-cities-table)
+ - [ir-country-editor-drawer](../../ir-countries/ir-country-editor-drawer)
+ - [ir-country-marketplaces-table](../../ir-countries/ir-country-editor-drawer/ir-country-marketplaces-table)
  - [ir-daily-revenue](../../ir-daily-revenue)
  - [ir-daily-revenue-filters](../../ir-daily-revenue/ir-daily-revenue-filters)
  - [ir-dashboard](../../ir-dashboard)
@@ -140,6 +148,7 @@
  - [ir-hold-transaction-dialog](../../ir-city-ledger/ir-city-ledger-folio/ir-city-ledger-folio-table/ir-hold-transaction-dialog)
  - [ir-invoice](../../ir-invoice)
  - [ir-listing-header](../../ir-booking-listing/ir-listing-header)
+ - [ir-marketplace-link-dialog](../../ir-countries/ir-country-editor-drawer/ir-marketplace-link-dialog)
  - [ir-meal-report](../../ir-meal-report)
  - [ir-meal-report-filters](../../ir-meal-report/ir-meal-report-filters)
  - [ir-monthly-bookings-report](../../ir-monthly-bookings-report)
@@ -154,6 +163,7 @@
  - [ir-pickup-view](../../ir-booking-details/ir-pickup-view)
  - [ir-pms-logs](../../ir-booking-details/ir-booking-header/ir-pms-logs)
  - [ir-pms-page](../../pms-header/ir-pms-page)
+ - [ir-poi-editor-dialog](../../ir-countries/ir-country-editor-drawer/ir-city-editor-drawer/ir-poi-editor-dialog)
  - [ir-preview-screen-dialog](../../ir-preview-screen-dialog)
  - [ir-queue-manager](../../ir-queue-manager)
  - [ir-rate-parity-alert-filters](../../ir-rate-parity-alert/ir-rate-parity-alert-filters)
@@ -162,6 +172,7 @@
  - [ir-rate-parity-drawer](../../ir-rate-parity-drawer)
  - [ir-reallocation-drawer](../../ir-reallocation-drawer)
  - [ir-rectifier-drawer](../../ir-rectifier-drawer)
+ - [ir-removal-dialog](../../ir-countries/ir-removal-dialog)
  - [ir-reservation-information](../../ir-booking-details/ir-reservation-information)
  - [ir-reset-password](../../ir-reset-password)
  - [ir-revenue-row-details](../../ir-daily-revenue/ir-revenue-table/ir-revenue-row/ir-revenue-row-details)
@@ -177,6 +188,7 @@
  - [ir-sales-filters](../../ir-sales-by-country/ir-sales-filters)
  - [ir-sales-table](../../ir-sales-by-country/ir-sales-table)
  - [ir-secure-tasks](../../ir-secure-tasks)
+ - [ir-smart-discount](../../ir-smart-discount)
  - [ir-tasks-card](../../ir-housekeeping/ir-hk-tasks/ir-tasks-table/ir-tasks-card)
  - [ir-tasks-filters](../../ir-housekeeping/ir-hk-tasks/ir-tasks-filters)
  - [ir-tasks-header](../../ir-housekeeping/ir-hk-tasks/ir-tasks-header)
@@ -249,6 +261,7 @@ graph TD;
   ir-booking-rooms --> ir-custom-button
   ir-booking-source-editor-dialog --> ir-custom-button
   ir-checkout-dialog --> ir-custom-button
+  ir-city-editor-drawer --> ir-custom-button
   ir-city-ledger-fiscal-documents-filters --> ir-custom-button
   ir-city-ledger-fiscal-documents-table --> ir-custom-button
   ir-city-ledger-folio --> ir-custom-button
@@ -258,11 +271,18 @@ graph TD;
   ir-city-ledger-statements-filter --> ir-custom-button
   ir-city-ledger-toolbar --> ir-custom-button
   ir-city-ledger-transaction-drawer --> ir-custom-button
+  ir-city-pois-table --> ir-custom-button
   ir-cl-fiscal-document-preview --> ir-custom-button
   ir-cl-invoice-dialog --> ir-custom-button
   ir-clone-rates --> ir-custom-button
   ir-clone-rates-drawer --> ir-custom-button
   ir-clone-rates-review --> ir-custom-button
+  ir-coordinate-fields --> ir-custom-button
+  ir-countries --> ir-custom-button
+  ir-countries-table --> ir-custom-button
+  ir-country-cities-table --> ir-custom-button
+  ir-country-editor-drawer --> ir-custom-button
+  ir-country-marketplaces-table --> ir-custom-button
   ir-daily-revenue --> ir-custom-button
   ir-daily-revenue-filters --> ir-custom-button
   ir-dashboard --> ir-custom-button
@@ -301,6 +321,7 @@ graph TD;
   ir-hold-transaction-dialog --> ir-custom-button
   ir-invoice --> ir-custom-button
   ir-listing-header --> ir-custom-button
+  ir-marketplace-link-dialog --> ir-custom-button
   ir-meal-report --> ir-custom-button
   ir-meal-report-filters --> ir-custom-button
   ir-monthly-bookings-report --> ir-custom-button
@@ -315,6 +336,7 @@ graph TD;
   ir-pickup-view --> ir-custom-button
   ir-pms-logs --> ir-custom-button
   ir-pms-page --> ir-custom-button
+  ir-poi-editor-dialog --> ir-custom-button
   ir-preview-screen-dialog --> ir-custom-button
   ir-queue-manager --> ir-custom-button
   ir-rate-parity-alert-filters --> ir-custom-button
@@ -323,6 +345,7 @@ graph TD;
   ir-rate-parity-drawer --> ir-custom-button
   ir-reallocation-drawer --> ir-custom-button
   ir-rectifier-drawer --> ir-custom-button
+  ir-removal-dialog --> ir-custom-button
   ir-reservation-information --> ir-custom-button
   ir-reset-password --> ir-custom-button
   ir-revenue-row-details --> ir-custom-button
@@ -338,6 +361,7 @@ graph TD;
   ir-sales-filters --> ir-custom-button
   ir-sales-table --> ir-custom-button
   ir-secure-tasks --> ir-custom-button
+  ir-smart-discount --> ir-custom-button
   ir-tasks-card --> ir-custom-button
   ir-tasks-filters --> ir-custom-button
   ir-tasks-header --> ir-custom-button

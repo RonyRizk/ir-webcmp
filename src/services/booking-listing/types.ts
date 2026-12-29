@@ -1,6 +1,6 @@
 import { BookingNumberSchema, DateSchema, LanguageSchema, PropertyIdSchema } from '@/services/commonSchemas';
 import { isPrivilegedUser } from '@/utils/utils';
-import * as z from 'zod';
+import { z } from 'zod';
 
 // ---------------------------------------------------------------------------
 // Exposed bookings criteria (Get_Exposed_Bookings_Criteria)

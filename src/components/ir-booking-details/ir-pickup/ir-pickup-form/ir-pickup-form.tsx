@@ -275,21 +275,15 @@ export class IrPickupForm {
                 label={t('Lcz_ArrivalDate')}
               ></ir-date-select>
             </ir-validator>
-            <ir-validator
-              schema={this.pickupSchema.shape.arrival_time}
-              autovalidate={this.autoValidate}
-              value={this.pickupData.arrival_time}
-              valueEvent="text-change input input-change"
-              blurEvent="input-blur blur"
-            >
-              <ir-input
+            <ir-validator schema={this.pickupSchema.shape.arrival_time} autovalidate={this.autoValidate} value={this.pickupData.arrival_time} valueEvent="input" blurEvent="blur">
+              <wa-time-input
+                size="s"
+                hour-format="24"
+                dir="ltr"
                 value={this.pickupData.arrival_time}
-                onText-change={e => {
-                  this.updatePickupData('arrival_time', e.detail);
-                }}
-                mask={'time'}
+                oninput={e => this.updatePickupData('arrival_time', (e.target as HTMLInputElement).value)}
                 label={t('Lcz_Time')}
-              ></ir-input>
+              ></wa-time-input>
             </ir-validator>
             <ir-validator
               schema={this.pickupSchema.shape.flight_details}

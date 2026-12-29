@@ -32,6 +32,7 @@
  - [ir-booking-listing](../../ir-booking-listing)
  - [ir-city-ledger](../../ir-city-ledger)
  - [ir-clone-rates](../../ir-clone-rates)
+ - [ir-countries](../../ir-countries)
  - [ir-daily-revenue](../../ir-daily-revenue)
  - [ir-dashboard](../../ir-dashboard)
  - [ir-dp-report](../../ir-dp-report)
@@ -71,6 +72,7 @@ graph TD;
   ir-booking-listing --> ir-page
   ir-city-ledger --> ir-page
   ir-clone-rates --> ir-page
+  ir-countries --> ir-page
   ir-daily-revenue --> ir-page
   ir-dashboard --> ir-page
   ir-dp-report --> ir-page

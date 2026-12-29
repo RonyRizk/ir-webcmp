@@ -117,18 +117,22 @@ export class IrExtraServiceEditorForm {
 
             {dayUseConfig.block_night && (
               <div class="extra-service-form__day-use-times">
-                <ir-input
+                <wa-time-input
+                  size="s"
+                  hour-format="24"
+                  dir="ltr"
                   label={t('Lcz_DefaultStartTime', { fallback: 'Default Start Time' })}
-                  mask={'time'}
                   value={dayUseConfig.default_start_time}
-                  onText-change={(e: CustomEvent<string>) => this.updateField({ day_use_config: { ...dayUseConfig, default_start_time: e.detail } })}
-                ></ir-input>
-                <ir-input
+                  oninput={e => this.updateField({ day_use_config: { ...dayUseConfig, default_start_time: (e.target as HTMLInputElement).value } })}
+                ></wa-time-input>
+                <wa-time-input
+                  size="s"
+                  hour-format="24"
+                  dir="ltr"
                   label={t('Lcz_DefaultEndTime', { fallback: 'Default End Time' })}
-                  mask={'time'}
                   value={dayUseConfig.default_end_time}
-                  onText-change={(e: CustomEvent<string>) => this.updateField({ day_use_config: { ...dayUseConfig, default_end_time: e.detail } })}
-                ></ir-input>
+                  oninput={e => this.updateField({ day_use_config: { ...dayUseConfig, default_end_time: (e.target as HTMLInputElement).value } })}
+                ></wa-time-input>
               </div>
             )}
           </div>

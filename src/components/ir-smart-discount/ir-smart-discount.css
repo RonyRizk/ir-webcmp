@@ -1,0 +1,98 @@
+@import url('../../common/error.css');
+
+:host {
+  display: block;
+}
+
+.smart-discount__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wa-space-m);
+}
+
+/* On a phone the content fills the card. On a wider screen only the card and its header keep growing. */
+@media (min-width: 768px) {
+  .smart-discount__content {
+    max-inline-size: 40rem;
+  }
+}
+
+.smart-discount--hidden {
+  visibility: hidden;
+}
+
+.smart-discount__body {
+  position: relative;
+}
+
+.smart-discount__loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+}
+
+.smart-discount__header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--wa-space-m);
+}
+
+.smart-discount__heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wa-space-2xs);
+}
+
+.smart-discount__heading p {
+  margin: 0;
+  font-size: var(--wa-font-size-s);
+  color: var(--wa-color-text-quiet);
+}
+
+/* As .page-title in app.css, a size smaller */
+.smart-discount__title {
+  margin: 0;
+  padding: 0;
+  font-family: var(--wa-font-family-heading);
+  font-weight: var(--wa-font-weight-heading);
+  line-height: var(--wa-line-height-condensed);
+  text-wrap: balance;
+  font-size: var(--wa-font-size-l);
+}
+
+.smart-discount__title-text {
+  display: block;
+}
+
+/* At the end of the header, with or without a title before it. */
+.smart-discount__switch {
+  flex: none;
+  margin-inline-start: auto;
+}
+
+/* Label first, then the switch, which stays in place when the label turns from On to Off. */
+.smart-discount__switch::part(label) {
+  order: -1;
+  margin-inline: 0 var(--wa-space-xs);
+  min-inline-size: 3ch;
+}
+
+.smart-discount__state--on {
+  color: var(--wa-color-success-on-quiet);
+  font-weight: var(--wa-font-weight-semibold);
+}
+
+/* Only for screen readers: what is around the card already says what the switch and the dropdown are for. */
+.smart-discount__name,
+.smart-discount__percentage::part(form-control-label) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

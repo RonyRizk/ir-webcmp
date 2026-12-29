@@ -1,0 +1,4 @@
+/* Every switch is green while on. */
+wa-switch {
+  --wa-form-control-activated-color: var(--wa-color-success-fill-loud);
+}

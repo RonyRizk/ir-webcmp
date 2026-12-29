@@ -1,4 +1,4 @@
-import * as z from 'zod';
+import { z } from 'zod';
 
 export const ParamsGetMealReportSchema = z.object({
   property_id: z.number(),
@@ -44,11 +44,11 @@ export interface MealCountDaySummary {
 
 export interface GetMealReportResult {
   My_Result: {
-      Guest_List: MealGuestEntry[];
-      Meal_Count_Summary: MealCountDaySummary[];
+    Guest_List: MealGuestEntry[];
+    Meal_Count_Summary: MealCountDaySummary[];
   };
   My_Params_Get_Meal_Report?: {
-      Link_excel: string;
+    Link_excel: string;
   };
   ExceptionMsg: string;
 }

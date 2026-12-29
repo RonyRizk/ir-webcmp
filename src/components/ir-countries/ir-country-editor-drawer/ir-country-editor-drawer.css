@@ -1,0 +1,29 @@
+@import url('../editor.css');
+
+:host {
+  display: block;
+}
+
+/* Above the tables, the fields take as little height as they can. */
+@media (max-width: 1279.98px) {
+  .editor {
+    gap: var(--wa-space-m);
+  }
+}
+
+/* Beside them, they leave the cities enough width not to scroll sideways. */
+@media (min-width: 1280px) {
+  .editor--split {
+    grid-template-columns: clamp(20rem, 24vw, 26rem) minmax(0, 1fr);
+  }
+}
+
+/* The tables bring their own padding. */
+.country-editor__tabs wa-tab-panel {
+  --padding: 0;
+}
+
+.country-editor__tabs wa-tab::part(base) {
+  gap: var(--wa-space-xs);
+  padding: var(--wa-space-m);
+}

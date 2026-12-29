@@ -1,4 +1,4 @@
-import * as z from 'zod';
+import { z } from 'zod';
 import { Booking, ExtraService, IBookingPickupInfo, RoomInOut } from '@/models/booking.dto';
 import { DateSchema, LanguageSchema, PropertyIdSchema, TaxTypesSchema } from '../commonSchemas';
 

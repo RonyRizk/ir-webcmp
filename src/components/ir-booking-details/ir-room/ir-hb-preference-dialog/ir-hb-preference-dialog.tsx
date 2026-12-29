@@ -66,8 +66,7 @@ export class IrHbPreferenceDialog {
         open={this.open}
         label={t('Lcz_HalfBoard2ndMealPreference', { fallback: 'Half-board 2nd Meal Preference' })}
         ref={el => (this.dialogRef = el)}
-        onIrDialogHide={e => {
-          e.preventDefault();
+        onIrDialogHide={() => {
           const saved = this.closedBySave;
           this.hbPreferenceClose.emit({ saved });
         }}

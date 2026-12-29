@@ -1,6 +1,7 @@
 import { Component, Element, Event, EventEmitter, Prop, VNode, h } from '@stencil/core';
 import { ChannelLabel } from '@/components/ir-rate-parity-alert/ChannelLabel';
 import { formatRateParityCheckDates, getGoogleHotelsUrl } from '@/components/ir-rate-parity-alert/utils';
+import { OptimizerDescription } from '@/components/ir-smart-discount/OptimizerDescription';
 import type { RateParityAlertItem, RateParityChannel } from '@/services/system/types';
 import { t } from '@/services/locale/t';
 import { formatDate } from '@/utils/date';
@@ -11,7 +12,8 @@ const IGLOOROOMS_LOGO_URL = 'https://x.igloorooms.com/app-assets/images/portrait
 
 /**
  * Google Hotels rate parity details for one property: the official website rate against the
- * lowest reseller rate. Data-only (no fetching) so it can be reused outside the alert page.
+ * lowest reseller rate, and the smart discount that closes the gap. The rates come in as `item`; only the smart discount
+ * loads and saves by itself, with the ticket its host already set.
  */
 @Component({
   tag: 'ir-rate-parity-drawer',
@@ -156,11 +158,19 @@ export class IrRateParityDrawer {
         <wa-divider></wa-divider>
         <section class="rate-parity__fix" data-testid="rate-parity-fix">
           <h3 class="rate-parity__heading">{t('Lcz_HowToFix', { fallback: 'How to fix' })}</h3>
-          <p>{t('Lcz_RateParityHowToFixNote', { fallback: 'Add a discount so that your direct rate matches or beats the lowest reseller rate.' })}</p>
-          <ir-custom-button variant="brand" appearance="accent" href={DISCOUNTS_URL} target="_blank" rel="noopener noreferrer" data-testid="rate-parity-fix-link">
-            {t('Lcz_GoToDiscounts', { fallback: 'Go to Discounts' })}
+          {/* <p>{t('Lcz_RateParityHowToFixNote', { fallback: 'Add a discount so that your direct rate matches or beats the lowest reseller rate.' })}</p> */}
+          <ir-custom-button variant="brand" appearance="outlined" href={DISCOUNTS_URL} target="_blank" rel="noopener noreferrer" data-testid="rate-parity-fix-link">
+            {t('Lcz_GoToDiscounts', { fallback: 'Apply your own Discounts' })}
             <wa-icon slot="end" name="arrow-up-right-from-square"></wa-icon>
           </ir-custom-button>
+          <div class="or-divider">
+            <span class="or-divider__line"></span>
+            <span class="or-divider__text">{t('Lcz_Or', { fallback: 'Or' })}</span>
+            <span class="or-divider__line"></span>
+          </div>
+          <OptimizerDescription />
+          {/* Only while open: it loads the property's settings. No switch: the sentence above offers to turn it on, and saving does. */}
+          {this.open && <ir-smart-discount hideSwitch class="rate-parity__smart-discount" propertyid={item.ac_id}></ir-smart-discount>}
         </section>
       </div>
     );

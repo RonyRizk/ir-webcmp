@@ -95,6 +95,7 @@ Type: `Promise<void>`
  - [ir-city-ledger-transaction-form](../../../ir-city-ledger/ir-city-ledger-folio/ir-city-ledger-transaction-drawer/ir-city-ledger-transaction-form)
  - [ir-date-range-filter](../../ir-date-range-filter)
  - [ir-departures-filter](../../../ir-departures/ir-departures-filter)
+ - [ir-editable-cell](../../ir-editable-cell)
  - [ir-extra-service-config-form](../../../ir-booking-details/ir-extra-services/ir-extra-service-config/ir-extra-service-config-form)
  - [ir-invoice-form](../../../ir-invoice/ir-invoice-form)
  - [ir-payment-folio-form](../../../ir-booking-details/ir-payment-details/ir-payment-folio/ir-payment-folio-form)
@@ -120,6 +121,7 @@ graph TD;
   ir-city-ledger-transaction-form --> ir-date-select
   ir-date-range-filter --> ir-date-select
   ir-departures-filter --> ir-date-select
+  ir-editable-cell --> ir-date-select
   ir-extra-service-config-form --> ir-date-select
   ir-invoice-form --> ir-date-select
   ir-payment-folio-form --> ir-date-select

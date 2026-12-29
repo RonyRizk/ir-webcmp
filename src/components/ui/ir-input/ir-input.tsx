@@ -160,6 +160,8 @@ export class IrInput {
   @State() private slotState = new Map<string, boolean>();
 
   private _mask?: InputMask<any>;
+  /** Settles once the mask, if any, is attached. */
+  private maskReady?: Promise<void>;
   private inputRef: WaInput;
   private animationFrame: number;
   private slotObserver: MutationObserver;
@@ -180,7 +182,7 @@ export class IrInput {
     // Report the initial value too, so a prefilled field is posted without being typed into.
     this.syncFormValue(this.value);
     // track slotted prefix to compute width
-    this.initializeMask();
+    this.maskReady = this.initializeMask();
     this.setupSlotListeners();
   }
   disconnectedCallback() {
@@ -216,8 +218,11 @@ export class IrInput {
   handleValueChange(newValue: string, oldValue: string) {
     if (newValue !== oldValue) {
       this.syncFormValue(newValue);
-      if (this._mask && this.returnMaskedValue && this._mask.value !== newValue) {
-        this._mask.value = newValue;
+      const text = newValue?.toString() ?? '';
+      // Parents hand back the plain value they were given ("1234", shown as "1,234"). Setting it again would
+      // reformat the text to "1,234.00" in the middle of typing, and lose the decimals that follow.
+      if (this._mask && this.returnMaskedValue && this._mask.unmaskedValue !== text) {
+        this._mask.value = text;
         this._mask.updateValue();
       }
     }
@@ -274,6 +279,8 @@ export class IrInput {
     this._mask.on('accept', () => {
       const isEmpty = this.inputRef.value.trim() === '' || this._mask.unmaskedValue === '';
       const value = isEmpty ? '' : this.returnMaskedValue ? this._mask.unmaskedValue : this._mask.value;
+      // wa-input read the field before the mask corrected it, and would put that text back on its next render.
+      this.inputRef.value = nativeInput.value;
       this.handleInput(value);
     });
   }
@@ -311,7 +318,7 @@ export class IrInput {
 
   private rebuildMask() {
     this.destroyMask();
-    this.initializeMask();
+    this.maskReady = this.initializeMask();
   }
 
   private destroyMask() {
@@ -399,6 +406,7 @@ export class IrInput {
   async getNativeInput(): Promise<HTMLInputElement | undefined> {
     if (!this.inputRef) return undefined;
     await (this.inputRef as WaInput & { updateComplete: Promise<WaInput> }).updateComplete;
+    await this.maskReady;
     return this.inputRef.input;
   }
   render() {

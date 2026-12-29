@@ -1,5 +1,6 @@
 wa-input[aria-invalid='true']::part(base),
 wa-textarea[aria-invalid='true']::part(base),
+wa-time-input[aria-invalid='true']::part(base),
 wa-select[aria-invalid='true']::part(combobox) {
   border-color: var(--ir-color-border-error, var(--wa-color-danger-border-loud));
   outline-color: var(--ir-color-border-error, var(--wa-color-danger-border-loud));
@@ -8,4 +9,9 @@ wa-select[aria-invalid='true']::part(combobox) {
   border-inline-start-width: var(--error-border-width) !important;
   border-inline-end-width: var(--error-border-width) !important;
   border-bottom-width: var(--error-border-width) !important;
+}
+
+/* Its focus ring is always drawn, only transparent, so the error color above must not show it without focus. */
+wa-time-input[aria-invalid='true']:not(:focus-within)::part(base) {
+  outline-color: transparent;
 }

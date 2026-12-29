@@ -1,0 +1,114 @@
+<!doctype html>
+<html dir="ltr" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0" />
+    <title>Phone Picker</title>
+    <script type="module" src="/build/ir-webcmp.esm.js"></script>
+    <script nomodule src="/build/ir-webcmp.js"></script>
+    <link rel="stylesheet" href="/build/ir-webcmp.css" />
+    <script src="/pages/fixtures/phone-countries.js"></script>
+    <style>
+      body {
+        overflow-x: hidden;
+        margin: 0;
+        font-family: var(--wa-font-family-body, system-ui, sans-serif);
+        background: var(--wa-color-surface-lowered, #f6f7f9);
+      }
+
+      main {
+        display: grid;
+        gap: 1.5rem;
+        max-inline-size: 32rem;
+        margin-inline: auto;
+        padding: 1.5rem 1rem 4rem;
+      }
+
+      section {
+        display: grid;
+        gap: 0.75rem;
+        padding: 1.25rem;
+        border-radius: 0.75rem;
+        background: var(--wa-color-surface-default, #fff);
+        border: 1px solid var(--wa-color-surface-border, #e3e5e8);
+      }
+
+      h2 {
+        margin: 0;
+        font-size: 0.95rem;
+      }
+
+      pre {
+        margin: 0;
+        padding: 0.75rem;
+        border-radius: 0.5rem;
+        background: var(--wa-color-surface-lowered, #f6f7f9);
+        font-size: 0.75rem;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+
+      .actions {
+        display: flex;
+        gap: 0.5rem;
+        margin-block-start: 0.75rem;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <section>
+        <h2>Default country</h2>
+        <ir-phone-picker id="basic" country-code="LB" hint="Type a local number, or a full one such as +33 1 23 45 67 89."></ir-phone-picker>
+        <pre data-output="basic">{}</pre>
+      </section>
+
+      <section>
+        <h2>Prefilled, no default country</h2>
+        <ir-phone-picker id="prefilled" label="Mobile" value="+14165550123"></ir-phone-picker>
+      </section>
+
+      <section>
+        <h2>Disabled</h2>
+        <ir-phone-picker id="disabled" label="Front desk" country-code="FR" value="123456789" disabled></ir-phone-picker>
+      </section>
+
+      <section>
+        <h2>Inside a form, with ir-validator</h2>
+        <form id="demo-form">
+          <fieldset style="border: 0; margin: 0; padding: 0"></fieldset>
+          <div class="actions">
+            <wa-button type="submit" variant="brand" size="s">Submit</wa-button>
+            <wa-button type="reset" appearance="outlined" size="s">Reset</wa-button>
+          </div>
+        </form>
+        <pre data-output="form">Submit to see FormData</pre>
+      </section>
+    </main>
+
+    <script>
+      const print = (id, value) => (document.querySelector(`[data-output="${id}"]`).textContent = JSON.stringify(value, null, 2));
+
+      // ir-validator needs its schema before it loads, so it is built here.
+      const validator = document.createElement('ir-validator');
+      validator.valueEvent = 'phone-change';
+      validator.showErrorMessage = true;
+      validator.schema = {
+        safeParse: value =>
+          /^\+\d{7,15}$/.test(value ?? '') ? { success: true, data: value } : { success: false, error: { issues: [{ message: 'Enter a full phone number.' }] } },
+      };
+      validator.innerHTML = '<ir-phone-picker id="in-form" name="phone" label="Guest phone" country-code="LB" required></ir-phone-picker>';
+      document.querySelector('#demo-form fieldset').append(validator);
+
+      document.querySelectorAll('ir-phone-picker').forEach(picker => (picker.countries = window.PHONE_COUNTRIES));
+
+      document.getElementById('basic').addEventListener('phone-change', e => print('basic', { ...e.detail, country: e.detail.country?.code }));
+
+      document.getElementById('demo-form').addEventListener('submit', e => {
+        e.preventDefault();
+        print('form', Object.fromEntries(new FormData(e.target)));
+      });
+    </script>
+  </body>
+</html>

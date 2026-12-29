@@ -40,6 +40,10 @@
  - [ir-arrivals-table](../ir-arrivals/ir-arrivals-table)
  - [ir-booking-listing-table](../ir-booking-listing/ir-booking-listing-table)
  - [ir-city-ledger-folio-table](../ir-city-ledger/ir-city-ledger-folio/ir-city-ledger-folio-table)
+ - [ir-city-pois-table](../ir-countries/ir-country-editor-drawer/ir-city-editor-drawer/ir-city-pois-table)
+ - [ir-countries-table](../ir-countries/ir-countries-table)
+ - [ir-country-cities-table](../ir-countries/ir-country-editor-drawer/ir-country-cities-table)
+ - [ir-country-marketplaces-table](../ir-countries/ir-country-editor-drawer/ir-country-marketplaces-table)
  - [ir-departures-table](../ir-departures/ir-departures-table)
  - [ir-dp-report-table](../ir-dp-report/ir-dp-report-table)
  - [ir-fiscal-documents-table](../ir-fiscal-documents/ir-fiscal-documents-table)
@@ -57,6 +61,10 @@ graph TD;
   ir-arrivals-table --> ir-pagination
   ir-booking-listing-table --> ir-pagination
   ir-city-ledger-folio-table --> ir-pagination
+  ir-city-pois-table --> ir-pagination
+  ir-countries-table --> ir-pagination
+  ir-country-cities-table --> ir-pagination
+  ir-country-marketplaces-table --> ir-pagination
   ir-departures-table --> ir-pagination
   ir-dp-report-table --> ir-pagination
   ir-fiscal-documents-table --> ir-pagination

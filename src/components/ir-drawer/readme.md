@@ -11,17 +11,17 @@
 | --------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ----------- |
 | `label`         | `label`          | The drawer's label as displayed in the header. You should always include a relevant label, as it is required for proper accessibility. If you need to display HTML, use the `label` slot instead. | `string`                                | `undefined` |
 | `lightDismiss`  | `light-dismiss`  | When enabled, the drawer will be closed when the user clicks outside of it.                                                                                                                       | `boolean`                               | `true`      |
-| `open`          | `open`           | Indicates whether or not the drawer is open. Toggle this attribute to show and hide the drawer.                                                                                                   | `boolean`                               | `undefined` |
+| `open`          | `open`           | Indicates whether or not the drawer is open. Toggle this attribute to show and hide the drawer. It goes back to `false` by itself when the user dismisses the drawer.                             | `boolean`                               | `undefined` |
 | `placement`     | `placement`      | The direction from which the drawer will open.                                                                                                                                                    | `"bottom" \| "end" \| "start" \| "top"` | `'end'`     |
 | `withoutHeader` | `without-header` | Disables the header. This will also remove the default close button.                                                                                                                              | `boolean`                               | `undefined` |
 
 
 ## Events
 
-| Event        | Description                                                                                                                                                                                                                                                                                                                                                                                                                         | Type                                |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| `drawerHide` | Emitted when the drawer is requesting to close. Calling event.preventDefault() will prevent the drawer from closing. You can inspect event.detail.source to see which element caused the drawer to close. If the source is the drawer element itself, the user has pressed Escape or the drawer has been closed programmatically. Avoid using this unless closing the drawer will result in destructive behavior such as data loss. | `CustomEvent<{ source: Element; }>` |
-| `drawerShow` | Emitted when the drawer opens.                                                                                                                                                                                                                                                                                                                                                                                                      | `CustomEvent<void>`                 |
+| Event        | Description                                                                                                                                                                                                                                                                                                                                                                                                                                   | Type                                |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| `drawerHide` | Emitted once each time the drawer is requesting to close. Calling event.preventDefault() will prevent the drawer from closing. You can inspect event.detail.source to see which element caused the drawer to close. If the source is the drawer element itself, the user has pressed Escape or the drawer has been closed programmatically. Avoid using this unless closing the drawer will result in destructive behavior such as data loss. | `CustomEvent<{ source: Element; }>` |
+| `drawerShow` | Emitted when the drawer opens.                                                                                                                                                                                                                                                                                                                                                                                                                | `CustomEvent<void>`                 |
 
 
 ## Dependencies
@@ -37,8 +37,10 @@
  - [ir-booking-details-drawer](../ir-booking-details/ir-booking-details-drawer)
  - [ir-booking-editor-drawer](../igloo-calendar/ir-booking-editor/ir-booking-editor-drawer)
  - [ir-booking-pricing-drawer](../ir-booking-details/ir-room/ir-booking-pricing-drawer)
+ - [ir-city-editor-drawer](../ir-countries/ir-country-editor-drawer/ir-city-editor-drawer)
  - [ir-city-ledger-transaction-drawer](../ir-city-ledger/ir-city-ledger-folio/ir-city-ledger-transaction-drawer)
  - [ir-clone-rates-drawer](../ir-clone-rates/ir-clone-rates-drawer)
+ - [ir-country-editor-drawer](../ir-countries/ir-country-editor-drawer)
  - [ir-events-log-drawer](../ir-booking-details/ir-booking-header/events-log/ir-events-log-drawer)
  - [ir-extra-service-config](../ir-booking-details/ir-extra-services/ir-extra-service-config)
  - [ir-extra-service-editor-drawer](../ir-extra-services-settings/ir-extra-service-editor-drawer)
@@ -70,8 +72,10 @@ graph TD;
   ir-booking-details-drawer --> ir-drawer
   ir-booking-editor-drawer --> ir-drawer
   ir-booking-pricing-drawer --> ir-drawer
+  ir-city-editor-drawer --> ir-drawer
   ir-city-ledger-transaction-drawer --> ir-drawer
   ir-clone-rates-drawer --> ir-drawer
+  ir-country-editor-drawer --> ir-drawer
   ir-events-log-drawer --> ir-drawer
   ir-extra-service-config --> ir-drawer
   ir-extra-service-editor-drawer --> ir-drawer

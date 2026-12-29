@@ -1,0 +1,8 @@
+:host {
+  display: block;
+}
+
+/* One marketplace can cover many countries. */
+.marketplace__countries {
+  white-space: normal;
+}

@@ -46,6 +46,7 @@ import { ClTx as ClTx1, FiscalDocument as FiscalDocument1 } from "./services/cit
 import { TIcons } from "./components/ui/ir-icons/icons";
 import { checkboxes, selectOption } from "./common/models";
 import { CheckoutDialogCloseEvent } from "./components/ir-checkout-dialog/ir-checkout-dialog";
+import { City, Country, Marketplace, Poi } from "./services/countries/index";
 import { ClFiscalDocumentFilters } from "./components/ir-city-ledger/ir-city-ledger-fiscal-documents/types";
 import { FiscalDocument } from "./services/city-ledger";
 import { ClFiscalDocumentPreviewRequest } from "./components/ir-city-ledger/ir-city-ledger-fiscal-documents/ir-cl-fiscal-document-preview/types";
@@ -59,6 +60,10 @@ import { ReviewRow } from "./components/ir-clone-rates/clone-rates.utils";
 import { Row } from "@tanstack/table-core";
 import { ColumnAutocompleteSelectionChange } from "./components/ir-table/ir-column-autocomplete/ir-column-autocomplete";
 import { ComboboxItem } from "./components/ui/ir-combobox/ir-combobox";
+import { CoordinatesChange } from "./components/ir-countries/ir-coordinate-fields/ir-coordinate-fields";
+import { CountrySetup } from "./components/ir-countries/types";
+import { CountryChange } from "./components/ir-countries/ir-countries-table/ir-countries-table";
+import { LinkedMarketplace } from "./components/ir-countries/ir-country-editor-drawer/ir-country-marketplaces-table/ir-country-marketplaces-table";
 import { NativeButton } from "./components/ui/ir-custom-button/ir-custom-button";
 import { IDateModifiers } from "./components/ui/ir-custom-date-range/ir-custom-date-range.types";
 import { DailyPaymentFilter, FolioPayment, GroupedFolioPayment, RevenueSourceOption } from "./components/ir-daily-revenue/types";
@@ -75,6 +80,7 @@ import { Element } from "@stencil/core";
 import { NativeDrawer } from "./components/ir-drawer/ir-drawer";
 import { DropdownItem } from "./components/ui/ir-dropdown/ir-dropdown";
 import { DropdownItem as DropdownItem1 } from "./components/ui/ir-dropdown/ir-dropdown";
+import { CellEditor } from "./components/ui/ir-editable-cell/cell-editor";
 import { ExtraServiceDefinition, ExtraServiceSection } from "./services/extra-services/types";
 import { ChargeRule } from "./components/ir-tax-service-categories/types";
 import { FdConfirmAction, FdConfirmationVoidType } from "./components/ir-city-ledger/ir-city-ledger-fiscal-documents/ir-city-ledger-fiscal-documents-table/ir-fd-confirm-dialog/ir-fd-confirm-dialog";
@@ -101,10 +107,13 @@ import { IrMobileInputChangeDetail } from "./components/ui/ir-mobile-input/ir-mo
 import { DailyReport, DailyReportFilter } from "./components/ir-monthly-bookings-report/types";
 import { Notification } from "./components/ir-notifications/types";
 import { PaymentOption } from "./models/payment-options";
+import { PhonePickerChangeDetail } from "./components/ui/ir-phone-picker/ir-phone-picker";
 import { IrComboboxSelectEventDetail } from "./components/ui/ir-picker/ir-picker";
 import { GetACByACID } from "./components/pms-header/ir-property-switcher/legacy.types";
 import { RateParityAlertItem } from "./services/system/types";
 import { RateParityFilters } from "./components/ir-rate-parity-alert/utils";
+import { NativeCallout } from "./components/ir-rate-parity-banner/ir-rate-parity-banner";
+import { Removal } from "./components/ir-countries/ir-removal-dialog/ir-removal-dialog";
 import { SidebarOpenEvent as SidebarOpenEvent1 } from "./components/ir-daily-revenue/types";
 import { IrRoomHeaderAction } from "./components/ir-booking-details/ir-room/ir-room-header/ir-room-header";
 import { ChannelReportResult, ChannelSaleFilter, SalesByChannelMode } from "./components/ir-sales-by-channel/types";
@@ -169,6 +178,7 @@ export { ClTx as ClTx1, FiscalDocument as FiscalDocument1 } from "./services/cit
 export { TIcons } from "./components/ui/ir-icons/icons";
 export { checkboxes, selectOption } from "./common/models";
 export { CheckoutDialogCloseEvent } from "./components/ir-checkout-dialog/ir-checkout-dialog";
+export { City, Country, Marketplace, Poi } from "./services/countries/index";
 export { ClFiscalDocumentFilters } from "./components/ir-city-ledger/ir-city-ledger-fiscal-documents/types";
 export { FiscalDocument } from "./services/city-ledger";
 export { ClFiscalDocumentPreviewRequest } from "./components/ir-city-ledger/ir-city-ledger-fiscal-documents/ir-cl-fiscal-document-preview/types";
@@ -182,6 +192,10 @@ export { ReviewRow } from "./components/ir-clone-rates/clone-rates.utils";
 export { Row } from "@tanstack/table-core";
 export { ColumnAutocompleteSelectionChange } from "./components/ir-table/ir-column-autocomplete/ir-column-autocomplete";
 export { ComboboxItem } from "./components/ui/ir-combobox/ir-combobox";
+export { CoordinatesChange } from "./components/ir-countries/ir-coordinate-fields/ir-coordinate-fields";
+export { CountrySetup } from "./components/ir-countries/types";
+export { CountryChange } from "./components/ir-countries/ir-countries-table/ir-countries-table";
+export { LinkedMarketplace } from "./components/ir-countries/ir-country-editor-drawer/ir-country-marketplaces-table/ir-country-marketplaces-table";
 export { NativeButton } from "./components/ui/ir-custom-button/ir-custom-button";
 export { IDateModifiers } from "./components/ui/ir-custom-date-range/ir-custom-date-range.types";
 export { DailyPaymentFilter, FolioPayment, GroupedFolioPayment, RevenueSourceOption } from "./components/ir-daily-revenue/types";
@@ -198,6 +212,7 @@ export { Element } from "@stencil/core";
 export { NativeDrawer } from "./components/ir-drawer/ir-drawer";
 export { DropdownItem } from "./components/ui/ir-dropdown/ir-dropdown";
 export { DropdownItem as DropdownItem1 } from "./components/ui/ir-dropdown/ir-dropdown";
+export { CellEditor } from "./components/ui/ir-editable-cell/cell-editor";
 export { ExtraServiceDefinition, ExtraServiceSection } from "./services/extra-services/types";
 export { ChargeRule } from "./components/ir-tax-service-categories/types";
 export { FdConfirmAction, FdConfirmationVoidType } from "./components/ir-city-ledger/ir-city-ledger-fiscal-documents/ir-city-ledger-fiscal-documents-table/ir-fd-confirm-dialog/ir-fd-confirm-dialog";
@@ -224,10 +239,13 @@ export { IrMobileInputChangeDetail } from "./components/ui/ir-mobile-input/ir-mo
 export { DailyReport, DailyReportFilter } from "./components/ir-monthly-bookings-report/types";
 export { Notification } from "./components/ir-notifications/types";
 export { PaymentOption } from "./models/payment-options";
+export { PhonePickerChangeDetail } from "./components/ui/ir-phone-picker/ir-phone-picker";
 export { IrComboboxSelectEventDetail } from "./components/ui/ir-picker/ir-picker";
 export { GetACByACID } from "./components/pms-header/ir-property-switcher/legacy.types";
 export { RateParityAlertItem } from "./services/system/types";
 export { RateParityFilters } from "./components/ir-rate-parity-alert/utils";
+export { NativeCallout } from "./components/ir-rate-parity-banner/ir-rate-parity-banner";
+export { Removal } from "./components/ir-countries/ir-removal-dialog/ir-removal-dialog";
 export { SidebarOpenEvent as SidebarOpenEvent1 } from "./components/ir-daily-revenue/types";
 export { IrRoomHeaderAction } from "./components/ir-booking-details/ir-room/ir-room-header/ir-room-header";
 export { ChannelReportResult, ChannelSaleFilter, SalesByChannelMode } from "./components/ir-sales-by-channel/types";
@@ -2177,6 +2195,26 @@ export namespace Components {
         "identifier": string;
         "open": boolean;
     }
+    /**
+     * Edits one city of the country draft. Hands the result back on Done; the country's Save persists it.
+     */
+    interface IrCityEditorDrawer {
+        /**
+          * The city to edit. The drawer is open while this is set.
+          * @default null
+         */
+        "city": City | null;
+        "countryGmtOffset": number | null;
+        /**
+          * The offsets a city can have of its own.
+          * @default []
+         */
+        "gmtOffsets": number[];
+        /**
+          * @default false
+         */
+        "isNew": boolean;
+    }
     interface IrCityLedger {
         /**
           * @default null
@@ -2507,6 +2545,12 @@ export namespace Components {
           * @default []
          */
         "unpaidInvoiceOptions": LinkedOption[];
+    }
+    interface IrCityPoisTable {
+        /**
+          * @default []
+         */
+        "pois": Poi[];
     }
     interface IrClAdjustmentFields {
         /**
@@ -2848,8 +2892,94 @@ export namespace Components {
          */
         "extraResources": string;
     }
+    /**
+     * Latitude and longitude inputs with a link to the spot on Google Maps, shared by the city and point of interest forms.
+     */
+    interface IrCoordinateFields {
+        "latitude": number | null;
+        "longitude": number | null;
+    }
     interface IrCopyButton {
         "text": string;
+    }
+    interface IrCountries {
+        /**
+          * Overrides the default API base URL.
+         */
+        "baseurl": string;
+        /**
+          * Two-letter language code used for translations.
+          * @default 'en'
+         */
+        "language": string;
+        /**
+          * Authentication token issued by the PMS backend. Nothing loads until it is set.
+         */
+        "ticket": string;
+    }
+    interface IrCountriesTable {
+        /**
+          * @default []
+         */
+        "countries": Country[];
+        /**
+          * The lists the offset, currency and naming columns pick from.
+         */
+        "setup": CountrySetup;
+    }
+    interface IrCountryCitiesTable {
+        /**
+          * @default []
+         */
+        "cities": City[];
+        /**
+          * Shown for the cities that follow their country's offset.
+         */
+        "countryGmtOffset": number | null;
+        /**
+          * The offsets a city can have of its own.
+          * @default []
+         */
+        "gmtOffsets": number[];
+    }
+    /**
+     * The country editor. Owns the draft: nothing reaches the page until Save succeeds.
+     */
+    interface IrCountryEditorDrawer {
+        /**
+          * Every saved country, to show which ones share a marketplace.
+          * @default []
+         */
+        "countries": Country[];
+        /**
+          * The country to edit. Leave empty to create one.
+          * @default null
+         */
+        "country": Country | null;
+        /**
+          * @default false
+         */
+        "open": boolean;
+        "setup": CountrySetup;
+    }
+    /**
+     * The country's own fields. Controlled: the drawer owns the draft and handles the submit.
+     */
+    interface IrCountryEditorForm {
+        "country": Country;
+        "formId": string;
+        "setup": CountrySetup;
+    }
+    interface IrCountryMarketplacesTable {
+        /**
+          * @default []
+         */
+        "marketplaces": LinkedMarketplace[];
+        /**
+          * Every saved marketplace, linked or not. Their names cannot be given to another one.
+          * @default []
+         */
+        "savedMarketplaces": Marketplace[];
     }
     interface IrCountryPicker {
         /**
@@ -3640,7 +3770,7 @@ export namespace Components {
          */
         "lightDismiss": boolean;
         /**
-          * Indicates whether or not the dialog is open. Toggle this attribute to show and hide the dialog.
+          * Indicates whether or not the dialog is open. Toggle this attribute to show and hide the dialog. It goes back to `false` by itself when the user dismisses the dialog.
          */
         "open": boolean;
         "openModal": () => Promise<void>;
@@ -3684,11 +3814,11 @@ export namespace Components {
           * When enabled, the drawer will be closed when the user clicks outside of it.
           * @default true
          */
-        "lightDismiss": NativeDrawer['lightDismiss'];
+        "lightDismiss": boolean;
         /**
-          * Indicates whether or not the drawer is open. Toggle this attribute to show and hide the drawer.
+          * Indicates whether or not the drawer is open. Toggle this attribute to show and hide the drawer. It goes back to `false` by itself when the user dismisses the drawer.
          */
-        "open": NativeDrawer['open'];
+        "open": boolean;
         /**
           * The direction from which the drawer will open.
           * @default 'end'
@@ -3697,7 +3827,7 @@ export namespace Components {
         /**
           * Disables the header. This will also remove the default close button.
          */
-        "withoutHeader": NativeDrawer['withoutHeader'];
+        "withoutHeader": boolean;
     }
     interface IrDropdown {
         /**
@@ -3728,6 +3858,39 @@ export namespace Components {
         "setHidden": (next: boolean) => Promise<void>;
         /**
           * Required value for the option
+         */
+        "value": string;
+    }
+    /**
+     * A table cell that turns into a control once clicked: a text field, a list, a calendar, or your own `editor`.
+     * Enter, F2, Space, or simply typing over it, open it too, as in a spreadsheet.
+     * Leaving the cell commits. Enter also opens the cell below, Tab the next one, and Shift goes the other way.
+     * Escape drops the edit. `grid-navigation.ts` adds the arrow keys to a table.
+     * @cssstate editing - The cell is open.
+     * @cssstate invalid - The cell holds a value that was refused.
+     * @cssstate blank - The cell has no value.
+     */
+    interface IrEditableCell {
+        /**
+          * Opens the cell, or returns to it if its value was refused.
+         */
+        "edit": () => Promise<void>;
+        /**
+          * The control the cell turns into: `inputEditor()`, `selectEditor()`, `dateEditor()` or your own. A text field by default.
+          * @default TEXT_EDITOR
+         */
+        "editor": CellEditor;
+        /**
+          * Name of the field, usually the column header.
+         */
+        "label": string;
+        /**
+          * Whether a value can be committed. One that cannot stays open and is marked invalid.
+         */
+        "validate"?: (value: string) => boolean;
+        /**
+          * The value to edit, as text.
+          * @default ''
          */
         "value": string;
     }
@@ -5174,6 +5337,20 @@ export namespace Components {
          */
         "value": string;
     }
+    /**
+     * Links the country to a marketplace: an existing one, or a new one created from its name.
+     */
+    interface IrMarketplaceLinkDialog {
+        /**
+          * Marketplaces the country is not linked to yet.
+          * @default []
+         */
+        "available": Marketplace[];
+        /**
+          * @default false
+         */
+        "open": boolean;
+    }
     interface IrMealCountSummary {
         /**
           * @default []
@@ -5771,6 +5948,21 @@ export namespace Components {
          */
         "workerSrc"?: string;
     }
+    /**
+     * The searchable list `ir-phone-picker` opens. It is only in the page while open, so a closed picker
+     * costs no rows, and typing a phone number never renders this list again.
+     */
+    interface IrPhoneCountryList {
+        /**
+          * The countries to choose from.
+          * @default []
+         */
+        "countries": ICountry[];
+        /**
+          * The country the number belongs to now.
+         */
+        "selected"?: ICountry;
+    }
     interface IrPhoneInput {
         /**
           * Auth ApiClient used by the booking service (if needed).
@@ -5827,6 +6019,62 @@ export namespace Components {
         "testId": string;
         /**
           * Initial phone number value.
+          * @default ''
+         */
+        "value": string;
+    }
+    /**
+     * A phone number field that finds the country by itself: type or paste a full number and the flag follows.
+     * Works in a native `<form>` (value, validation, reset, disabled fieldsets) and inside `ir-validator` with
+     * `value-event="phone-change"`. Style it by part, or by state: `:state(open)`, `:state(filled)`, `:state(invalid)`.
+     */
+    interface IrPhonePicker {
+        /**
+          * The countries to choose from.
+          * @default []
+         */
+        "countries": ICountry[];
+        /**
+          * ISO code of the selected country. Follows the number as it is typed.
+         */
+        "countryCode"?: string;
+        /**
+          * Whether the field is disabled.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Moves focus to the number.
+         */
+        "focusInput": () => Promise<void>;
+        /**
+          * Help text under the field.
+         */
+        "hint"?: string;
+        /**
+          * Visible label.
+         */
+        "label"?: string;
+        /**
+          * The name the number is submitted under.
+         */
+        "name"?: string;
+        /**
+          * Text shown while the field is empty.
+         */
+        "placeholder"?: string;
+        /**
+          * Whether a form needs this number before it can be submitted.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * The field's size.
+          * @default 's'
+         */
+        "size": NativeWaInput['size'];
+        /**
+          * The full number in E.164 form. A local number is accepted too, and is read in `countryCode`.
           * @default ''
          */
         "value": string;
@@ -5970,6 +6218,20 @@ export namespace Components {
         "language": string;
         "propertyid": string;
         "ticket": string;
+    }
+    /**
+     * Edits one point of interest of the city draft.
+     */
+    interface IrPoiEditorDialog {
+        /**
+          * @default false
+         */
+        "isNew": boolean;
+        /**
+          * The point of interest to edit. The dialog is open while this is set.
+          * @default null
+         */
+        "poi": Poi | null;
     }
     interface IrPopover {
         /**
@@ -6414,13 +6676,19 @@ export namespace Components {
          */
         "propertyid": number;
         /**
+          * The alert's size: its text, padding, icons and buttons.
+          * @default 's'
+         */
+        "size": NativeCallout['size'];
+        /**
           * Authentication token issued by the PMS backend.
          */
         "ticket": string;
     }
     /**
      * Google Hotels rate parity details for one property: the official website rate against the
-     * lowest reseller rate. Data-only (no fetching) so it can be reused outside the alert page.
+     * lowest reseller rate, and the smart discount that closes the gap. The rates come in as `item`; only the smart discount
+     * loads and saves by itself, with the ticket its host already set.
      */
     interface IrRateParityDrawer {
         /**
@@ -6450,6 +6718,16 @@ export namespace Components {
     }
     interface IrRectifierDrawer {
         "open": boolean;
+    }
+    /**
+     * Asks before anything is removed from a country or city draft.
+     */
+    interface IrRemovalDialog {
+        /**
+          * The removal waiting for an answer. The dialog is open while this is set.
+          * @default null
+         */
+        "removal": Removal | null;
     }
     interface IrReservationInformation {
         "booking": Booking;
@@ -6894,6 +7172,52 @@ export namespace Components {
           * Toggles the sidebar's visibility.  - If `preventClose` is true, emits `beforeSidebarClose` and does nothing else. - Otherwise, emits `irSidebarToggle` with the current `open` state.  Example: ```ts const el = document.querySelector('ir-sidebar'); await el.toggleSidebar(); ```
          */
         "toggleSidebar": () => Promise<void>;
+    }
+    /**
+     * Smart discount settings of a property, which hotels know as the Direct Rate Optimizer: whether its direct price follows
+     * the lowest OTA price, and whether it matches it or by how many percent it stays under it. Its
+     * Save button stores them, and so does calling `save()` or submitting the form it is in or that `form` names.
+     */
+    interface IrSmartDiscount {
+        /**
+          * The card's look, as on `wa-card`. The default has no visible border, background or shadow.
+          * @default 'plain'
+         */
+        "appearance": WaCard['appearance'];
+        /**
+          * API base URL override.
+         */
+        "baseurl": string;
+        /**
+          * Id of the form whose submission saves the settings. Without it, the form around the component does, if there is one.
+         */
+        "form": string;
+        /**
+          * Leaves the switch out: saving then always turns the discount on.
+          * @default false
+         */
+        "hideSwitch": boolean;
+        /**
+          * Title of the card. Without it, the card has none.
+         */
+        "label": string;
+        /**
+          * Two-letter language code used for translations and API locale.
+          * @default ''
+         */
+        "language": string;
+        /**
+          * ID of the property (hotel) the settings belong to.
+         */
+        "propertyid": number;
+        /**
+          * Stores the settings that changed, each with its own request, and tells the user. Resolves to whether they are all stored: false when the percentage is missing, a request failed, or there is nothing to save yet.
+         */
+        "save": () => Promise<boolean>;
+        /**
+          * Authentication token issued by the PMS backend. Leave it out inside a component that already set one.
+         */
+        "ticket": string;
     }
     interface IrSpan {
         "text": any;
@@ -8442,6 +8766,10 @@ export interface IrCheckoutDialogCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLIrCheckoutDialogElement;
 }
+export interface IrCityEditorDrawerCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLIrCityEditorDrawerElement;
+}
 export interface IrCityLedgerFiscalDocumentsCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLIrCityLedgerFiscalDocumentsElement;
@@ -8489,6 +8817,10 @@ export interface IrCityLedgerTransactionDrawerCustomEvent<T> extends CustomEvent
 export interface IrCityLedgerTransactionFormCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLIrCityLedgerTransactionFormElement;
+}
+export interface IrCityPoisTableCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLIrCityPoisTableElement;
 }
 export interface IrClAdjustmentFieldsCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -8561,6 +8893,30 @@ export interface IrColumnAutocompleteCustomEvent<T> extends CustomEvent<T> {
 export interface IrComboboxCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLIrComboboxElement;
+}
+export interface IrCoordinateFieldsCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLIrCoordinateFieldsElement;
+}
+export interface IrCountriesTableCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLIrCountriesTableElement;
+}
+export interface IrCountryCitiesTableCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLIrCountryCitiesTableElement;
+}
+export interface IrCountryEditorDrawerCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLIrCountryEditorDrawerElement;
+}
+export interface IrCountryEditorFormCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLIrCountryEditorFormElement;
+}
+export interface IrCountryMarketplacesTableCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLIrCountryMarketplacesTableElement;
 }
 export interface IrCountryPickerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -8637,6 +8993,10 @@ export interface IrDropdownCustomEvent<T> extends CustomEvent<T> {
 export interface IrDropdownItemCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLIrDropdownItemElement;
+}
+export interface IrEditableCellCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLIrEditableCellElement;
 }
 export interface IrEventsLogDrawerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -8830,6 +9190,10 @@ export interface IrMComboboxItemCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLIrMComboboxItemElement;
 }
+export interface IrMarketplaceLinkDialogCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLIrMarketplaceLinkDialogElement;
+}
 export interface IrMealReportFiltersCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLIrMealReportFiltersElement;
@@ -8906,9 +9270,17 @@ export interface IrPaymentsFolioCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLIrPaymentsFolioElement;
 }
+export interface IrPhoneCountryListCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLIrPhoneCountryListElement;
+}
 export interface IrPhoneInputCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLIrPhoneInputElement;
+}
+export interface IrPhonePickerCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLIrPhonePickerElement;
 }
 export interface IrPickerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -8925,6 +9297,10 @@ export interface IrPickupFormCustomEvent<T> extends CustomEvent<T> {
 export interface IrPmsSearchCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLIrPmsSearchElement;
+}
+export interface IrPoiEditorDialogCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLIrPoiEditorDialogElement;
 }
 export interface IrPreviewScreenDialogCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -8981,6 +9357,10 @@ export interface IrRectifierCustomEvent<T> extends CustomEvent<T> {
 export interface IrRectifierDrawerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLIrRectifierDrawerElement;
+}
+export interface IrRemovalDialogCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLIrRemovalDialogElement;
 }
 export interface IrReservationInformationCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -10860,6 +11240,27 @@ declare global {
         prototype: HTMLIrCheckoutDialogElement;
         new (): HTMLIrCheckoutDialogElement;
     };
+    interface HTMLIrCityEditorDrawerElementEventMap {
+        "cityDone": City;
+        "cityEditorClose": void;
+    }
+    /**
+     * Edits one city of the country draft. Hands the result back on Done; the country's Save persists it.
+     */
+    interface HTMLIrCityEditorDrawerElement extends Components.IrCityEditorDrawer, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLIrCityEditorDrawerElementEventMap>(type: K, listener: (this: HTMLIrCityEditorDrawerElement, ev: IrCityEditorDrawerCustomEvent<HTMLIrCityEditorDrawerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLIrCityEditorDrawerElementEventMap>(type: K, listener: (this: HTMLIrCityEditorDrawerElement, ev: IrCityEditorDrawerCustomEvent<HTMLIrCityEditorDrawerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLIrCityEditorDrawerElement: {
+        prototype: HTMLIrCityEditorDrawerElement;
+        new (): HTMLIrCityEditorDrawerElement;
+    };
     interface HTMLIrCityLedgerElement extends Components.IrCityLedger, HTMLStencilElement {
     }
     var HTMLIrCityLedgerElement: {
@@ -11085,6 +11486,26 @@ declare global {
     var HTMLIrCityLedgerTransactionFormElement: {
         prototype: HTMLIrCityLedgerTransactionFormElement;
         new (): HTMLIrCityLedgerTransactionFormElement;
+    };
+    interface HTMLIrCityPoisTableElementEventMap {
+        "createPoi": void;
+        "editPoi": Poi;
+        "removePoi": Poi;
+        "poiChange": Poi;
+    }
+    interface HTMLIrCityPoisTableElement extends Components.IrCityPoisTable, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLIrCityPoisTableElementEventMap>(type: K, listener: (this: HTMLIrCityPoisTableElement, ev: IrCityPoisTableCustomEvent<HTMLIrCityPoisTableElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLIrCityPoisTableElementEventMap>(type: K, listener: (this: HTMLIrCityPoisTableElement, ev: IrCityPoisTableCustomEvent<HTMLIrCityPoisTableElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLIrCityPoisTableElement: {
+        prototype: HTMLIrCityPoisTableElement;
+        new (): HTMLIrCityPoisTableElement;
     };
     interface HTMLIrClAdjustmentFieldsElementEventMap {
         "fieldChange": Partial<CityLedgerTransactionFormDraft>;
@@ -11482,11 +11903,136 @@ declare global {
         prototype: HTMLIrCommonElement;
         new (): HTMLIrCommonElement;
     };
+    interface HTMLIrCoordinateFieldsElementEventMap {
+        "coordinatesChange": CoordinatesChange;
+    }
+    /**
+     * Latitude and longitude inputs with a link to the spot on Google Maps, shared by the city and point of interest forms.
+     */
+    interface HTMLIrCoordinateFieldsElement extends Components.IrCoordinateFields, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLIrCoordinateFieldsElementEventMap>(type: K, listener: (this: HTMLIrCoordinateFieldsElement, ev: IrCoordinateFieldsCustomEvent<HTMLIrCoordinateFieldsElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLIrCoordinateFieldsElementEventMap>(type: K, listener: (this: HTMLIrCoordinateFieldsElement, ev: IrCoordinateFieldsCustomEvent<HTMLIrCoordinateFieldsElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLIrCoordinateFieldsElement: {
+        prototype: HTMLIrCoordinateFieldsElement;
+        new (): HTMLIrCoordinateFieldsElement;
+    };
     interface HTMLIrCopyButtonElement extends Components.IrCopyButton, HTMLStencilElement {
     }
     var HTMLIrCopyButtonElement: {
         prototype: HTMLIrCopyButtonElement;
         new (): HTMLIrCopyButtonElement;
+    };
+    interface HTMLIrCountriesElement extends Components.IrCountries, HTMLStencilElement {
+    }
+    var HTMLIrCountriesElement: {
+        prototype: HTMLIrCountriesElement;
+        new (): HTMLIrCountriesElement;
+    };
+    interface HTMLIrCountriesTableElementEventMap {
+        "editCountry": Country;
+        "countryChange": CountryChange;
+    }
+    interface HTMLIrCountriesTableElement extends Components.IrCountriesTable, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLIrCountriesTableElementEventMap>(type: K, listener: (this: HTMLIrCountriesTableElement, ev: IrCountriesTableCustomEvent<HTMLIrCountriesTableElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLIrCountriesTableElementEventMap>(type: K, listener: (this: HTMLIrCountriesTableElement, ev: IrCountriesTableCustomEvent<HTMLIrCountriesTableElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLIrCountriesTableElement: {
+        prototype: HTMLIrCountriesTableElement;
+        new (): HTMLIrCountriesTableElement;
+    };
+    interface HTMLIrCountryCitiesTableElementEventMap {
+        "createCity": void;
+        "editCity": City;
+        "removeCity": City;
+        "cityChange": City;
+    }
+    interface HTMLIrCountryCitiesTableElement extends Components.IrCountryCitiesTable, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLIrCountryCitiesTableElementEventMap>(type: K, listener: (this: HTMLIrCountryCitiesTableElement, ev: IrCountryCitiesTableCustomEvent<HTMLIrCountryCitiesTableElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLIrCountryCitiesTableElementEventMap>(type: K, listener: (this: HTMLIrCountryCitiesTableElement, ev: IrCountryCitiesTableCustomEvent<HTMLIrCountryCitiesTableElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLIrCountryCitiesTableElement: {
+        prototype: HTMLIrCountryCitiesTableElement;
+        new (): HTMLIrCountryCitiesTableElement;
+    };
+    interface HTMLIrCountryEditorDrawerElementEventMap {
+        "countrySaved": Country | null;
+        "countryEditorClose": void;
+    }
+    /**
+     * The country editor. Owns the draft: nothing reaches the page until Save succeeds.
+     */
+    interface HTMLIrCountryEditorDrawerElement extends Components.IrCountryEditorDrawer, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLIrCountryEditorDrawerElementEventMap>(type: K, listener: (this: HTMLIrCountryEditorDrawerElement, ev: IrCountryEditorDrawerCustomEvent<HTMLIrCountryEditorDrawerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLIrCountryEditorDrawerElementEventMap>(type: K, listener: (this: HTMLIrCountryEditorDrawerElement, ev: IrCountryEditorDrawerCustomEvent<HTMLIrCountryEditorDrawerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLIrCountryEditorDrawerElement: {
+        prototype: HTMLIrCountryEditorDrawerElement;
+        new (): HTMLIrCountryEditorDrawerElement;
+    };
+    interface HTMLIrCountryEditorFormElementEventMap {
+        "countryFieldChange": Partial<Country>;
+        "countryFormSubmit": void;
+    }
+    /**
+     * The country's own fields. Controlled: the drawer owns the draft and handles the submit.
+     */
+    interface HTMLIrCountryEditorFormElement extends Components.IrCountryEditorForm, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLIrCountryEditorFormElementEventMap>(type: K, listener: (this: HTMLIrCountryEditorFormElement, ev: IrCountryEditorFormCustomEvent<HTMLIrCountryEditorFormElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLIrCountryEditorFormElementEventMap>(type: K, listener: (this: HTMLIrCountryEditorFormElement, ev: IrCountryEditorFormCustomEvent<HTMLIrCountryEditorFormElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLIrCountryEditorFormElement: {
+        prototype: HTMLIrCountryEditorFormElement;
+        new (): HTMLIrCountryEditorFormElement;
+    };
+    interface HTMLIrCountryMarketplacesTableElementEventMap {
+        "linkMarketplace": void;
+        "unlinkMarketplace": Marketplace;
+        "marketplaceChange": Marketplace;
+    }
+    interface HTMLIrCountryMarketplacesTableElement extends Components.IrCountryMarketplacesTable, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLIrCountryMarketplacesTableElementEventMap>(type: K, listener: (this: HTMLIrCountryMarketplacesTableElement, ev: IrCountryMarketplacesTableCustomEvent<HTMLIrCountryMarketplacesTableElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLIrCountryMarketplacesTableElementEventMap>(type: K, listener: (this: HTMLIrCountryMarketplacesTableElement, ev: IrCountryMarketplacesTableCustomEvent<HTMLIrCountryMarketplacesTableElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLIrCountryMarketplacesTableElement: {
+        prototype: HTMLIrCountryMarketplacesTableElement;
+        new (): HTMLIrCountryMarketplacesTableElement;
     };
     interface HTMLIrCountryPickerElementEventMap {
         "countryChange": ICountry;
@@ -11999,6 +12545,32 @@ declare global {
     var HTMLIrDropdownItemElement: {
         prototype: HTMLIrDropdownItemElement;
         new (): HTMLIrDropdownItemElement;
+    };
+    interface HTMLIrEditableCellElementEventMap {
+        "cellCommit": string;
+    }
+    /**
+     * A table cell that turns into a control once clicked: a text field, a list, a calendar, or your own `editor`.
+     * Enter, F2, Space, or simply typing over it, open it too, as in a spreadsheet.
+     * Leaving the cell commits. Enter also opens the cell below, Tab the next one, and Shift goes the other way.
+     * Escape drops the edit. `grid-navigation.ts` adds the arrow keys to a table.
+     * @cssstate editing - The cell is open.
+     * @cssstate invalid - The cell holds a value that was refused.
+     * @cssstate blank - The cell has no value.
+     */
+    interface HTMLIrEditableCellElement extends Components.IrEditableCell, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLIrEditableCellElementEventMap>(type: K, listener: (this: HTMLIrEditableCellElement, ev: IrEditableCellCustomEvent<HTMLIrEditableCellElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLIrEditableCellElementEventMap>(type: K, listener: (this: HTMLIrEditableCellElement, ev: IrEditableCellCustomEvent<HTMLIrEditableCellElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLIrEditableCellElement: {
+        prototype: HTMLIrEditableCellElement;
+        new (): HTMLIrEditableCellElement;
     };
     interface HTMLIrEmptyStateElement extends Components.IrEmptyState, HTMLStencilElement {
     }
@@ -13107,6 +13679,27 @@ declare global {
         prototype: HTMLIrMComboboxItemElement;
         new (): HTMLIrMComboboxItemElement;
     };
+    interface HTMLIrMarketplaceLinkDialogElementEventMap {
+        "marketplaceChosen": string;
+        "marketplaceDialogClose": void;
+    }
+    /**
+     * Links the country to a marketplace: an existing one, or a new one created from its name.
+     */
+    interface HTMLIrMarketplaceLinkDialogElement extends Components.IrMarketplaceLinkDialog, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLIrMarketplaceLinkDialogElementEventMap>(type: K, listener: (this: HTMLIrMarketplaceLinkDialogElement, ev: IrMarketplaceLinkDialogCustomEvent<HTMLIrMarketplaceLinkDialogElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLIrMarketplaceLinkDialogElementEventMap>(type: K, listener: (this: HTMLIrMarketplaceLinkDialogElement, ev: IrMarketplaceLinkDialogCustomEvent<HTMLIrMarketplaceLinkDialogElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLIrMarketplaceLinkDialogElement: {
+        prototype: HTMLIrMarketplaceLinkDialogElement;
+        new (): HTMLIrMarketplaceLinkDialogElement;
+    };
     interface HTMLIrMealCountSummaryElement extends Components.IrMealCountSummary, HTMLStencilElement {
     }
     var HTMLIrMealCountSummaryElement: {
@@ -13563,6 +14156,28 @@ declare global {
         prototype: HTMLIrPdfViewerElement;
         new (): HTMLIrPdfViewerElement;
     };
+    interface HTMLIrPhoneCountryListElementEventMap {
+        "country-pick": ICountry;
+        "country-cancel": void;
+    }
+    /**
+     * The searchable list `ir-phone-picker` opens. It is only in the page while open, so a closed picker
+     * costs no rows, and typing a phone number never renders this list again.
+     */
+    interface HTMLIrPhoneCountryListElement extends Components.IrPhoneCountryList, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLIrPhoneCountryListElementEventMap>(type: K, listener: (this: HTMLIrPhoneCountryListElement, ev: IrPhoneCountryListCustomEvent<HTMLIrPhoneCountryListElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLIrPhoneCountryListElementEventMap>(type: K, listener: (this: HTMLIrPhoneCountryListElement, ev: IrPhoneCountryListCustomEvent<HTMLIrPhoneCountryListElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLIrPhoneCountryListElement: {
+        prototype: HTMLIrPhoneCountryListElement;
+        new (): HTMLIrPhoneCountryListElement;
+    };
     interface HTMLIrPhoneInputElementEventMap {
         "textChange": { phone_prefix: string; mobile: string };
     }
@@ -13579,6 +14194,31 @@ declare global {
     var HTMLIrPhoneInputElement: {
         prototype: HTMLIrPhoneInputElement;
         new (): HTMLIrPhoneInputElement;
+    };
+    interface HTMLIrPhonePickerElementEventMap {
+        "phone-change": PhonePickerChangeDetail;
+        "phone-country-change": PhonePickerChangeDetail;
+        "phone-list-open": void;
+        "phone-list-close": void;
+    }
+    /**
+     * A phone number field that finds the country by itself: type or paste a full number and the flag follows.
+     * Works in a native `<form>` (value, validation, reset, disabled fieldsets) and inside `ir-validator` with
+     * `value-event="phone-change"`. Style it by part, or by state: `:state(open)`, `:state(filled)`, `:state(invalid)`.
+     */
+    interface HTMLIrPhonePickerElement extends Components.IrPhonePicker, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLIrPhonePickerElementEventMap>(type: K, listener: (this: HTMLIrPhonePickerElement, ev: IrPhonePickerCustomEvent<HTMLIrPhonePickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLIrPhonePickerElementEventMap>(type: K, listener: (this: HTMLIrPhonePickerElement, ev: IrPhonePickerCustomEvent<HTMLIrPhonePickerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLIrPhonePickerElement: {
+        prototype: HTMLIrPhonePickerElement;
+        new (): HTMLIrPhonePickerElement;
     };
     interface HTMLIrPickerElementEventMap {
         "combobox-select": IrComboboxSelectEventDetail;
@@ -13683,6 +14323,27 @@ declare global {
     var HTMLIrPmsSearchElement: {
         prototype: HTMLIrPmsSearchElement;
         new (): HTMLIrPmsSearchElement;
+    };
+    interface HTMLIrPoiEditorDialogElementEventMap {
+        "poiDone": Poi;
+        "poiEditorClose": void;
+    }
+    /**
+     * Edits one point of interest of the city draft.
+     */
+    interface HTMLIrPoiEditorDialogElement extends Components.IrPoiEditorDialog, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLIrPoiEditorDialogElementEventMap>(type: K, listener: (this: HTMLIrPoiEditorDialogElement, ev: IrPoiEditorDialogCustomEvent<HTMLIrPoiEditorDialogElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLIrPoiEditorDialogElementEventMap>(type: K, listener: (this: HTMLIrPoiEditorDialogElement, ev: IrPoiEditorDialogCustomEvent<HTMLIrPoiEditorDialogElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLIrPoiEditorDialogElement: {
+        prototype: HTMLIrPoiEditorDialogElement;
+        new (): HTMLIrPoiEditorDialogElement;
     };
     interface HTMLIrPopoverElement extends Components.IrPopover, HTMLStencilElement {
     }
@@ -13939,7 +14600,8 @@ declare global {
     }
     /**
      * Google Hotels rate parity details for one property: the official website rate against the
-     * lowest reseller rate. Data-only (no fetching) so it can be reused outside the alert page.
+     * lowest reseller rate, and the smart discount that closes the gap. The rates come in as `item`; only the smart discount
+     * loads and saves by itself, with the ticket its host already set.
      */
     interface HTMLIrRateParityDrawerElement extends Components.IrRateParityDrawer, HTMLStencilElement {
         addEventListener<K extends keyof HTMLIrRateParityDrawerElementEventMap>(type: K, listener: (this: HTMLIrRateParityDrawerElement, ev: IrRateParityDrawerCustomEvent<HTMLIrRateParityDrawerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -14023,6 +14685,26 @@ declare global {
     var HTMLIrRectifierDrawerElement: {
         prototype: HTMLIrRectifierDrawerElement;
         new (): HTMLIrRectifierDrawerElement;
+    };
+    interface HTMLIrRemovalDialogElementEventMap {
+        "removalDialogClose": void;
+    }
+    /**
+     * Asks before anything is removed from a country or city draft.
+     */
+    interface HTMLIrRemovalDialogElement extends Components.IrRemovalDialog, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLIrRemovalDialogElementEventMap>(type: K, listener: (this: HTMLIrRemovalDialogElement, ev: IrRemovalDialogCustomEvent<HTMLIrRemovalDialogElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLIrRemovalDialogElementEventMap>(type: K, listener: (this: HTMLIrRemovalDialogElement, ev: IrRemovalDialogCustomEvent<HTMLIrRemovalDialogElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLIrRemovalDialogElement: {
+        prototype: HTMLIrRemovalDialogElement;
+        new (): HTMLIrRemovalDialogElement;
     };
     interface HTMLIrReservationInformationElementEventMap {
         "openSidebar": OpenSidebarEvent<any>;
@@ -14361,6 +15043,17 @@ declare global {
     var HTMLIrSidebarElement: {
         prototype: HTMLIrSidebarElement;
         new (): HTMLIrSidebarElement;
+    };
+    /**
+     * Smart discount settings of a property, which hotels know as the Direct Rate Optimizer: whether its direct price follows
+     * the lowest OTA price, and whether it matches it or by how many percent it stays under it. Its
+     * Save button stores them, and so does calling `save()` or submitting the form it is in or that `form` names.
+     */
+    interface HTMLIrSmartDiscountElement extends Components.IrSmartDiscount, HTMLStencilElement {
+    }
+    var HTMLIrSmartDiscountElement: {
+        prototype: HTMLIrSmartDiscountElement;
+        new (): HTMLIrSmartDiscountElement;
     };
     interface HTMLIrSpanElement extends Components.IrSpan, HTMLStencilElement {
     }
@@ -15294,6 +15987,7 @@ declare global {
         "ir-checkbox": HTMLIrCheckboxElement;
         "ir-checkboxes": HTMLIrCheckboxesElement;
         "ir-checkout-dialog": HTMLIrCheckoutDialogElement;
+        "ir-city-editor-drawer": HTMLIrCityEditorDrawerElement;
         "ir-city-ledger": HTMLIrCityLedgerElement;
         "ir-city-ledger-fiscal-documents": HTMLIrCityLedgerFiscalDocumentsElement;
         "ir-city-ledger-fiscal-documents-filters": HTMLIrCityLedgerFiscalDocumentsFiltersElement;
@@ -15307,6 +16001,7 @@ declare global {
         "ir-city-ledger-toolbar": HTMLIrCityLedgerToolbarElement;
         "ir-city-ledger-transaction-drawer": HTMLIrCityLedgerTransactionDrawerElement;
         "ir-city-ledger-transaction-form": HTMLIrCityLedgerTransactionFormElement;
+        "ir-city-pois-table": HTMLIrCityPoisTableElement;
         "ir-cl-adjustment-fields": HTMLIrClAdjustmentFieldsElement;
         "ir-cl-credit-note-fields": HTMLIrClCreditNoteFieldsElement;
         "ir-cl-credit-note-preview": HTMLIrClCreditNotePreviewElement;
@@ -15339,7 +16034,14 @@ declare global {
         "ir-column-autocomplete": HTMLIrColumnAutocompleteElement;
         "ir-combobox": HTMLIrComboboxElement;
         "ir-common": HTMLIrCommonElement;
+        "ir-coordinate-fields": HTMLIrCoordinateFieldsElement;
         "ir-copy-button": HTMLIrCopyButtonElement;
+        "ir-countries": HTMLIrCountriesElement;
+        "ir-countries-table": HTMLIrCountriesTableElement;
+        "ir-country-cities-table": HTMLIrCountryCitiesTableElement;
+        "ir-country-editor-drawer": HTMLIrCountryEditorDrawerElement;
+        "ir-country-editor-form": HTMLIrCountryEditorFormElement;
+        "ir-country-marketplaces-table": HTMLIrCountryMarketplacesTableElement;
         "ir-country-picker": HTMLIrCountryPickerElement;
         "ir-custom-button": HTMLIrCustomButtonElement;
         "ir-custom-date-range": HTMLIrCustomDateRangeElement;
@@ -15370,6 +16072,7 @@ declare global {
         "ir-drawer": HTMLIrDrawerElement;
         "ir-dropdown": HTMLIrDropdownElement;
         "ir-dropdown-item": HTMLIrDropdownItemElement;
+        "ir-editable-cell": HTMLIrEditableCellElement;
         "ir-empty-state": HTMLIrEmptyStateElement;
         "ir-events-log": HTMLIrEventsLogElement;
         "ir-events-log-drawer": HTMLIrEventsLogDrawerElement;
@@ -15446,6 +16149,7 @@ declare global {
         "ir-m-combobox": HTMLIrMComboboxElement;
         "ir-m-combobox-booking-item": HTMLIrMComboboxBookingItemElement;
         "ir-m-combobox-item": HTMLIrMComboboxItemElement;
+        "ir-marketplace-link-dialog": HTMLIrMarketplaceLinkDialogElement;
         "ir-meal-count-summary": HTMLIrMealCountSummaryElement;
         "ir-meal-guest-list": HTMLIrMealGuestListElement;
         "ir-meal-report": HTMLIrMealReportElement;
@@ -15481,7 +16185,9 @@ declare global {
         "ir-payment-summary": HTMLIrPaymentSummaryElement;
         "ir-payments-folio": HTMLIrPaymentsFolioElement;
         "ir-pdf-viewer": HTMLIrPdfViewerElement;
+        "ir-phone-country-list": HTMLIrPhoneCountryListElement;
         "ir-phone-input": HTMLIrPhoneInputElement;
+        "ir-phone-picker": HTMLIrPhonePickerElement;
         "ir-picker": HTMLIrPickerElement;
         "ir-picker-item": HTMLIrPickerItemElement;
         "ir-pickup": HTMLIrPickupElement;
@@ -15491,6 +16197,7 @@ declare global {
         "ir-pms-page": HTMLIrPmsPageElement;
         "ir-pms-payment-due-alert": HTMLIrPmsPaymentDueAlertElement;
         "ir-pms-search": HTMLIrPmsSearchElement;
+        "ir-poi-editor-dialog": HTMLIrPoiEditorDialogElement;
         "ir-popover": HTMLIrPopoverElement;
         "ir-preview-screen-dialog": HTMLIrPreviewScreenDialogElement;
         "ir-price-input": HTMLIrPriceInputElement;
@@ -15516,6 +16223,7 @@ declare global {
         "ir-reallocation-form": HTMLIrReallocationFormElement;
         "ir-rectifier": HTMLIrRectifierElement;
         "ir-rectifier-drawer": HTMLIrRectifierDrawerElement;
+        "ir-removal-dialog": HTMLIrRemovalDialogElement;
         "ir-reservation-information": HTMLIrReservationInformationElement;
         "ir-reset-password": HTMLIrResetPasswordElement;
         "ir-revenue-row": HTMLIrRevenueRowElement;
@@ -15542,6 +16250,7 @@ declare global {
         "ir-select": HTMLIrSelectElement;
         "ir-service-assignee-select": HTMLIrServiceAssigneeSelectElement;
         "ir-sidebar": HTMLIrSidebarElement;
+        "ir-smart-discount": HTMLIrSmartDiscountElement;
         "ir-span": HTMLIrSpanElement;
         "ir-spinner": HTMLIrSpinnerElement;
         "ir-stats-card": HTMLIrStatsCardElement;
@@ -17735,6 +18444,28 @@ declare namespace LocalJSX {
         "onCheckoutDialogClosed"?: (event: IrCheckoutDialogCustomEvent<CheckoutDialogCloseEvent>) => void;
         "open"?: boolean;
     }
+    /**
+     * Edits one city of the country draft. Hands the result back on Done; the country's Save persists it.
+     */
+    interface IrCityEditorDrawer {
+        /**
+          * The city to edit. The drawer is open while this is set.
+          * @default null
+         */
+        "city"?: City | null;
+        "countryGmtOffset"?: number | null;
+        /**
+          * The offsets a city can have of its own.
+          * @default []
+         */
+        "gmtOffsets"?: number[];
+        /**
+          * @default false
+         */
+        "isNew"?: boolean;
+        "onCityDone"?: (event: IrCityEditorDrawerCustomEvent<City>) => void;
+        "onCityEditorClose"?: (event: IrCityEditorDrawerCustomEvent<void>) => void;
+    }
     interface IrCityLedger {
         /**
           * @default null
@@ -18095,6 +18826,19 @@ declare namespace LocalJSX {
           * @default []
          */
         "unpaidInvoiceOptions"?: LinkedOption[];
+    }
+    interface IrCityPoisTable {
+        "onCreatePoi"?: (event: IrCityPoisTableCustomEvent<void>) => void;
+        "onEditPoi"?: (event: IrCityPoisTableCustomEvent<Poi>) => void;
+        /**
+          * A point of interest edited in the table itself, with the change applied.
+         */
+        "onPoiChange"?: (event: IrCityPoisTableCustomEvent<Poi>) => void;
+        "onRemovePoi"?: (event: IrCityPoisTableCustomEvent<Poi>) => void;
+        /**
+          * @default []
+         */
+        "pois"?: Poi[];
     }
     interface IrClAdjustmentFields {
         /**
@@ -18474,8 +19218,120 @@ declare namespace LocalJSX {
          */
         "extraResources"?: string;
     }
+    /**
+     * Latitude and longitude inputs with a link to the spot on Google Maps, shared by the city and point of interest forms.
+     */
+    interface IrCoordinateFields {
+        "latitude"?: number | null;
+        "longitude"?: number | null;
+        /**
+          * Carries only what changed: one axis, or both from a link. Null when the text is not a number.
+         */
+        "onCoordinatesChange"?: (event: IrCoordinateFieldsCustomEvent<CoordinatesChange>) => void;
+    }
     interface IrCopyButton {
         "text"?: string;
+    }
+    interface IrCountries {
+        /**
+          * Overrides the default API base URL.
+         */
+        "baseurl"?: string;
+        /**
+          * Two-letter language code used for translations.
+          * @default 'en'
+         */
+        "language"?: string;
+        /**
+          * Authentication token issued by the PMS backend. Nothing loads until it is set.
+         */
+        "ticket"?: string;
+    }
+    interface IrCountriesTable {
+        /**
+          * @default []
+         */
+        "countries"?: Country[];
+        "onCountryChange"?: (event: IrCountriesTableCustomEvent<CountryChange>) => void;
+        "onEditCountry"?: (event: IrCountriesTableCustomEvent<Country>) => void;
+        /**
+          * The lists the offset, currency and naming columns pick from.
+         */
+        "setup"?: CountrySetup;
+    }
+    interface IrCountryCitiesTable {
+        /**
+          * @default []
+         */
+        "cities"?: City[];
+        /**
+          * Shown for the cities that follow their country's offset.
+         */
+        "countryGmtOffset"?: number | null;
+        /**
+          * The offsets a city can have of its own.
+          * @default []
+         */
+        "gmtOffsets"?: number[];
+        /**
+          * A city edited in the table itself, with the change applied.
+         */
+        "onCityChange"?: (event: IrCountryCitiesTableCustomEvent<City>) => void;
+        "onCreateCity"?: (event: IrCountryCitiesTableCustomEvent<void>) => void;
+        "onEditCity"?: (event: IrCountryCitiesTableCustomEvent<City>) => void;
+        "onRemoveCity"?: (event: IrCountryCitiesTableCustomEvent<City>) => void;
+    }
+    /**
+     * The country editor. Owns the draft: nothing reaches the page until Save succeeds.
+     */
+    interface IrCountryEditorDrawer {
+        /**
+          * Every saved country, to show which ones share a marketplace.
+          * @default []
+         */
+        "countries"?: Country[];
+        /**
+          * The country to edit. Leave empty to create one.
+          * @default null
+         */
+        "country"?: Country | null;
+        "onCountryEditorClose"?: (event: IrCountryEditorDrawerCustomEvent<void>) => void;
+        /**
+          * The country as saved, or null when it has to be read again: see `CountriesService.saveCountry`.
+         */
+        "onCountrySaved"?: (event: IrCountryEditorDrawerCustomEvent<Country | null>) => void;
+        /**
+          * @default false
+         */
+        "open"?: boolean;
+        "setup"?: CountrySetup;
+    }
+    /**
+     * The country's own fields. Controlled: the drawer owns the draft and handles the submit.
+     */
+    interface IrCountryEditorForm {
+        "country"?: Country;
+        "formId"?: string;
+        "onCountryFieldChange"?: (event: IrCountryEditorFormCustomEvent<Partial<Country>>) => void;
+        "onCountryFormSubmit"?: (event: IrCountryEditorFormCustomEvent<void>) => void;
+        "setup"?: CountrySetup;
+    }
+    interface IrCountryMarketplacesTable {
+        /**
+          * @default []
+         */
+        "marketplaces"?: LinkedMarketplace[];
+        "onLinkMarketplace"?: (event: IrCountryMarketplacesTableCustomEvent<void>) => void;
+        /**
+          * A marketplace renamed in the table itself.
+         */
+        "onMarketplaceChange"?: (event: IrCountryMarketplacesTableCustomEvent<Marketplace>) => void;
+        "onUnlinkMarketplace"?: (event: IrCountryMarketplacesTableCustomEvent<Marketplace>) => void;
+        /**
+          * Every saved marketplace, linked or not. Their names cannot be given to another one.
+          * @default []
+         */
+        "savedMarketplaces"?: Marketplace[];
     }
     interface IrCountryPicker {
         /**
@@ -19324,7 +20180,7 @@ declare namespace LocalJSX {
          */
         "onIrDialogAfterShow"?: (event: IrDialogCustomEvent<void>) => void;
         /**
-          * Emitted when the dialog is requested to close. Calling event.preventDefault() will prevent the dialog from closing. You can inspect event.detail.source to see which element caused the dialog to close. If the source is the dialog element itself, the user has pressed Escape or the dialog has been closed programmatically. Avoid using this unless closing the dialog will result in destructive behavior such as data loss.
+          * Emitted once each time the dialog is requested to close. Calling event.preventDefault() will prevent the dialog from closing. You can inspect event.detail.source to see which element caused the dialog to close. If the source is the dialog element itself, the user has pressed Escape or the dialog has been closed programmatically. Avoid using this unless closing the dialog will result in destructive behavior such as data loss.
          */
         "onIrDialogHide"?: (event: IrDialogCustomEvent<{ source: Element }>) => void;
         /**
@@ -19332,7 +20188,7 @@ declare namespace LocalJSX {
          */
         "onIrDialogShow"?: (event: IrDialogCustomEvent<void>) => void;
         /**
-          * Indicates whether or not the dialog is open. Toggle this attribute to show and hide the dialog.
+          * Indicates whether or not the dialog is open. Toggle this attribute to show and hide the dialog. It goes back to `false` by itself when the user dismisses the dialog.
          */
         "open"?: boolean;
         /**
@@ -19379,9 +20235,9 @@ declare namespace LocalJSX {
           * When enabled, the drawer will be closed when the user clicks outside of it.
           * @default true
          */
-        "lightDismiss"?: NativeDrawer['lightDismiss'];
+        "lightDismiss"?: boolean;
         /**
-          * Emitted when the drawer is requesting to close. Calling event.preventDefault() will prevent the drawer from closing. You can inspect event.detail.source to see which element caused the drawer to close. If the source is the drawer element itself, the user has pressed Escape or the drawer has been closed programmatically. Avoid using this unless closing the drawer will result in destructive behavior such as data loss.
+          * Emitted once each time the drawer is requesting to close. Calling event.preventDefault() will prevent the drawer from closing. You can inspect event.detail.source to see which element caused the drawer to close. If the source is the drawer element itself, the user has pressed Escape or the drawer has been closed programmatically. Avoid using this unless closing the drawer will result in destructive behavior such as data loss.
          */
         "onDrawerHide"?: (event: IrDrawerCustomEvent<{ source: Element }>) => void;
         /**
@@ -19389,9 +20245,9 @@ declare namespace LocalJSX {
          */
         "onDrawerShow"?: (event: IrDrawerCustomEvent<void>) => void;
         /**
-          * Indicates whether or not the drawer is open. Toggle this attribute to show and hide the drawer.
+          * Indicates whether or not the drawer is open. Toggle this attribute to show and hide the drawer. It goes back to `false` by itself when the user dismisses the drawer.
          */
-        "open"?: NativeDrawer['open'];
+        "open"?: boolean;
         /**
           * The direction from which the drawer will open.
           * @default 'end'
@@ -19400,7 +20256,7 @@ declare namespace LocalJSX {
         /**
           * Disables the header. This will also remove the default close button.
          */
-        "withoutHeader"?: NativeDrawer['withoutHeader'];
+        "withoutHeader"?: boolean;
     }
     interface IrDropdown {
         /**
@@ -19447,6 +20303,39 @@ declare namespace LocalJSX {
           * Required value for the option
          */
         "value": string;
+    }
+    /**
+     * A table cell that turns into a control once clicked: a text field, a list, a calendar, or your own `editor`.
+     * Enter, F2, Space, or simply typing over it, open it too, as in a spreadsheet.
+     * Leaving the cell commits. Enter also opens the cell below, Tab the next one, and Shift goes the other way.
+     * Escape drops the edit. `grid-navigation.ts` adds the arrow keys to a table.
+     * @cssstate editing - The cell is open.
+     * @cssstate invalid - The cell holds a value that was refused.
+     * @cssstate blank - The cell has no value.
+     */
+    interface IrEditableCell {
+        /**
+          * The control the cell turns into: `inputEditor()`, `selectEditor()`, `dateEditor()` or your own. A text field by default.
+          * @default TEXT_EDITOR
+         */
+        "editor"?: CellEditor;
+        /**
+          * Name of the field, usually the column header.
+         */
+        "label": string;
+        /**
+          * The new value, trimmed. Not emitted when nothing changed.
+         */
+        "onCellCommit"?: (event: IrEditableCellCustomEvent<string>) => void;
+        /**
+          * Whether a value can be committed. One that cannot stays open and is marked invalid.
+         */
+        "validate"?: (value: string) => boolean;
+        /**
+          * The value to edit, as text.
+          * @default ''
+         */
+        "value"?: string;
     }
     interface IrEmptyState {
         "message"?: string;
@@ -21009,6 +21898,25 @@ declare namespace LocalJSX {
          */
         "value": string;
     }
+    /**
+     * Links the country to a marketplace: an existing one, or a new one created from its name.
+     */
+    interface IrMarketplaceLinkDialog {
+        /**
+          * Marketplaces the country is not linked to yet.
+          * @default []
+         */
+        "available"?: Marketplace[];
+        /**
+          * The name of the marketplace to link. Whoever listens decides whether it already exists.
+         */
+        "onMarketplaceChosen"?: (event: IrMarketplaceLinkDialogCustomEvent<string>) => void;
+        "onMarketplaceDialogClose"?: (event: IrMarketplaceLinkDialogCustomEvent<void>) => void;
+        /**
+          * @default false
+         */
+        "open"?: boolean;
+    }
     interface IrMealCountSummary {
         /**
           * @default []
@@ -21676,6 +22584,29 @@ declare namespace LocalJSX {
          */
         "workerSrc"?: string;
     }
+    /**
+     * The searchable list `ir-phone-picker` opens. It is only in the page while open, so a closed picker
+     * costs no rows, and typing a phone number never renders this list again.
+     */
+    interface IrPhoneCountryList {
+        /**
+          * The countries to choose from.
+          * @default []
+         */
+        "countries"?: ICountry[];
+        /**
+          * Fires when the user gives up with Escape.
+         */
+        "onCountry-cancel"?: (event: IrPhoneCountryListCustomEvent<void>) => void;
+        /**
+          * Fires with the country the user picked.
+         */
+        "onCountry-pick"?: (event: IrPhoneCountryListCustomEvent<ICountry>) => void;
+        /**
+          * The country the number belongs to now.
+         */
+        "selected"?: ICountry;
+    }
     interface IrPhoneInput {
         /**
           * Auth ApiClient used by the booking service (if needed).
@@ -21736,6 +22667,78 @@ declare namespace LocalJSX {
         "testId"?: string;
         /**
           * Initial phone number value.
+          * @default ''
+         */
+        "value"?: string;
+    }
+    /**
+     * A phone number field that finds the country by itself: type or paste a full number and the flag follows.
+     * Works in a native `<form>` (value, validation, reset, disabled fieldsets) and inside `ir-validator` with
+     * `value-event="phone-change"`. Style it by part, or by state: `:state(open)`, `:state(filled)`, `:state(invalid)`.
+     */
+    interface IrPhonePicker {
+        /**
+          * The countries to choose from.
+          * @default []
+         */
+        "countries"?: ICountry[];
+        /**
+          * ISO code of the selected country. Follows the number as it is typed.
+         */
+        "countryCode"?: string;
+        /**
+          * Whether the field is disabled.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Help text under the field.
+         */
+        "hint"?: string;
+        /**
+          * Visible label.
+         */
+        "label"?: string;
+        /**
+          * The name the number is submitted under.
+         */
+        "name"?: string;
+        /**
+          * Fires each time the user changes the number or its country.
+         */
+        "onPhone-change"?: (event: IrPhonePickerCustomEvent<PhonePickerChangeDetail>) => void;
+        /**
+          * Fires when the country changes, picked from the list or found in the number.
+         */
+        "onPhone-country-change"?: (event: IrPhonePickerCustomEvent<PhonePickerChangeDetail>) => void;
+        /**
+          * Fires when the country list closes.
+         */
+        "onPhone-list-close"?: (event: IrPhonePickerCustomEvent<void>) => void;
+        /**
+          * Fires when the country list opens.
+         */
+        "onPhone-list-open"?: (event: IrPhonePickerCustomEvent<void>) => void;
+        /**
+          * Text shown while the field is empty.
+         */
+        "placeholder"?: string;
+        /**
+          * Whether a form needs this number before it can be submitted.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * The field's size.
+          * @default 's'
+         */
+        "size"?: NativeWaInput['size'];
+        /**
+          * The full number in E.164 form. A local number is accepted too, and is read in `countryCode`.
           * @default ''
          */
         "value"?: string;
@@ -21900,6 +22903,22 @@ declare namespace LocalJSX {
         "onCombobox-select"?: (event: IrPmsSearchCustomEvent<IrComboboxSelectEventDetail>) => void;
         "propertyid"?: string;
         "ticket"?: string;
+    }
+    /**
+     * Edits one point of interest of the city draft.
+     */
+    interface IrPoiEditorDialog {
+        /**
+          * @default false
+         */
+        "isNew"?: boolean;
+        "onPoiDone"?: (event: IrPoiEditorDialogCustomEvent<Poi>) => void;
+        "onPoiEditorClose"?: (event: IrPoiEditorDialogCustomEvent<void>) => void;
+        /**
+          * The point of interest to edit. The dialog is open while this is set.
+          * @default null
+         */
+        "poi"?: Poi | null;
     }
     interface IrPopover {
         /**
@@ -22375,13 +23394,19 @@ declare namespace LocalJSX {
          */
         "propertyid"?: number;
         /**
+          * The alert's size: its text, padding, icons and buttons.
+          * @default 's'
+         */
+        "size"?: NativeCallout['size'];
+        /**
           * Authentication token issued by the PMS backend.
          */
         "ticket"?: string;
     }
     /**
      * Google Hotels rate parity details for one property: the official website rate against the
-     * lowest reseller rate. Data-only (no fetching) so it can be reused outside the alert page.
+     * lowest reseller rate, and the smart discount that closes the gap. The rates come in as `item`; only the smart discount
+     * loads and saves by itself, with the ticket its host already set.
      */
     interface IrRateParityDrawer {
         /**
@@ -22420,6 +23445,17 @@ declare namespace LocalJSX {
     interface IrRectifierDrawer {
         "onCloseDrawer"?: (event: IrRectifierDrawerCustomEvent<void>) => void;
         "open"?: boolean;
+    }
+    /**
+     * Asks before anything is removed from a country or city draft.
+     */
+    interface IrRemovalDialog {
+        "onRemovalDialogClose"?: (event: IrRemovalDialogCustomEvent<void>) => void;
+        /**
+          * The removal waiting for an answer. The dialog is open while this is set.
+          * @default null
+         */
+        "removal"?: Removal | null;
     }
     interface IrReservationInformation {
         "booking"?: Booking;
@@ -22901,6 +23937,48 @@ declare namespace LocalJSX {
           * Inline styles applied to the sidebar container.
          */
         "sidebarStyles"?: Partial<CSSStyleDeclaration>;
+    }
+    /**
+     * Smart discount settings of a property, which hotels know as the Direct Rate Optimizer: whether its direct price follows
+     * the lowest OTA price, and whether it matches it or by how many percent it stays under it. Its
+     * Save button stores them, and so does calling `save()` or submitting the form it is in or that `form` names.
+     */
+    interface IrSmartDiscount {
+        /**
+          * The card's look, as on `wa-card`. The default has no visible border, background or shadow.
+          * @default 'plain'
+         */
+        "appearance"?: WaCard['appearance'];
+        /**
+          * API base URL override.
+         */
+        "baseurl"?: string;
+        /**
+          * Id of the form whose submission saves the settings. Without it, the form around the component does, if there is one.
+         */
+        "form"?: string;
+        /**
+          * Leaves the switch out: saving then always turns the discount on.
+          * @default false
+         */
+        "hideSwitch"?: boolean;
+        /**
+          * Title of the card. Without it, the card has none.
+         */
+        "label"?: string;
+        /**
+          * Two-letter language code used for translations and API locale.
+          * @default ''
+         */
+        "language"?: string;
+        /**
+          * ID of the property (hotel) the settings belong to.
+         */
+        "propertyid"?: number;
+        /**
+          * Authentication token issued by the PMS backend. Leave it out inside a component that already set one.
+         */
+        "ticket"?: string;
     }
     interface IrSpan {
         "text"?: any;
@@ -24814,6 +25892,10 @@ declare namespace LocalJSX {
         "open": boolean;
         "identifier": string;
     }
+    interface IrCityEditorDrawerAttributes {
+        "isNew": boolean;
+        "countryGmtOffset": number | null;
+    }
     interface IrCityLedgerAttributes {
         "ticket": string;
         "p": string;
@@ -25060,8 +26142,26 @@ declare namespace LocalJSX {
         "extraResources": string;
         "disableResourceInjection": boolean;
     }
+    interface IrCoordinateFieldsAttributes {
+        "latitude": number | null;
+        "longitude": number | null;
+    }
     interface IrCopyButtonAttributes {
         "text": string;
+    }
+    interface IrCountriesAttributes {
+        "ticket": string;
+        "baseurl": string;
+        "language": string;
+    }
+    interface IrCountryCitiesTableAttributes {
+        "countryGmtOffset": number | null;
+    }
+    interface IrCountryEditorDrawerAttributes {
+        "open": boolean;
+    }
+    interface IrCountryEditorFormAttributes {
+        "formId": string;
     }
     interface IrCountryPickerAttributes {
         "placeholder": string;
@@ -25259,11 +26359,11 @@ declare namespace LocalJSX {
         "minDate": string;
     }
     interface IrDrawerAttributes {
-        "open": NativeDrawer['open'];
+        "open": boolean;
         "label": NativeDrawer['label'];
         "placement": NativeDrawer['placement'];
-        "withoutHeader": NativeDrawer['withoutHeader'];
-        "lightDismiss": NativeDrawer['lightDismiss'];
+        "withoutHeader": boolean;
+        "lightDismiss": boolean;
     }
     interface IrDropdownAttributes {
         "value": string;
@@ -25275,6 +26375,10 @@ declare namespace LocalJSX {
         "label": string;
         "html_content": string;
         "hidden": boolean;
+    }
+    interface IrEditableCellAttributes {
+        "label": string;
+        "value": string;
     }
     interface IrEmptyStateAttributes {
         "message": string;
@@ -25689,6 +26793,9 @@ declare namespace LocalJSX {
         "html_content": string;
         "hidden": boolean;
     }
+    interface IrMarketplaceLinkDialogAttributes {
+        "open": boolean;
+    }
     interface IrMealReportAttributes {
         "ticket": string;
         "propertyid": number;
@@ -25869,6 +26976,17 @@ declare namespace LocalJSX {
         "testId": string;
         "floatingLabel": boolean;
     }
+    interface IrPhonePickerAttributes {
+        "value": string;
+        "countryCode": string;
+        "label": string;
+        "hint": string;
+        "placeholder": string;
+        "size": NativeWaInput['size'];
+        "name": string;
+        "required": boolean;
+        "disabled": boolean;
+    }
     interface IrPickerAttributes {
         "value": string;
         "loading": boolean;
@@ -25916,6 +27034,9 @@ declare namespace LocalJSX {
         "propertyid": string;
         "ticket": string;
         "language": string;
+    }
+    interface IrPoiEditorDialogAttributes {
+        "isNew": boolean;
     }
     interface IrPopoverAttributes {
         "content": string;
@@ -26014,6 +27135,7 @@ declare namespace LocalJSX {
         "language": string;
         "baseurl": string;
         "cacheDays": number;
+        "size": NativeCallout['size'];
     }
     interface IrRateParityDrawerAttributes {
         "open": boolean;
@@ -26175,6 +27297,16 @@ declare namespace LocalJSX {
         "open": boolean;
         "label": string;
         "preventClose": boolean;
+    }
+    interface IrSmartDiscountAttributes {
+        "ticket": string;
+        "propertyid": number;
+        "language": string;
+        "baseurl": string;
+        "form": string;
+        "label": string;
+        "appearance": WaCard['appearance'];
+        "hideSwitch": boolean;
     }
     interface IrSpanAttributes {
         "text": string;
@@ -26598,6 +27730,7 @@ declare namespace LocalJSX {
         "ir-checkbox": Omit<IrCheckbox, keyof IrCheckboxAttributes> & { [K in keyof IrCheckbox & keyof IrCheckboxAttributes]?: IrCheckbox[K] } & { [K in keyof IrCheckbox & keyof IrCheckboxAttributes as `attr:${K}`]?: IrCheckboxAttributes[K] } & { [K in keyof IrCheckbox & keyof IrCheckboxAttributes as `prop:${K}`]?: IrCheckbox[K] };
         "ir-checkboxes": IrCheckboxes;
         "ir-checkout-dialog": Omit<IrCheckoutDialog, keyof IrCheckoutDialogAttributes> & { [K in keyof IrCheckoutDialog & keyof IrCheckoutDialogAttributes]?: IrCheckoutDialog[K] } & { [K in keyof IrCheckoutDialog & keyof IrCheckoutDialogAttributes as `attr:${K}`]?: IrCheckoutDialogAttributes[K] } & { [K in keyof IrCheckoutDialog & keyof IrCheckoutDialogAttributes as `prop:${K}`]?: IrCheckoutDialog[K] };
+        "ir-city-editor-drawer": Omit<IrCityEditorDrawer, keyof IrCityEditorDrawerAttributes> & { [K in keyof IrCityEditorDrawer & keyof IrCityEditorDrawerAttributes]?: IrCityEditorDrawer[K] } & { [K in keyof IrCityEditorDrawer & keyof IrCityEditorDrawerAttributes as `attr:${K}`]?: IrCityEditorDrawerAttributes[K] } & { [K in keyof IrCityEditorDrawer & keyof IrCityEditorDrawerAttributes as `prop:${K}`]?: IrCityEditorDrawer[K] };
         "ir-city-ledger": Omit<IrCityLedger, keyof IrCityLedgerAttributes> & { [K in keyof IrCityLedger & keyof IrCityLedgerAttributes]?: IrCityLedger[K] } & { [K in keyof IrCityLedger & keyof IrCityLedgerAttributes as `attr:${K}`]?: IrCityLedgerAttributes[K] } & { [K in keyof IrCityLedger & keyof IrCityLedgerAttributes as `prop:${K}`]?: IrCityLedger[K] };
         "ir-city-ledger-fiscal-documents": Omit<IrCityLedgerFiscalDocuments, keyof IrCityLedgerFiscalDocumentsAttributes> & { [K in keyof IrCityLedgerFiscalDocuments & keyof IrCityLedgerFiscalDocumentsAttributes]?: IrCityLedgerFiscalDocuments[K] } & { [K in keyof IrCityLedgerFiscalDocuments & keyof IrCityLedgerFiscalDocumentsAttributes as `attr:${K}`]?: IrCityLedgerFiscalDocumentsAttributes[K] } & { [K in keyof IrCityLedgerFiscalDocuments & keyof IrCityLedgerFiscalDocumentsAttributes as `prop:${K}`]?: IrCityLedgerFiscalDocuments[K] };
         "ir-city-ledger-fiscal-documents-filters": IrCityLedgerFiscalDocumentsFilters;
@@ -26611,6 +27744,7 @@ declare namespace LocalJSX {
         "ir-city-ledger-toolbar": Omit<IrCityLedgerToolbar, keyof IrCityLedgerToolbarAttributes> & { [K in keyof IrCityLedgerToolbar & keyof IrCityLedgerToolbarAttributes]?: IrCityLedgerToolbar[K] } & { [K in keyof IrCityLedgerToolbar & keyof IrCityLedgerToolbarAttributes as `attr:${K}`]?: IrCityLedgerToolbarAttributes[K] } & { [K in keyof IrCityLedgerToolbar & keyof IrCityLedgerToolbarAttributes as `prop:${K}`]?: IrCityLedgerToolbar[K] };
         "ir-city-ledger-transaction-drawer": Omit<IrCityLedgerTransactionDrawer, keyof IrCityLedgerTransactionDrawerAttributes> & { [K in keyof IrCityLedgerTransactionDrawer & keyof IrCityLedgerTransactionDrawerAttributes]?: IrCityLedgerTransactionDrawer[K] } & { [K in keyof IrCityLedgerTransactionDrawer & keyof IrCityLedgerTransactionDrawerAttributes as `attr:${K}`]?: IrCityLedgerTransactionDrawerAttributes[K] } & { [K in keyof IrCityLedgerTransactionDrawer & keyof IrCityLedgerTransactionDrawerAttributes as `prop:${K}`]?: IrCityLedgerTransactionDrawer[K] };
         "ir-city-ledger-transaction-form": Omit<IrCityLedgerTransactionForm, keyof IrCityLedgerTransactionFormAttributes> & { [K in keyof IrCityLedgerTransactionForm & keyof IrCityLedgerTransactionFormAttributes]?: IrCityLedgerTransactionForm[K] } & { [K in keyof IrCityLedgerTransactionForm & keyof IrCityLedgerTransactionFormAttributes as `attr:${K}`]?: IrCityLedgerTransactionFormAttributes[K] } & { [K in keyof IrCityLedgerTransactionForm & keyof IrCityLedgerTransactionFormAttributes as `prop:${K}`]?: IrCityLedgerTransactionForm[K] };
+        "ir-city-pois-table": IrCityPoisTable;
         "ir-cl-adjustment-fields": Omit<IrClAdjustmentFields, keyof IrClAdjustmentFieldsAttributes> & { [K in keyof IrClAdjustmentFields & keyof IrClAdjustmentFieldsAttributes]?: IrClAdjustmentFields[K] } & { [K in keyof IrClAdjustmentFields & keyof IrClAdjustmentFieldsAttributes as `attr:${K}`]?: IrClAdjustmentFieldsAttributes[K] } & { [K in keyof IrClAdjustmentFields & keyof IrClAdjustmentFieldsAttributes as `prop:${K}`]?: IrClAdjustmentFields[K] };
         "ir-cl-credit-note-fields": Omit<IrClCreditNoteFields, keyof IrClCreditNoteFieldsAttributes> & { [K in keyof IrClCreditNoteFields & keyof IrClCreditNoteFieldsAttributes]?: IrClCreditNoteFields[K] } & { [K in keyof IrClCreditNoteFields & keyof IrClCreditNoteFieldsAttributes as `attr:${K}`]?: IrClCreditNoteFieldsAttributes[K] } & { [K in keyof IrClCreditNoteFields & keyof IrClCreditNoteFieldsAttributes as `prop:${K}`]?: IrClCreditNoteFields[K] };
         "ir-cl-credit-note-preview": Omit<IrClCreditNotePreview, keyof IrClCreditNotePreviewAttributes> & { [K in keyof IrClCreditNotePreview & keyof IrClCreditNotePreviewAttributes]?: IrClCreditNotePreview[K] } & { [K in keyof IrClCreditNotePreview & keyof IrClCreditNotePreviewAttributes as `attr:${K}`]?: IrClCreditNotePreviewAttributes[K] } & { [K in keyof IrClCreditNotePreview & keyof IrClCreditNotePreviewAttributes as `prop:${K}`]?: IrClCreditNotePreview[K] };
@@ -26643,7 +27777,14 @@ declare namespace LocalJSX {
         "ir-column-autocomplete": Omit<IrColumnAutocomplete, keyof IrColumnAutocompleteAttributes> & { [K in keyof IrColumnAutocomplete & keyof IrColumnAutocompleteAttributes]?: IrColumnAutocomplete[K] } & { [K in keyof IrColumnAutocomplete & keyof IrColumnAutocompleteAttributes as `attr:${K}`]?: IrColumnAutocompleteAttributes[K] } & { [K in keyof IrColumnAutocomplete & keyof IrColumnAutocompleteAttributes as `prop:${K}`]?: IrColumnAutocomplete[K] };
         "ir-combobox": Omit<IrCombobox, keyof IrComboboxAttributes> & { [K in keyof IrCombobox & keyof IrComboboxAttributes]?: IrCombobox[K] } & { [K in keyof IrCombobox & keyof IrComboboxAttributes as `attr:${K}`]?: IrComboboxAttributes[K] } & { [K in keyof IrCombobox & keyof IrComboboxAttributes as `prop:${K}`]?: IrCombobox[K] };
         "ir-common": Omit<IrCommon, keyof IrCommonAttributes> & { [K in keyof IrCommon & keyof IrCommonAttributes]?: IrCommon[K] } & { [K in keyof IrCommon & keyof IrCommonAttributes as `attr:${K}`]?: IrCommonAttributes[K] } & { [K in keyof IrCommon & keyof IrCommonAttributes as `prop:${K}`]?: IrCommon[K] };
+        "ir-coordinate-fields": Omit<IrCoordinateFields, keyof IrCoordinateFieldsAttributes> & { [K in keyof IrCoordinateFields & keyof IrCoordinateFieldsAttributes]?: IrCoordinateFields[K] } & { [K in keyof IrCoordinateFields & keyof IrCoordinateFieldsAttributes as `attr:${K}`]?: IrCoordinateFieldsAttributes[K] } & { [K in keyof IrCoordinateFields & keyof IrCoordinateFieldsAttributes as `prop:${K}`]?: IrCoordinateFields[K] };
         "ir-copy-button": Omit<IrCopyButton, keyof IrCopyButtonAttributes> & { [K in keyof IrCopyButton & keyof IrCopyButtonAttributes]?: IrCopyButton[K] } & { [K in keyof IrCopyButton & keyof IrCopyButtonAttributes as `attr:${K}`]?: IrCopyButtonAttributes[K] } & { [K in keyof IrCopyButton & keyof IrCopyButtonAttributes as `prop:${K}`]?: IrCopyButton[K] };
+        "ir-countries": Omit<IrCountries, keyof IrCountriesAttributes> & { [K in keyof IrCountries & keyof IrCountriesAttributes]?: IrCountries[K] } & { [K in keyof IrCountries & keyof IrCountriesAttributes as `attr:${K}`]?: IrCountriesAttributes[K] } & { [K in keyof IrCountries & keyof IrCountriesAttributes as `prop:${K}`]?: IrCountries[K] };
+        "ir-countries-table": IrCountriesTable;
+        "ir-country-cities-table": Omit<IrCountryCitiesTable, keyof IrCountryCitiesTableAttributes> & { [K in keyof IrCountryCitiesTable & keyof IrCountryCitiesTableAttributes]?: IrCountryCitiesTable[K] } & { [K in keyof IrCountryCitiesTable & keyof IrCountryCitiesTableAttributes as `attr:${K}`]?: IrCountryCitiesTableAttributes[K] } & { [K in keyof IrCountryCitiesTable & keyof IrCountryCitiesTableAttributes as `prop:${K}`]?: IrCountryCitiesTable[K] };
+        "ir-country-editor-drawer": Omit<IrCountryEditorDrawer, keyof IrCountryEditorDrawerAttributes> & { [K in keyof IrCountryEditorDrawer & keyof IrCountryEditorDrawerAttributes]?: IrCountryEditorDrawer[K] } & { [K in keyof IrCountryEditorDrawer & keyof IrCountryEditorDrawerAttributes as `attr:${K}`]?: IrCountryEditorDrawerAttributes[K] } & { [K in keyof IrCountryEditorDrawer & keyof IrCountryEditorDrawerAttributes as `prop:${K}`]?: IrCountryEditorDrawer[K] };
+        "ir-country-editor-form": Omit<IrCountryEditorForm, keyof IrCountryEditorFormAttributes> & { [K in keyof IrCountryEditorForm & keyof IrCountryEditorFormAttributes]?: IrCountryEditorForm[K] } & { [K in keyof IrCountryEditorForm & keyof IrCountryEditorFormAttributes as `attr:${K}`]?: IrCountryEditorFormAttributes[K] } & { [K in keyof IrCountryEditorForm & keyof IrCountryEditorFormAttributes as `prop:${K}`]?: IrCountryEditorForm[K] };
+        "ir-country-marketplaces-table": IrCountryMarketplacesTable;
         "ir-country-picker": Omit<IrCountryPicker, keyof IrCountryPickerAttributes> & { [K in keyof IrCountryPicker & keyof IrCountryPickerAttributes]?: IrCountryPicker[K] } & { [K in keyof IrCountryPicker & keyof IrCountryPickerAttributes as `attr:${K}`]?: IrCountryPickerAttributes[K] } & { [K in keyof IrCountryPicker & keyof IrCountryPickerAttributes as `prop:${K}`]?: IrCountryPicker[K] };
         "ir-custom-button": Omit<IrCustomButton, keyof IrCustomButtonAttributes> & { [K in keyof IrCustomButton & keyof IrCustomButtonAttributes]?: IrCustomButton[K] } & { [K in keyof IrCustomButton & keyof IrCustomButtonAttributes as `attr:${K}`]?: IrCustomButtonAttributes[K] } & { [K in keyof IrCustomButton & keyof IrCustomButtonAttributes as `prop:${K}`]?: IrCustomButton[K] };
         "ir-custom-date-range": Omit<IrCustomDateRange, keyof IrCustomDateRangeAttributes> & { [K in keyof IrCustomDateRange & keyof IrCustomDateRangeAttributes]?: IrCustomDateRange[K] } & { [K in keyof IrCustomDateRange & keyof IrCustomDateRangeAttributes as `attr:${K}`]?: IrCustomDateRangeAttributes[K] } & { [K in keyof IrCustomDateRange & keyof IrCustomDateRangeAttributes as `prop:${K}`]?: IrCustomDateRange[K] };
@@ -26674,6 +27815,7 @@ declare namespace LocalJSX {
         "ir-drawer": Omit<IrDrawer, keyof IrDrawerAttributes> & { [K in keyof IrDrawer & keyof IrDrawerAttributes]?: IrDrawer[K] } & { [K in keyof IrDrawer & keyof IrDrawerAttributes as `attr:${K}`]?: IrDrawerAttributes[K] } & { [K in keyof IrDrawer & keyof IrDrawerAttributes as `prop:${K}`]?: IrDrawer[K] };
         "ir-dropdown": Omit<IrDropdown, keyof IrDropdownAttributes> & { [K in keyof IrDropdown & keyof IrDropdownAttributes]?: IrDropdown[K] } & { [K in keyof IrDropdown & keyof IrDropdownAttributes as `attr:${K}`]?: IrDropdownAttributes[K] } & { [K in keyof IrDropdown & keyof IrDropdownAttributes as `prop:${K}`]?: IrDropdown[K] };
         "ir-dropdown-item": Omit<IrDropdownItem, keyof IrDropdownItemAttributes> & { [K in keyof IrDropdownItem & keyof IrDropdownItemAttributes]?: IrDropdownItem[K] } & { [K in keyof IrDropdownItem & keyof IrDropdownItemAttributes as `attr:${K}`]?: IrDropdownItemAttributes[K] } & { [K in keyof IrDropdownItem & keyof IrDropdownItemAttributes as `prop:${K}`]?: IrDropdownItem[K] } & OneOf<"value", IrDropdownItem["value"], IrDropdownItemAttributes["value"]>;
+        "ir-editable-cell": Omit<IrEditableCell, keyof IrEditableCellAttributes> & { [K in keyof IrEditableCell & keyof IrEditableCellAttributes]?: IrEditableCell[K] } & { [K in keyof IrEditableCell & keyof IrEditableCellAttributes as `attr:${K}`]?: IrEditableCellAttributes[K] } & { [K in keyof IrEditableCell & keyof IrEditableCellAttributes as `prop:${K}`]?: IrEditableCell[K] } & OneOf<"label", IrEditableCell["label"], IrEditableCellAttributes["label"]>;
         "ir-empty-state": Omit<IrEmptyState, keyof IrEmptyStateAttributes> & { [K in keyof IrEmptyState & keyof IrEmptyStateAttributes]?: IrEmptyState[K] } & { [K in keyof IrEmptyState & keyof IrEmptyStateAttributes as `attr:${K}`]?: IrEmptyStateAttributes[K] } & { [K in keyof IrEmptyState & keyof IrEmptyStateAttributes as `prop:${K}`]?: IrEmptyState[K] };
         "ir-events-log": IrEventsLog;
         "ir-events-log-drawer": Omit<IrEventsLogDrawer, keyof IrEventsLogDrawerAttributes> & { [K in keyof IrEventsLogDrawer & keyof IrEventsLogDrawerAttributes]?: IrEventsLogDrawer[K] } & { [K in keyof IrEventsLogDrawer & keyof IrEventsLogDrawerAttributes as `attr:${K}`]?: IrEventsLogDrawerAttributes[K] } & { [K in keyof IrEventsLogDrawer & keyof IrEventsLogDrawerAttributes as `prop:${K}`]?: IrEventsLogDrawer[K] };
@@ -26750,6 +27892,7 @@ declare namespace LocalJSX {
         "ir-m-combobox": Omit<IrMCombobox, keyof IrMComboboxAttributes> & { [K in keyof IrMCombobox & keyof IrMComboboxAttributes]?: IrMCombobox[K] } & { [K in keyof IrMCombobox & keyof IrMComboboxAttributes as `attr:${K}`]?: IrMComboboxAttributes[K] } & { [K in keyof IrMCombobox & keyof IrMComboboxAttributes as `prop:${K}`]?: IrMCombobox[K] };
         "ir-m-combobox-booking-item": IrMComboboxBookingItem;
         "ir-m-combobox-item": Omit<IrMComboboxItem, keyof IrMComboboxItemAttributes> & { [K in keyof IrMComboboxItem & keyof IrMComboboxItemAttributes]?: IrMComboboxItem[K] } & { [K in keyof IrMComboboxItem & keyof IrMComboboxItemAttributes as `attr:${K}`]?: IrMComboboxItemAttributes[K] } & { [K in keyof IrMComboboxItem & keyof IrMComboboxItemAttributes as `prop:${K}`]?: IrMComboboxItem[K] } & OneOf<"value", IrMComboboxItem["value"], IrMComboboxItemAttributes["value"]>;
+        "ir-marketplace-link-dialog": Omit<IrMarketplaceLinkDialog, keyof IrMarketplaceLinkDialogAttributes> & { [K in keyof IrMarketplaceLinkDialog & keyof IrMarketplaceLinkDialogAttributes]?: IrMarketplaceLinkDialog[K] } & { [K in keyof IrMarketplaceLinkDialog & keyof IrMarketplaceLinkDialogAttributes as `attr:${K}`]?: IrMarketplaceLinkDialogAttributes[K] } & { [K in keyof IrMarketplaceLinkDialog & keyof IrMarketplaceLinkDialogAttributes as `prop:${K}`]?: IrMarketplaceLinkDialog[K] };
         "ir-meal-count-summary": IrMealCountSummary;
         "ir-meal-guest-list": IrMealGuestList;
         "ir-meal-report": Omit<IrMealReport, keyof IrMealReportAttributes> & { [K in keyof IrMealReport & keyof IrMealReportAttributes]?: IrMealReport[K] } & { [K in keyof IrMealReport & keyof IrMealReportAttributes as `attr:${K}`]?: IrMealReportAttributes[K] } & { [K in keyof IrMealReport & keyof IrMealReportAttributes as `prop:${K}`]?: IrMealReport[K] };
@@ -26785,7 +27928,9 @@ declare namespace LocalJSX {
         "ir-payment-summary": Omit<IrPaymentSummary, keyof IrPaymentSummaryAttributes> & { [K in keyof IrPaymentSummary & keyof IrPaymentSummaryAttributes]?: IrPaymentSummary[K] } & { [K in keyof IrPaymentSummary & keyof IrPaymentSummaryAttributes as `attr:${K}`]?: IrPaymentSummaryAttributes[K] } & { [K in keyof IrPaymentSummary & keyof IrPaymentSummaryAttributes as `prop:${K}`]?: IrPaymentSummary[K] };
         "ir-payments-folio": Omit<IrPaymentsFolio, keyof IrPaymentsFolioAttributes> & { [K in keyof IrPaymentsFolio & keyof IrPaymentsFolioAttributes]?: IrPaymentsFolio[K] } & { [K in keyof IrPaymentsFolio & keyof IrPaymentsFolioAttributes as `attr:${K}`]?: IrPaymentsFolioAttributes[K] } & { [K in keyof IrPaymentsFolio & keyof IrPaymentsFolioAttributes as `prop:${K}`]?: IrPaymentsFolio[K] };
         "ir-pdf-viewer": Omit<IrPdfViewer, keyof IrPdfViewerAttributes> & { [K in keyof IrPdfViewer & keyof IrPdfViewerAttributes]?: IrPdfViewer[K] } & { [K in keyof IrPdfViewer & keyof IrPdfViewerAttributes as `attr:${K}`]?: IrPdfViewerAttributes[K] } & { [K in keyof IrPdfViewer & keyof IrPdfViewerAttributes as `prop:${K}`]?: IrPdfViewer[K] };
+        "ir-phone-country-list": IrPhoneCountryList;
         "ir-phone-input": Omit<IrPhoneInput, keyof IrPhoneInputAttributes> & { [K in keyof IrPhoneInput & keyof IrPhoneInputAttributes]?: IrPhoneInput[K] } & { [K in keyof IrPhoneInput & keyof IrPhoneInputAttributes as `attr:${K}`]?: IrPhoneInputAttributes[K] } & { [K in keyof IrPhoneInput & keyof IrPhoneInputAttributes as `prop:${K}`]?: IrPhoneInput[K] };
+        "ir-phone-picker": Omit<IrPhonePicker, keyof IrPhonePickerAttributes> & { [K in keyof IrPhonePicker & keyof IrPhonePickerAttributes]?: IrPhonePicker[K] } & { [K in keyof IrPhonePicker & keyof IrPhonePickerAttributes as `attr:${K}`]?: IrPhonePickerAttributes[K] } & { [K in keyof IrPhonePicker & keyof IrPhonePickerAttributes as `prop:${K}`]?: IrPhonePicker[K] };
         "ir-picker": Omit<IrPicker, keyof IrPickerAttributes> & { [K in keyof IrPicker & keyof IrPickerAttributes]?: IrPicker[K] } & { [K in keyof IrPicker & keyof IrPickerAttributes as `attr:${K}`]?: IrPickerAttributes[K] } & { [K in keyof IrPicker & keyof IrPickerAttributes as `prop:${K}`]?: IrPicker[K] };
         "ir-picker-item": Omit<IrPickerItem, keyof IrPickerItemAttributes> & { [K in keyof IrPickerItem & keyof IrPickerItemAttributes]?: IrPickerItem[K] } & { [K in keyof IrPickerItem & keyof IrPickerItemAttributes as `attr:${K}`]?: IrPickerItemAttributes[K] } & { [K in keyof IrPickerItem & keyof IrPickerItemAttributes as `prop:${K}`]?: IrPickerItem[K] };
         "ir-pickup": Omit<IrPickup, keyof IrPickupAttributes> & { [K in keyof IrPickup & keyof IrPickupAttributes]?: IrPickup[K] } & { [K in keyof IrPickup & keyof IrPickupAttributes as `attr:${K}`]?: IrPickupAttributes[K] } & { [K in keyof IrPickup & keyof IrPickupAttributes as `prop:${K}`]?: IrPickup[K] };
@@ -26795,6 +27940,7 @@ declare namespace LocalJSX {
         "ir-pms-page": Omit<IrPmsPage, keyof IrPmsPageAttributes> & { [K in keyof IrPmsPage & keyof IrPmsPageAttributes]?: IrPmsPage[K] } & { [K in keyof IrPmsPage & keyof IrPmsPageAttributes as `attr:${K}`]?: IrPmsPageAttributes[K] } & { [K in keyof IrPmsPage & keyof IrPmsPageAttributes as `prop:${K}`]?: IrPmsPage[K] };
         "ir-pms-payment-due-alert": Omit<IrPmsPaymentDueAlert, keyof IrPmsPaymentDueAlertAttributes> & { [K in keyof IrPmsPaymentDueAlert & keyof IrPmsPaymentDueAlertAttributes]?: IrPmsPaymentDueAlert[K] } & { [K in keyof IrPmsPaymentDueAlert & keyof IrPmsPaymentDueAlertAttributes as `attr:${K}`]?: IrPmsPaymentDueAlertAttributes[K] } & { [K in keyof IrPmsPaymentDueAlert & keyof IrPmsPaymentDueAlertAttributes as `prop:${K}`]?: IrPmsPaymentDueAlert[K] };
         "ir-pms-search": Omit<IrPmsSearch, keyof IrPmsSearchAttributes> & { [K in keyof IrPmsSearch & keyof IrPmsSearchAttributes]?: IrPmsSearch[K] } & { [K in keyof IrPmsSearch & keyof IrPmsSearchAttributes as `attr:${K}`]?: IrPmsSearchAttributes[K] } & { [K in keyof IrPmsSearch & keyof IrPmsSearchAttributes as `prop:${K}`]?: IrPmsSearch[K] };
+        "ir-poi-editor-dialog": Omit<IrPoiEditorDialog, keyof IrPoiEditorDialogAttributes> & { [K in keyof IrPoiEditorDialog & keyof IrPoiEditorDialogAttributes]?: IrPoiEditorDialog[K] } & { [K in keyof IrPoiEditorDialog & keyof IrPoiEditorDialogAttributes as `attr:${K}`]?: IrPoiEditorDialogAttributes[K] } & { [K in keyof IrPoiEditorDialog & keyof IrPoiEditorDialogAttributes as `prop:${K}`]?: IrPoiEditorDialog[K] };
         "ir-popover": Omit<IrPopover, keyof IrPopoverAttributes> & { [K in keyof IrPopover & keyof IrPopoverAttributes]?: IrPopover[K] } & { [K in keyof IrPopover & keyof IrPopoverAttributes as `attr:${K}`]?: IrPopoverAttributes[K] } & { [K in keyof IrPopover & keyof IrPopoverAttributes as `prop:${K}`]?: IrPopover[K] };
         "ir-preview-screen-dialog": Omit<IrPreviewScreenDialog, keyof IrPreviewScreenDialogAttributes> & { [K in keyof IrPreviewScreenDialog & keyof IrPreviewScreenDialogAttributes]?: IrPreviewScreenDialog[K] } & { [K in keyof IrPreviewScreenDialog & keyof IrPreviewScreenDialogAttributes as `attr:${K}`]?: IrPreviewScreenDialogAttributes[K] } & { [K in keyof IrPreviewScreenDialog & keyof IrPreviewScreenDialogAttributes as `prop:${K}`]?: IrPreviewScreenDialog[K] };
         "ir-price-input": Omit<IrPriceInput, keyof IrPriceInputAttributes> & { [K in keyof IrPriceInput & keyof IrPriceInputAttributes]?: IrPriceInput[K] } & { [K in keyof IrPriceInput & keyof IrPriceInputAttributes as `attr:${K}`]?: IrPriceInputAttributes[K] } & { [K in keyof IrPriceInput & keyof IrPriceInputAttributes as `prop:${K}`]?: IrPriceInput[K] };
@@ -26820,6 +27966,7 @@ declare namespace LocalJSX {
         "ir-reallocation-form": Omit<IrReallocationForm, keyof IrReallocationFormAttributes> & { [K in keyof IrReallocationForm & keyof IrReallocationFormAttributes]?: IrReallocationForm[K] } & { [K in keyof IrReallocationForm & keyof IrReallocationFormAttributes as `attr:${K}`]?: IrReallocationFormAttributes[K] } & { [K in keyof IrReallocationForm & keyof IrReallocationFormAttributes as `prop:${K}`]?: IrReallocationForm[K] };
         "ir-rectifier": Omit<IrRectifier, keyof IrRectifierAttributes> & { [K in keyof IrRectifier & keyof IrRectifierAttributes]?: IrRectifier[K] } & { [K in keyof IrRectifier & keyof IrRectifierAttributes as `attr:${K}`]?: IrRectifierAttributes[K] } & { [K in keyof IrRectifier & keyof IrRectifierAttributes as `prop:${K}`]?: IrRectifier[K] };
         "ir-rectifier-drawer": Omit<IrRectifierDrawer, keyof IrRectifierDrawerAttributes> & { [K in keyof IrRectifierDrawer & keyof IrRectifierDrawerAttributes]?: IrRectifierDrawer[K] } & { [K in keyof IrRectifierDrawer & keyof IrRectifierDrawerAttributes as `attr:${K}`]?: IrRectifierDrawerAttributes[K] } & { [K in keyof IrRectifierDrawer & keyof IrRectifierDrawerAttributes as `prop:${K}`]?: IrRectifierDrawer[K] };
+        "ir-removal-dialog": IrRemovalDialog;
         "ir-reservation-information": IrReservationInformation;
         "ir-reset-password": Omit<IrResetPassword, keyof IrResetPasswordAttributes> & { [K in keyof IrResetPassword & keyof IrResetPasswordAttributes]?: IrResetPassword[K] } & { [K in keyof IrResetPassword & keyof IrResetPasswordAttributes as `attr:${K}`]?: IrResetPasswordAttributes[K] } & { [K in keyof IrResetPassword & keyof IrResetPasswordAttributes as `prop:${K}`]?: IrResetPassword[K] };
         "ir-revenue-row": Omit<IrRevenueRow, keyof IrRevenueRowAttributes> & { [K in keyof IrRevenueRow & keyof IrRevenueRowAttributes]?: IrRevenueRow[K] } & { [K in keyof IrRevenueRow & keyof IrRevenueRowAttributes as `attr:${K}`]?: IrRevenueRowAttributes[K] } & { [K in keyof IrRevenueRow & keyof IrRevenueRowAttributes as `prop:${K}`]?: IrRevenueRow[K] } & OneOf<"groupName", IrRevenueRow["groupName"], IrRevenueRowAttributes["groupName"]>;
@@ -26846,6 +27993,7 @@ declare namespace LocalJSX {
         "ir-select": Omit<IrSelect, keyof IrSelectAttributes> & { [K in keyof IrSelect & keyof IrSelectAttributes]?: IrSelect[K] } & { [K in keyof IrSelect & keyof IrSelectAttributes as `attr:${K}`]?: IrSelectAttributes[K] } & { [K in keyof IrSelect & keyof IrSelectAttributes as `prop:${K}`]?: IrSelect[K] };
         "ir-service-assignee-select": Omit<IrServiceAssigneeSelect, keyof IrServiceAssigneeSelectAttributes> & { [K in keyof IrServiceAssigneeSelect & keyof IrServiceAssigneeSelectAttributes]?: IrServiceAssigneeSelect[K] } & { [K in keyof IrServiceAssigneeSelect & keyof IrServiceAssigneeSelectAttributes as `attr:${K}`]?: IrServiceAssigneeSelectAttributes[K] } & { [K in keyof IrServiceAssigneeSelect & keyof IrServiceAssigneeSelectAttributes as `prop:${K}`]?: IrServiceAssigneeSelect[K] };
         "ir-sidebar": Omit<IrSidebar, keyof IrSidebarAttributes> & { [K in keyof IrSidebar & keyof IrSidebarAttributes]?: IrSidebar[K] } & { [K in keyof IrSidebar & keyof IrSidebarAttributes as `attr:${K}`]?: IrSidebarAttributes[K] } & { [K in keyof IrSidebar & keyof IrSidebarAttributes as `prop:${K}`]?: IrSidebar[K] };
+        "ir-smart-discount": Omit<IrSmartDiscount, keyof IrSmartDiscountAttributes> & { [K in keyof IrSmartDiscount & keyof IrSmartDiscountAttributes]?: IrSmartDiscount[K] } & { [K in keyof IrSmartDiscount & keyof IrSmartDiscountAttributes as `attr:${K}`]?: IrSmartDiscountAttributes[K] } & { [K in keyof IrSmartDiscount & keyof IrSmartDiscountAttributes as `prop:${K}`]?: IrSmartDiscount[K] };
         "ir-span": Omit<IrSpan, keyof IrSpanAttributes> & { [K in keyof IrSpan & keyof IrSpanAttributes]?: IrSpan[K] } & { [K in keyof IrSpan & keyof IrSpanAttributes as `attr:${K}`]?: IrSpanAttributes[K] } & { [K in keyof IrSpan & keyof IrSpanAttributes as `prop:${K}`]?: IrSpan[K] };
         "ir-spinner": Omit<IrSpinner, keyof IrSpinnerAttributes> & { [K in keyof IrSpinner & keyof IrSpinnerAttributes]?: IrSpinner[K] } & { [K in keyof IrSpinner & keyof IrSpinnerAttributes as `attr:${K}`]?: IrSpinnerAttributes[K] } & { [K in keyof IrSpinner & keyof IrSpinnerAttributes as `prop:${K}`]?: IrSpinner[K] };
         "ir-stats-card": Omit<IrStatsCard, keyof IrStatsCardAttributes> & { [K in keyof IrStatsCard & keyof IrStatsCardAttributes]?: IrStatsCard[K] } & { [K in keyof IrStatsCard & keyof IrStatsCardAttributes as `attr:${K}`]?: IrStatsCardAttributes[K] } & { [K in keyof IrStatsCard & keyof IrStatsCardAttributes as `prop:${K}`]?: IrStatsCard[K] };
@@ -27079,6 +28227,10 @@ declare module "@stencil/core" {
             "ir-checkbox": LocalJSX.IntrinsicElements["ir-checkbox"] & JSXBase.HTMLAttributes<HTMLIrCheckboxElement>;
             "ir-checkboxes": LocalJSX.IntrinsicElements["ir-checkboxes"] & JSXBase.HTMLAttributes<HTMLIrCheckboxesElement>;
             "ir-checkout-dialog": LocalJSX.IntrinsicElements["ir-checkout-dialog"] & JSXBase.HTMLAttributes<HTMLIrCheckoutDialogElement>;
+            /**
+             * Edits one city of the country draft. Hands the result back on Done; the country's Save persists it.
+             */
+            "ir-city-editor-drawer": LocalJSX.IntrinsicElements["ir-city-editor-drawer"] & JSXBase.HTMLAttributes<HTMLIrCityEditorDrawerElement>;
             "ir-city-ledger": LocalJSX.IntrinsicElements["ir-city-ledger"] & JSXBase.HTMLAttributes<HTMLIrCityLedgerElement>;
             "ir-city-ledger-fiscal-documents": LocalJSX.IntrinsicElements["ir-city-ledger-fiscal-documents"] & JSXBase.HTMLAttributes<HTMLIrCityLedgerFiscalDocumentsElement>;
             "ir-city-ledger-fiscal-documents-filters": LocalJSX.IntrinsicElements["ir-city-ledger-fiscal-documents-filters"] & JSXBase.HTMLAttributes<HTMLIrCityLedgerFiscalDocumentsFiltersElement>;
@@ -27092,6 +28244,7 @@ declare module "@stencil/core" {
             "ir-city-ledger-toolbar": LocalJSX.IntrinsicElements["ir-city-ledger-toolbar"] & JSXBase.HTMLAttributes<HTMLIrCityLedgerToolbarElement>;
             "ir-city-ledger-transaction-drawer": LocalJSX.IntrinsicElements["ir-city-ledger-transaction-drawer"] & JSXBase.HTMLAttributes<HTMLIrCityLedgerTransactionDrawerElement>;
             "ir-city-ledger-transaction-form": LocalJSX.IntrinsicElements["ir-city-ledger-transaction-form"] & JSXBase.HTMLAttributes<HTMLIrCityLedgerTransactionFormElement>;
+            "ir-city-pois-table": LocalJSX.IntrinsicElements["ir-city-pois-table"] & JSXBase.HTMLAttributes<HTMLIrCityPoisTableElement>;
             "ir-cl-adjustment-fields": LocalJSX.IntrinsicElements["ir-cl-adjustment-fields"] & JSXBase.HTMLAttributes<HTMLIrClAdjustmentFieldsElement>;
             "ir-cl-credit-note-fields": LocalJSX.IntrinsicElements["ir-cl-credit-note-fields"] & JSXBase.HTMLAttributes<HTMLIrClCreditNoteFieldsElement>;
             "ir-cl-credit-note-preview": LocalJSX.IntrinsicElements["ir-cl-credit-note-preview"] & JSXBase.HTMLAttributes<HTMLIrClCreditNotePreviewElement>;
@@ -27124,7 +28277,23 @@ declare module "@stencil/core" {
             "ir-column-autocomplete": LocalJSX.IntrinsicElements["ir-column-autocomplete"] & JSXBase.HTMLAttributes<HTMLIrColumnAutocompleteElement>;
             "ir-combobox": LocalJSX.IntrinsicElements["ir-combobox"] & JSXBase.HTMLAttributes<HTMLIrComboboxElement>;
             "ir-common": LocalJSX.IntrinsicElements["ir-common"] & JSXBase.HTMLAttributes<HTMLIrCommonElement>;
+            /**
+             * Latitude and longitude inputs with a link to the spot on Google Maps, shared by the city and point of interest forms.
+             */
+            "ir-coordinate-fields": LocalJSX.IntrinsicElements["ir-coordinate-fields"] & JSXBase.HTMLAttributes<HTMLIrCoordinateFieldsElement>;
             "ir-copy-button": LocalJSX.IntrinsicElements["ir-copy-button"] & JSXBase.HTMLAttributes<HTMLIrCopyButtonElement>;
+            "ir-countries": LocalJSX.IntrinsicElements["ir-countries"] & JSXBase.HTMLAttributes<HTMLIrCountriesElement>;
+            "ir-countries-table": LocalJSX.IntrinsicElements["ir-countries-table"] & JSXBase.HTMLAttributes<HTMLIrCountriesTableElement>;
+            "ir-country-cities-table": LocalJSX.IntrinsicElements["ir-country-cities-table"] & JSXBase.HTMLAttributes<HTMLIrCountryCitiesTableElement>;
+            /**
+             * The country editor. Owns the draft: nothing reaches the page until Save succeeds.
+             */
+            "ir-country-editor-drawer": LocalJSX.IntrinsicElements["ir-country-editor-drawer"] & JSXBase.HTMLAttributes<HTMLIrCountryEditorDrawerElement>;
+            /**
+             * The country's own fields. Controlled: the drawer owns the draft and handles the submit.
+             */
+            "ir-country-editor-form": LocalJSX.IntrinsicElements["ir-country-editor-form"] & JSXBase.HTMLAttributes<HTMLIrCountryEditorFormElement>;
+            "ir-country-marketplaces-table": LocalJSX.IntrinsicElements["ir-country-marketplaces-table"] & JSXBase.HTMLAttributes<HTMLIrCountryMarketplacesTableElement>;
             "ir-country-picker": LocalJSX.IntrinsicElements["ir-country-picker"] & JSXBase.HTMLAttributes<HTMLIrCountryPickerElement>;
             "ir-custom-button": LocalJSX.IntrinsicElements["ir-custom-button"] & JSXBase.HTMLAttributes<HTMLIrCustomButtonElement>;
             /**
@@ -27259,6 +28428,16 @@ declare module "@stencil/core" {
             "ir-drawer": LocalJSX.IntrinsicElements["ir-drawer"] & JSXBase.HTMLAttributes<HTMLIrDrawerElement>;
             "ir-dropdown": LocalJSX.IntrinsicElements["ir-dropdown"] & JSXBase.HTMLAttributes<HTMLIrDropdownElement>;
             "ir-dropdown-item": LocalJSX.IntrinsicElements["ir-dropdown-item"] & JSXBase.HTMLAttributes<HTMLIrDropdownItemElement>;
+            /**
+             * A table cell that turns into a control once clicked: a text field, a list, a calendar, or your own `editor`.
+             * Enter, F2, Space, or simply typing over it, open it too, as in a spreadsheet.
+             * Leaving the cell commits. Enter also opens the cell below, Tab the next one, and Shift goes the other way.
+             * Escape drops the edit. `grid-navigation.ts` adds the arrow keys to a table.
+             * @cssstate editing - The cell is open.
+             * @cssstate invalid - The cell holds a value that was refused.
+             * @cssstate blank - The cell has no value.
+             */
+            "ir-editable-cell": LocalJSX.IntrinsicElements["ir-editable-cell"] & JSXBase.HTMLAttributes<HTMLIrEditableCellElement>;
             "ir-empty-state": LocalJSX.IntrinsicElements["ir-empty-state"] & JSXBase.HTMLAttributes<HTMLIrEmptyStateElement>;
             "ir-events-log": LocalJSX.IntrinsicElements["ir-events-log"] & JSXBase.HTMLAttributes<HTMLIrEventsLogElement>;
             /**
@@ -27402,6 +28581,10 @@ declare module "@stencil/core" {
             "ir-m-combobox": LocalJSX.IntrinsicElements["ir-m-combobox"] & JSXBase.HTMLAttributes<HTMLIrMComboboxElement>;
             "ir-m-combobox-booking-item": LocalJSX.IntrinsicElements["ir-m-combobox-booking-item"] & JSXBase.HTMLAttributes<HTMLIrMComboboxBookingItemElement>;
             "ir-m-combobox-item": LocalJSX.IntrinsicElements["ir-m-combobox-item"] & JSXBase.HTMLAttributes<HTMLIrMComboboxItemElement>;
+            /**
+             * Links the country to a marketplace: an existing one, or a new one created from its name.
+             */
+            "ir-marketplace-link-dialog": LocalJSX.IntrinsicElements["ir-marketplace-link-dialog"] & JSXBase.HTMLAttributes<HTMLIrMarketplaceLinkDialogElement>;
             "ir-meal-count-summary": LocalJSX.IntrinsicElements["ir-meal-count-summary"] & JSXBase.HTMLAttributes<HTMLIrMealCountSummaryElement>;
             "ir-meal-guest-list": LocalJSX.IntrinsicElements["ir-meal-guest-list"] & JSXBase.HTMLAttributes<HTMLIrMealGuestListElement>;
             "ir-meal-report": LocalJSX.IntrinsicElements["ir-meal-report"] & JSXBase.HTMLAttributes<HTMLIrMealReportElement>;
@@ -27442,7 +28625,18 @@ declare module "@stencil/core" {
             "ir-payment-summary": LocalJSX.IntrinsicElements["ir-payment-summary"] & JSXBase.HTMLAttributes<HTMLIrPaymentSummaryElement>;
             "ir-payments-folio": LocalJSX.IntrinsicElements["ir-payments-folio"] & JSXBase.HTMLAttributes<HTMLIrPaymentsFolioElement>;
             "ir-pdf-viewer": LocalJSX.IntrinsicElements["ir-pdf-viewer"] & JSXBase.HTMLAttributes<HTMLIrPdfViewerElement>;
+            /**
+             * The searchable list `ir-phone-picker` opens. It is only in the page while open, so a closed picker
+             * costs no rows, and typing a phone number never renders this list again.
+             */
+            "ir-phone-country-list": LocalJSX.IntrinsicElements["ir-phone-country-list"] & JSXBase.HTMLAttributes<HTMLIrPhoneCountryListElement>;
             "ir-phone-input": LocalJSX.IntrinsicElements["ir-phone-input"] & JSXBase.HTMLAttributes<HTMLIrPhoneInputElement>;
+            /**
+             * A phone number field that finds the country by itself: type or paste a full number and the flag follows.
+             * Works in a native `<form>` (value, validation, reset, disabled fieldsets) and inside `ir-validator` with
+             * `value-event="phone-change"`. Style it by part, or by state: `:state(open)`, `:state(filled)`, `:state(invalid)`.
+             */
+            "ir-phone-picker": LocalJSX.IntrinsicElements["ir-phone-picker"] & JSXBase.HTMLAttributes<HTMLIrPhonePickerElement>;
             "ir-picker": LocalJSX.IntrinsicElements["ir-picker"] & JSXBase.HTMLAttributes<HTMLIrPickerElement>;
             "ir-picker-item": LocalJSX.IntrinsicElements["ir-picker-item"] & JSXBase.HTMLAttributes<HTMLIrPickerItemElement>;
             "ir-pickup": LocalJSX.IntrinsicElements["ir-pickup"] & JSXBase.HTMLAttributes<HTMLIrPickupElement>;
@@ -27452,6 +28646,10 @@ declare module "@stencil/core" {
             "ir-pms-page": LocalJSX.IntrinsicElements["ir-pms-page"] & JSXBase.HTMLAttributes<HTMLIrPmsPageElement>;
             "ir-pms-payment-due-alert": LocalJSX.IntrinsicElements["ir-pms-payment-due-alert"] & JSXBase.HTMLAttributes<HTMLIrPmsPaymentDueAlertElement>;
             "ir-pms-search": LocalJSX.IntrinsicElements["ir-pms-search"] & JSXBase.HTMLAttributes<HTMLIrPmsSearchElement>;
+            /**
+             * Edits one point of interest of the city draft.
+             */
+            "ir-poi-editor-dialog": LocalJSX.IntrinsicElements["ir-poi-editor-dialog"] & JSXBase.HTMLAttributes<HTMLIrPoiEditorDialogElement>;
             "ir-popover": LocalJSX.IntrinsicElements["ir-popover"] & JSXBase.HTMLAttributes<HTMLIrPopoverElement>;
             "ir-preview-screen-dialog": LocalJSX.IntrinsicElements["ir-preview-screen-dialog"] & JSXBase.HTMLAttributes<HTMLIrPreviewScreenDialogElement>;
             "ir-price-input": LocalJSX.IntrinsicElements["ir-price-input"] & JSXBase.HTMLAttributes<HTMLIrPriceInputElement>;
@@ -27497,13 +28695,18 @@ declare module "@stencil/core" {
             "ir-rate-parity-banner": LocalJSX.IntrinsicElements["ir-rate-parity-banner"] & JSXBase.HTMLAttributes<HTMLIrRateParityBannerElement>;
             /**
              * Google Hotels rate parity details for one property: the official website rate against the
-             * lowest reseller rate. Data-only (no fetching) so it can be reused outside the alert page.
+             * lowest reseller rate, and the smart discount that closes the gap. The rates come in as `item`; only the smart discount
+             * loads and saves by itself, with the ticket its host already set.
              */
             "ir-rate-parity-drawer": LocalJSX.IntrinsicElements["ir-rate-parity-drawer"] & JSXBase.HTMLAttributes<HTMLIrRateParityDrawerElement>;
             "ir-reallocation-drawer": LocalJSX.IntrinsicElements["ir-reallocation-drawer"] & JSXBase.HTMLAttributes<HTMLIrReallocationDrawerElement>;
             "ir-reallocation-form": LocalJSX.IntrinsicElements["ir-reallocation-form"] & JSXBase.HTMLAttributes<HTMLIrReallocationFormElement>;
             "ir-rectifier": LocalJSX.IntrinsicElements["ir-rectifier"] & JSXBase.HTMLAttributes<HTMLIrRectifierElement>;
             "ir-rectifier-drawer": LocalJSX.IntrinsicElements["ir-rectifier-drawer"] & JSXBase.HTMLAttributes<HTMLIrRectifierDrawerElement>;
+            /**
+             * Asks before anything is removed from a country or city draft.
+             */
+            "ir-removal-dialog": LocalJSX.IntrinsicElements["ir-removal-dialog"] & JSXBase.HTMLAttributes<HTMLIrRemovalDialogElement>;
             "ir-reservation-information": LocalJSX.IntrinsicElements["ir-reservation-information"] & JSXBase.HTMLAttributes<HTMLIrReservationInformationElement>;
             "ir-reset-password": LocalJSX.IntrinsicElements["ir-reset-password"] & JSXBase.HTMLAttributes<HTMLIrResetPasswordElement>;
             "ir-revenue-row": LocalJSX.IntrinsicElements["ir-revenue-row"] & JSXBase.HTMLAttributes<HTMLIrRevenueRowElement>;
@@ -27530,6 +28733,12 @@ declare module "@stencil/core" {
             "ir-select": LocalJSX.IntrinsicElements["ir-select"] & JSXBase.HTMLAttributes<HTMLIrSelectElement>;
             "ir-service-assignee-select": LocalJSX.IntrinsicElements["ir-service-assignee-select"] & JSXBase.HTMLAttributes<HTMLIrServiceAssigneeSelectElement>;
             "ir-sidebar": LocalJSX.IntrinsicElements["ir-sidebar"] & JSXBase.HTMLAttributes<HTMLIrSidebarElement>;
+            /**
+             * Smart discount settings of a property, which hotels know as the Direct Rate Optimizer: whether its direct price follows
+             * the lowest OTA price, and whether it matches it or by how many percent it stays under it. Its
+             * Save button stores them, and so does calling `save()` or submitting the form it is in or that `form` names.
+             */
+            "ir-smart-discount": LocalJSX.IntrinsicElements["ir-smart-discount"] & JSXBase.HTMLAttributes<HTMLIrSmartDiscountElement>;
             "ir-span": LocalJSX.IntrinsicElements["ir-span"] & JSXBase.HTMLAttributes<HTMLIrSpanElement>;
             "ir-spinner": LocalJSX.IntrinsicElements["ir-spinner"] & JSXBase.HTMLAttributes<HTMLIrSpinnerElement>;
             "ir-stats-card": LocalJSX.IntrinsicElements["ir-stats-card"] & JSXBase.HTMLAttributes<HTMLIrStatsCardElement>;

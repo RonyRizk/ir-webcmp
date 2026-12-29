@@ -1,0 +1,22 @@
+:host {
+  display: block;
+}
+
+/* From where the card starts down to the page's bottom padding. `--viewport-top` is measured by `trackViewportTop`. */
+.countries__card {
+  height: calc(100dvh - var(--viewport-top, 0px) - var(--wa-space-l));
+  min-height: 20rem;
+  background-color: var(--wa-color-surface-default, white);
+  overflow: clip; /* The table's corners follow the card's. */
+}
+
+.countries__card::part(body) {
+  flex: 1 1 0%;
+  min-height: 0;
+  padding: 0;
+}
+
+/* It opens over the page, so it must not add a gap under the card. */
+ir-country-editor-drawer {
+  position: absolute;
+}

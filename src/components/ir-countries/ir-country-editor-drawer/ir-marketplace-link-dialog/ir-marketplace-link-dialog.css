@@ -1,0 +1,19 @@
+@import url('../../../../common/select-popup.css');
+
+:host {
+  display: block;
+}
+
+.marketplace-link__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ir-dialog__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  width: 100%;
+}

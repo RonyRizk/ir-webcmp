@@ -42,7 +42,6 @@ export class IrOtpModal {
 
   @Element() el: HTMLIrOtpModalElement;
 
-  private dialogRef: HTMLIrDialogElement;
   private timerInterval: number;
   private systemService = new SystemService();
   private apiClientService = new ApiClient();
@@ -89,16 +88,13 @@ export class IrOtpModal {
   }
 
   /**
-   * Keeps the dialog non-dismissible: Escape / outside-click / programmatic
-   * hide are ignored, so the flow can only be ended via the Cancel/Verify
-   * buttons (which call closeModal explicitly).
+   * Keeps the dialog non-dismissible: Escape / outside-click are ignored, so the
+   * flow can only be ended via the Cancel/Verify buttons. Those call closeModal,
+   * which turns `open` off first and so lets the dialog close.
    */
   private handleDialogHide(e: CustomEvent<{ source: Element }>) {
-    e.preventDefault();
-    // ir-dialog has already flipped its internal open state to false; since our
-    // `open` prop is unchanged Stencil won't re-push it, so re-open imperatively.
     if (this.open) {
-      this.dialogRef?.openModal();
+      e.preventDefault();
     }
   }
   private async fetchLocale() {
@@ -194,14 +190,7 @@ export class IrOtpModal {
   render() {
     return (
       <Host>
-        <ir-dialog
-          class="otp-modal"
-          ref={el => (this.dialogRef = el as HTMLIrDialogElement)}
-          open={this.open}
-          withoutHeader
-          lightDismiss={false}
-          onIrDialogHide={e => this.handleDialogHide(e)}
-        >
+        <ir-dialog class="otp-modal" open={this.open} withoutHeader lightDismiss={false} onIrDialogHide={e => this.handleDialogHide(e)}>
           {this.isInitializing || !locales.entries ? (
             <div class="modal-loading-container">
               <ir-spinner></ir-spinner>

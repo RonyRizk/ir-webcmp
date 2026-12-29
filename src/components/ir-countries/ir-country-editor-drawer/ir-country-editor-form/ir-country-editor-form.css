@@ -1,0 +1,45 @@
+@import url('../../editor.css');
+
+:host {
+  display: block;
+}
+
+/* Above the tables, as few rows as the width allows: four on a phone, two on a tablet, one from there on. */
+@media (max-width: 1279.98px) {
+  .editor__heading {
+    display: none; /* The section keeps its accessible name. */
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1279.98px) {
+  .editor__form {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) and (max-width: 1279.98px) {
+  .editor__form {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) repeat(4, minmax(0, 1fr)) minmax(0, 1.4fr);
+    gap: var(--wa-space-s);
+  }
+
+  .editor__field--wide {
+    grid-column: auto;
+  }
+}
+
+/* Keeps the plus sign in front of the number in right-to-left languages. */
+.country-form__dial-code::part(input) {
+  unicode-bidi: plaintext;
+}
+
+/* The last field of the row: a list wider than it grows inwards instead of off the screen. */
+.country-form__naming::part(listbox) {
+  position: relative;
+  inset-inline-start: 100%;
+  translate: -100% 0;
+}
+
+.country-form__naming:dir(rtl)::part(listbox) {
+  translate: 100% 0;
+}

@@ -1,0 +1,13 @@
+:host {
+  display: block;
+}
+
+.poi__types {
+  display: flex;
+  gap: var(--wa-space-2xs);
+}
+
+/* Wide enough for the select to show its longest option. */
+.poi__type-cell {
+  min-width: 10rem;
+}

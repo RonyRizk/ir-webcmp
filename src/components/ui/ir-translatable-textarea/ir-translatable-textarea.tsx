@@ -245,7 +245,7 @@ export class IrTranslatableTextarea {
     this.closeEditor();
   };
 
-  /** ir-dialog closes itself (Escape, close button) and cannot be vetoed — unsaved edits are discarded. */
+  /** ir-dialog closes itself (Escape, close button) — unsaved edits are discarded. */
   private handleDialogHide = (event: CustomEvent) => {
     if (event.target !== this.dialogEl) return;
     this.closeEditor();

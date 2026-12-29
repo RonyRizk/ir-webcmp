@@ -1,6 +1,6 @@
 import { ClTxTypeCode, FdStatus, FdTypes } from '@/types/enums';
 import moment from 'moment';
-import * as z from 'zod';
+import { z } from 'zod';
 import { LocaleController } from '@/services/locale/locale.controller';
 
 // ---------------------------------------------------------------------------

@@ -36,6 +36,7 @@ import '@awesome.me/webawesome/dist/components/progress-ring/progress-ring.js';
 import '@awesome.me/webawesome/dist/components/slider/slider.js';
 import '@awesome.me/webawesome/dist/components/copy-button/copy-button.js';
 import '@awesome.me/webawesome/dist/components/format-bytes/format-bytes.js';
+import '@awesome.me/webawesome/dist/components/time-input/time-input.js';
 /**
  * Deliberately empty of date/store setup. Importing `@/stores/*` from this global script makes
  * `createStore` run in the global-script bundle, where `@stencil/store` cannot see

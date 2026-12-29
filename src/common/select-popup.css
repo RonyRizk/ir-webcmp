@@ -1,0 +1,14 @@
+/* The list is as wide as its longest option, never narrower than its field, and scrolls past 300px. */
+wa-select::part(listbox) {
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 100%;
+  max-width: 20rem; /* Longer options wrap, so the list does not run off the screen. */
+  max-height: min(300px, var(--auto-size-available-height, 300px));
+}
+
+/* Table cells do not wrap, and the options inside them would inherit that. */
+wa-option,
+wa-option::part(label) {
+  white-space: normal;
+}

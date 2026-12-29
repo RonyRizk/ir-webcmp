@@ -35,7 +35,12 @@
  - [ir-booking-city-ledger](../ir-booking-details/ir-booking-city-ledger)
  - [ir-city-ledger](../ir-city-ledger)
  - [ir-city-ledger-folio-table](../ir-city-ledger/ir-city-ledger-folio/ir-city-ledger-folio-table)
+ - [ir-city-pois-table](../ir-countries/ir-country-editor-drawer/ir-city-editor-drawer/ir-city-pois-table)
  - [ir-clone-rates](../ir-clone-rates)
+ - [ir-countries](../ir-countries)
+ - [ir-countries-table](../ir-countries/ir-countries-table)
+ - [ir-country-cities-table](../ir-countries/ir-country-editor-drawer/ir-country-cities-table)
+ - [ir-country-marketplaces-table](../ir-countries/ir-country-editor-drawer/ir-country-marketplaces-table)
  - [ir-dashboard-bookings-table](../ir-dashboard/ir-dashboard-bookings-table)
  - [ir-departures-table](../ir-departures/ir-departures-table)
  - [ir-dp-report-chart](../ir-dp-report/ir-dp-report-chart)
@@ -80,7 +85,12 @@ graph TD;
   ir-booking-city-ledger --> ir-empty-state
   ir-city-ledger --> ir-empty-state
   ir-city-ledger-folio-table --> ir-empty-state
+  ir-city-pois-table --> ir-empty-state
   ir-clone-rates --> ir-empty-state
+  ir-countries --> ir-empty-state
+  ir-countries-table --> ir-empty-state
+  ir-country-cities-table --> ir-empty-state
+  ir-country-marketplaces-table --> ir-empty-state
   ir-dashboard-bookings-table --> ir-empty-state
   ir-departures-table --> ir-empty-state
   ir-dp-report-chart --> ir-empty-state

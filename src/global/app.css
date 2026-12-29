@@ -2,6 +2,7 @@
 /* @import url('../assets/webawesome/themes/webawesome.css'); */
 @import url('../assets/webawesome/themes/default.css');
 @import url('../common/error.css');
+@import url('../common/switch.css');
 @import url('../common/rtl-vendor.css');
 @import url('../components/ui/ir-dialog/ir-dialog.css');
 @import url('../components/ir-drawer/ir-drawer.css');
